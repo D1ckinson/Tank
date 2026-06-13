@@ -8,5 +8,7 @@
 
 public enum SceneName
 {
-	SampleScene,
+	Init,
+	Menu,
+	Battle,
 }

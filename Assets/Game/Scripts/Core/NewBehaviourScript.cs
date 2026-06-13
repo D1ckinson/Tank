@@ -12,7 +12,8 @@ public class NewBehaviourScript : MonoBehaviour
 	private void Awake()
 	{
 		_collider = GetComponent<Collider>();
-		var a = FindObjectOfType<GameDataHolder>();
+		GameDataHolder a = FindObjectOfType<GameDataHolder>();
+		
 	}
 
 	private void Start()
