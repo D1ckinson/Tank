@@ -1,6 +1,9 @@
-﻿namespace Assets.Game.Scripts.Core
+﻿using UnityEngine;
+
+namespace Assets.Game.Scripts.Core
 {
-	public class UiConfig
+	[CreateAssetMenu(menuName = "Configs/UiConfig")]
+	public class UiConfig : ScriptableObject
 	{
 	}
 }

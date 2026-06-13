@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using Assets.Game.Scripts.Extensions;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Assets.Game.Scripts.Core
 {
@@ -10,15 +12,7 @@ namespace Assets.Game.Scripts.Core
 #if UNITY_EDITOR
 		private void OnValidate()
 		{
-			if (_gameConfig == null)
-			{
-				Debug.LogWarning($"{nameof(_gameConfig)} field is null!");
-			}
-
-			if (_uiConfig == null)
-			{
-				Debug.LogWarning($"{nameof(_uiConfig)} field is null!");
-			}
+			this.WarnIfFieldsNull();
 		}
 #endif
 
@@ -28,6 +22,11 @@ namespace Assets.Game.Scripts.Core
 
 			dataHolder.Init(_gameConfig, _uiConfig);
 			DontDestroyOnLoad(dataHolder);
+		}
+
+		private void Start()
+		{
+			SceneManager.LoadScene((int)SceneName.Menu);
 		}
 	}
 }
