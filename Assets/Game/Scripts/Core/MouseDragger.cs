@@ -1,19 +1,34 @@
-using Assets.Game.Scripts.Core;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
-public class NewBehaviourScript : MonoBehaviour
+public class MouseDragger : MonoBehaviour
 {
 	private Camera _mainCamera;
 	private Plane _plane;
 	private Vector3 _offset = new(0f, 2f, 0f);
 	private Collider _collider;
 
+#if UNITY_EDITOR
+	private void OnValidate()
+	{
+		Collider collider = GetComponent<Collider>();
+
+		if (collider.isTrigger)
+		{
+			return;
+		}
+
+		collider.isTrigger = true;
+		EditorUtility.SetDirty(collider);
+	}
+#endif
+
 	private void Awake()
 	{
 		_collider = GetComponent<Collider>();
-		GameDataHolder a = FindObjectOfType<GameDataHolder>();
-		
 	}
 
 	private void Start()

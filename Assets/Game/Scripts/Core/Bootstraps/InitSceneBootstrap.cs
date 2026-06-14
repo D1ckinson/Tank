@@ -1,8 +1,10 @@
-﻿using Assets.Game.Scripts.Extensions;
+﻿using Assets.Game.Scripts.Core.Base;
+using Assets.Game.Scripts.Core.Configs;
+using Assets.Game.Scripts.Extensions;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Assets.Game.Scripts.Core
+namespace Assets.Game.Scripts.Core.Bootstraps
 {
 	public class InitSceneBootstrap : MonoBehaviour
 	{
