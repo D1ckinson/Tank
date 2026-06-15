@@ -19,6 +19,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		[SerializeField] private SerializedDictionary<Biome, Transform> _menuEnvironment;
 
 		[field: SerializeField] public MergePanel MergePanel { get; private set; }
+		[field: SerializeField] public Tank[] Tank { get; private set; }
 
 		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment => _menuEnvironment;
 
