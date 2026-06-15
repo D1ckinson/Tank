@@ -12,3 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 854ddce2d192c4d47955a17747d4a57d, type: 3}
   m_Name: Game Config
   m_EditorClassIdentifier: 
+  _menuEnvironment:
+    _serializedList:
+    - Key: 1
+      Value: {fileID: 0}
+    - Key: 2
+      Value: {fileID: 0}
+    - Key: 3
+      Value: {fileID: 1195169946311625053, guid: 6c5ee9bf02f845a43a69f976a3d6961f, type: 3}
+  <MergePanel>k__BackingField: {fileID: 1304101394511491795, guid: 31320687e6ef73e4689792225f1899d9, type: 3}

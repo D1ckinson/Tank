@@ -18,6 +18,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			MenuCanvas menuCanvas = _gameData.UiConfig.Get<MenuCanvas>().Instantiate();
 			_gameData.UiConfig.Get<MenuWindow>().Instantiate(menuCanvas.MenuContainer);
+
+			_gameData.GameConfig.MergePanel.Instantiate();
+			_gameData.GameConfig.MenuEnvironment[Biome.Winter].Instantiate();
 		}
 	}
 }

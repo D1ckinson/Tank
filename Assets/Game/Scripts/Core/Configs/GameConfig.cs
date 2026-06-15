@@ -1,9 +1,53 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using Assets.Game.Scripts.Core.Base;
+using Assets.Game.Scripts.Core.Interfaces;
+using Assets.Game.Scripts.MergeLogic;
+#if UNITY_EDITOR
+using Assets.Scripts.Tools.Base;
+#endif
+using AYellowpaper.SerializedCollections;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+using UnityEngine;
 
 namespace Assets.Game.Scripts.Core.Configs
 {
 	[CreateAssetMenu(menuName = "Configs/Game Config")]
-	public class GameConfig : ScriptableObject
+	public class GameConfig : ScriptableObject, IGameConfig
 	{
+		[SerializeField] private SerializedDictionary<Biome, Transform> _menuEnvironment;
+
+		[field: SerializeField] public MergePanel MergePanel { get; private set; }
+
+		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment => _menuEnvironment;
+
+#if UNITY_EDITOR
+		private void OnValidate()
+		{
+			_menuEnvironment ??= new();
+			bool hasChanges = false;
+
+			foreach (Biome biome in Constants.GetEnums<Biome>())
+			{
+				if (biome == Biome.None)
+				{
+					continue;
+				}
+
+				if (_menuEnvironment.ContainsKey(biome) == false)
+				{
+					_menuEnvironment[biome] = default;
+					hasChanges = true;
+				}
+			}
+
+			if (hasChanges)
+			{
+				EditorUtility.SetDirty(this);
+				AssetDatabase.SaveAssets();
+			}
+		}
+#endif
 	}
 }
