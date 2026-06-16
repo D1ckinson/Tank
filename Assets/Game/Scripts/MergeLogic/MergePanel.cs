@@ -4,7 +4,7 @@ namespace Assets.Game.Scripts.MergeLogic
 {
 	public class MergePanel : MonoBehaviour
 	{
-		[field: SerializeField] public Transform CurrentTankPoint { get; private set; }
-		[field: SerializeField] public Transform[] GridTankPoints { get; private set; }
+		[field: SerializeField] public Transform TankPoint { get; private set; }
+		[field: SerializeField] public TankPanel[] Panels { get; private set; }
 	}
 }

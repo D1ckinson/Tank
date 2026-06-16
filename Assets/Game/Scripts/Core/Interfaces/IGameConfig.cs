@@ -7,7 +7,9 @@ namespace Assets.Game.Scripts.Core.Interfaces
 {
 	public interface IGameConfig
 	{
-		IReadOnlyDictionary<Biome, Transform> MenuEnvironment { get; }
-		MergePanel MergePanel { get; }
+		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment { get; }
+		public MergePanel MergePanel { get; }
+		public Tank[] Tanks { get; }
+		public MergeItem MergeItem { get; }
 	}
 }
