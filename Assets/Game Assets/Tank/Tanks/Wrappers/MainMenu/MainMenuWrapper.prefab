@@ -65,7 +65,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5373329883434616118}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4f35c65f467c754fa61c1e8dc9f3ee9, type: 3}
+  m_Script: {fileID: 11500000, guid: 05246d89c46174147b489eff1d03051b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &8979130892528045966
@@ -77,7 +77,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5373329883434616118}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa9dd11d5f6491f42abba248ba729f03, type: 3}
+  m_Script: {fileID: 11500000, guid: 61e47aa03e6ca5d44aa1bf22d9fd9cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _weapon: {fileID: 0}
@@ -91,7 +91,8 @@ AudioSource:
   m_GameObject: {fileID: 5373329883434616118}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: -5844739401592513887, guid: 27a7e8258ea045b408a494045b2e87b4, type: 2}
+  OutputAudioMixerGroup: {fileID: -5844739401592513887, guid: 27a7e8258ea045b408a494045b2e87b4,
+    type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0.2
