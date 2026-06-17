@@ -9,11 +9,11 @@ namespace Assets.Game.Scripts.MergeLogic
 		[field: SerializeField] public Transform TankPoint { get; private set; }
 		[field: SerializeField] public TankPanel[] Panels { get; private set; }
 
-		public event Action PanelFreed;
+		public event Action PanelUpdate;
 
 		private void Awake()
 		{
-			Panels.ForEach(panel => panel.OnClean += Notify);
+			Panels.ForEach(panel => panel.ItemSeted += Notify);
 		}
 
 		private void OnDestroy()
@@ -22,16 +22,16 @@ namespace Assets.Game.Scripts.MergeLogic
 			{
 				if (panel != null)
 				{
-					panel.OnClean -= Notify;
+					panel.ItemSeted -= Notify;
 				}
 			}
 
-			PanelFreed = null;
+			PanelUpdate = null;
 		}
 
 		private void Notify()
 		{
-			PanelFreed?.Invoke();
+			PanelUpdate?.Invoke();
 		}
 	}
 }

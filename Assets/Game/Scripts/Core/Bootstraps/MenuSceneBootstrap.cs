@@ -26,9 +26,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			ISaveService saveService = _gameData.SaveService;
 
 			gameConfig.MenuEnvironment[Biome.Winter].Instantiate();
-
 			_mergePanel = gameConfig.MergePanel.Instantiate();
-			_mergePanel.PanelFreed += ToggleBuyButton;
 
 			Tank[] tanks = gameConfig.Tanks;
 
@@ -41,7 +39,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			{
 				tankLevel = saveService.MergeGridLevels[i];
 
-				if (tankLevel <= 0)
+				if (tankLevel < 0)
 				{
 					continue;
 				}
@@ -52,6 +50,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				mergeItem.Init(tanks, tankLevel, tankPanel);
 				tankPanel.SetItem(mergeItem);
 			}
+
+			_mergePanel.PanelUpdate += UpdateBuyButtonView;
+			_mergePanel.PanelUpdate += SaveField;
 
 			CreateUi();
 		}
@@ -65,7 +66,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			if (_mergePanel != null)
 			{
-				_mergePanel.PanelFreed -= ToggleBuyButton;
+				_mergePanel.PanelUpdate -= UpdateBuyButtonView;
+				_mergePanel.PanelUpdate -= SaveField;
 			}
 		}
 
@@ -75,8 +77,6 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			ISaveService saveService = _gameData.SaveService;
 			IGameConfig gameConfig = _gameData.GameConfig;
 
-			int price = CalculatePrice();
-
 			MenuCanvas menuCanvas = uiConfig.Get<MenuCanvas>().Instantiate();
 
 			_menuWindow = uiConfig.Get<MenuWindow>().Instantiate(menuCanvas.MenuContainer);
@@ -85,10 +85,15 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			BuyTankButton buyTankButton = _menuWindow.BuyTankButton;
 
 			buyTankButton.Button.Subscribe(BuyTank);
-			buyTankButton.PriceText.SetText(price);
+			buyTankButton.PriceText.SetText(CalculatePrice());
 			buyTankButton.LevelProgressBar.value = saveService.BoughtTanksCount % gameConfig.TanksForLevelUp;
 
-			ToggleBuyButton();
+			UpdateBuyButtonView();
+		}
+
+		private void SaveField()
+		{
+			_gameData.SaveService.SaveField(_mergePanel.Panels);
 		}
 
 		private int CalculatePrice()
@@ -114,21 +119,39 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			}
 
 			MergeItem item = _gameData.GameConfig.MergeItem.Instantiate();
-			item.Init(_gameData.GameConfig.Tanks, 0, panel);
 
+			item.Init(_gameData.GameConfig.Tanks, 0, panel);
 			panel.SetItem(item);
-			ToggleBuyButton();
+
+			ISaveService saveService = _gameData.SaveService;
+
+			saveService.SpendMoney(CalculatePrice());
+			saveService.IncreaseBoughtTanksCount();
+			saveService.SaveField(_mergePanel.Panels);
+
+			UpdateBuyButtonView();
 		}
 
-		private void ToggleBuyButton()
+		private void UpdateBuyButtonView()
 		{
-			//BuyTankButton buyTankButton = _menuWindow.BuyTankButton;
+			BuyTankButton buyTankButton = _menuWindow.BuyTankButton;
+			ISaveService saveService = _gameData.SaveService;
 
-			//bool canBuy = _mergePanel.Panels.Any(panel => panel.IsEmpty)
-			//	&& _gameData.SaveService.Money >= CalculatePrice();
+			bool canBuy = _mergePanel.Panels.Any(panel => panel.IsEmpty)
+				&& saveService.Money >= CalculatePrice();
 
-			//buyTankButton.Button.interactable = canBuy;
-			//buyTankButton.Notification.SetActive(canBuy);
+			buyTankButton.Button.interactable = canBuy;
+			buyTankButton.Notification.SetActive(canBuy);
+
+			IGameConfig gameConfig = _gameData.GameConfig;
+
+			int spawnLevel = saveService.BoughtTanksCount / gameConfig.TanksForLevelUp;
+			int levelProgress = saveService.BoughtTanksCount % gameConfig.TanksForLevelUp;
+
+			buyTankButton.LevelNumber.SetText(spawnLevel);
+			buyTankButton.LevelProgressBar.value = levelProgress;
+
+			_menuWindow.MoneyCountText.SetText(saveService.Money);
 		}
 	}
 }

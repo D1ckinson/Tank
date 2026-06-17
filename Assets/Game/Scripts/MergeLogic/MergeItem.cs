@@ -21,8 +21,9 @@ namespace Assets.Game.Scripts.MergeLogic
 		private BoxCollider _collider;
 		private TankPanel _tankPanel;
 		private TankPanel _targetTankPanel;
-		private int _tankLevel;
 		private Tank[] _tanks;
+
+		public int TankLevel { get; private set; }
 
 #if UNITY_EDITOR
 		private void OnValidate()
@@ -67,50 +68,47 @@ namespace Assets.Game.Scripts.MergeLogic
 				return;
 			}
 
+			if (_targetTankPanel != null)
+			{
+				_targetTankPanel.ResetHighlight();
+			}
+
 			_targetTankPanel = tankPanel;
 
 			Color color = _targetTankPanel.Item == null
-				|| _targetTankPanel.Item._tankLevel == _tankLevel
+				|| _targetTankPanel.Item.TankLevel == TankLevel
 				? Color.green
 				: Color.red;
 
 			_targetTankPanel.Highlight(color);
 		}
 
-		private void OnTriggerExit(Collider other)
-		{
-			if (other.gameObject.TryGetComponent(out TankPanel tankPanel))
-			{
-				tankPanel.ResetHighlight();
-			}
-		}
-
 		public void Init(Tank[] tanks, int tankLevel, TankPanel tankPanel)
 		{
 			_tanks = tanks.ThrowIfNull();
 			_tankPanel = tankPanel.ThrowIfNull();
-			_tankLevel = tankLevel.ThrowIfNegative();
+			TankLevel = tankLevel.ThrowIfNegative();
 
 			SetView();
 		}
 
 		private void LevelUp()
 		{
-			_tankLevel++;
+			TankLevel++;
 
 			SetView();
 		}
 
 		private void SetView()
 		{
-			_levelText.SetText(_tankLevel);
+			_levelText.SetText(TankLevel);
 
 			if (_model != null)
 			{
 				_model.DestroyGameObject();
 			}
 
-			_model = _tanks[_tankLevel % _tanks.Length].Instantiate(_itemPoint).transform;
+			_model = _tanks[TankLevel % _tanks.Length].Instantiate(_itemPoint).transform;
 			_model.ScaleTo(_modelScale);
 		}
 
@@ -140,7 +138,7 @@ namespace Assets.Game.Scripts.MergeLogic
 				return;
 			}
 
-			if (_targetTankPanel.Item._tankLevel == _tankLevel)
+			if (_targetTankPanel.Item.TankLevel == TankLevel)
 			{
 				_tankPanel.Clean();
 				_targetTankPanel.Item.LevelUp();

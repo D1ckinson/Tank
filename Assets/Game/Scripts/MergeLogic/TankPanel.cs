@@ -11,7 +11,7 @@ namespace Assets.Game.Scripts.MergeLogic
 
 		private Color _defaultColor;
 
-		public event Action OnClean;
+		public event Action ItemSeted;
 
 		public MergeItem Item { get; private set; }
 		public bool IsEmpty => Item == null;
@@ -24,19 +24,20 @@ namespace Assets.Game.Scripts.MergeLogic
 
 		private void OnDestroy()
 		{
-			OnClean = null;
+			ItemSeted = null;
 		}
 
 		public void SetItem(MergeItem mergeItem)
 		{
 			Item = mergeItem.ThrowIfNull();
 			Item.transform.position = _itemPoint.position;
+
+			ItemSeted?.Invoke();
 		}
 
 		public void Clean()
 		{
 			Item = null;
-			OnClean?.Invoke();
 		}
 
 		public void Highlight(Color color)
