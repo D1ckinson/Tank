@@ -1,18 +1,18 @@
 {
     "MergeGridLevels": [
         3,
-        2,
-        0,
-        6,
-        7,
         3,
+        3,
+        3,
+        8,
         -1,
         -1,
-        4
+        -1,
+        -1
     ],
     "TankLevel": 0,
-    "Money": 937000,
-    "BoughtTanksCount": 69,
+    "Money": 802000,
+    "BoughtTanksCount": 90,
     "GameLevel": 0,
     "intExample": 5,
     "strExample": "Hello!",
@@ -22,5 +22,5 @@
         false,
         false
     ],
-    "idSave": 282
+    "idSave": 369
 }

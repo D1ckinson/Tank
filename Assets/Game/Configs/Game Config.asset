@@ -32,4 +32,4 @@ MonoBehaviour:
   - {fileID: 4372647554790369704, guid: 4b7ca2b18becc7040aa3c035822b59ac, type: 3}
   <MergeItem>k__BackingField: {fileID: 6070556825159037575, guid: c4c4598410520954ea0e5cdddb7ca094, type: 3}
   <TankPrice>k__BackingField: 1000
-  <TanksForLevelUp>k__BackingField: 19
+  <TanksForLevelUp>k__BackingField: 18
