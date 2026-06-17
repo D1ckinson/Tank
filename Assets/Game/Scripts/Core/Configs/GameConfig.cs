@@ -22,7 +22,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		[field: SerializeField] public Tank[] Tanks { get; private set; }
 		[field: SerializeField] public MergeItem MergeItem { get; private set; }
 		[field: SerializeField] public int TankPrice { get; private set; } = 1000;
-		[field: SerializeField] public int TanksForLevelUp { get; private set; } = 18;
+		[field: SerializeField] public int TanksForLevelUp { get; private set; } = 17;
 
 		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment => _menuEnvironment;
 

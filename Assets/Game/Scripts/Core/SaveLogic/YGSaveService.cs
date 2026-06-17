@@ -59,7 +59,7 @@ namespace YG
 	{
 		public int[] MergeGridLevels = new int[] { -1, -1, -1, -1, -1, -1, -1, -1, -1, };
 		public int TankLevel;
-		public int Money = 100000;
+		public int Money = 1000000;
 		public int BoughtTanksCount;
 		public int GameLevel;
 	}

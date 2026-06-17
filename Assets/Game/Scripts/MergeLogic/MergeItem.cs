@@ -115,6 +115,7 @@ namespace Assets.Game.Scripts.MergeLogic
 		private void OnDragStart()
 		{
 			_collider.enabled = true;
+			_targetTankPanel = _tankPanel;
 		}
 
 		private void OnDragEnd()

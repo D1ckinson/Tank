@@ -51,8 +51,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				tankPanel.SetItem(mergeItem);
 			}
 
-			_mergePanel.PanelUpdate += UpdateBuyButtonView;
-			_mergePanel.PanelUpdate += SaveField;
+			_mergePanel.PanelSetItem += UpdateBuyButtonView;
+			_mergePanel.PanelSetItem += SaveField;
+			_mergePanel.PanelCleaned += UpdateBuyButtonView;
 
 			CreateUi();
 		}
@@ -66,8 +67,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			if (_mergePanel != null)
 			{
-				_mergePanel.PanelUpdate -= UpdateBuyButtonView;
-				_mergePanel.PanelUpdate -= SaveField;
+				_mergePanel.PanelSetItem -= UpdateBuyButtonView;
+				_mergePanel.PanelSetItem -= SaveField;
+				_mergePanel.PanelCleaned -= UpdateBuyButtonView;
 			}
 		}
 
@@ -83,10 +85,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_menuWindow.MoneyCountText.SetText(saveService.Money);
 
 			BuyTankButton buyTankButton = _menuWindow.BuyTankButton;
-
 			buyTankButton.Button.Subscribe(BuyTank);
-			buyTankButton.PriceText.SetText(CalculatePrice());
-			buyTankButton.LevelProgressBar.value = saveService.BoughtTanksCount % gameConfig.TanksForLevelUp;
 
 			UpdateBuyButtonView();
 		}
@@ -120,7 +119,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			MergeItem item = _gameData.GameConfig.MergeItem.Instantiate();
 
-			item.Init(_gameData.GameConfig.Tanks, 0, panel);
+			item.Init(_gameData.GameConfig.Tanks, GetSpawnLevel(), panel);
 			panel.SetItem(item);
 
 			ISaveService saveService = _gameData.SaveService;
@@ -137,21 +136,26 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			BuyTankButton buyTankButton = _menuWindow.BuyTankButton;
 			ISaveService saveService = _gameData.SaveService;
 
+			int price = CalculatePrice();
+
 			bool canBuy = _mergePanel.Panels.Any(panel => panel.IsEmpty)
-				&& saveService.Money >= CalculatePrice();
+				&& saveService.Money >= price;
 
 			buyTankButton.Button.interactable = canBuy;
 			buyTankButton.Notification.SetActive(canBuy);
 
-			IGameConfig gameConfig = _gameData.GameConfig;
+			int levelProgress = saveService.BoughtTanksCount % _gameData.GameConfig.TanksForLevelUp;
 
-			int spawnLevel = saveService.BoughtTanksCount / gameConfig.TanksForLevelUp;
-			int levelProgress = saveService.BoughtTanksCount % gameConfig.TanksForLevelUp;
-
-			buyTankButton.LevelNumber.SetText(spawnLevel);
+			buyTankButton.LevelNumber.SetText(GetSpawnLevel());
 			buyTankButton.LevelProgressBar.value = levelProgress;
+			buyTankButton.PriceText.SetText(price);
 
 			_menuWindow.MoneyCountText.SetText(saveService.Money);
+		}
+
+		private int GetSpawnLevel()
+		{
+			return _gameData.SaveService.BoughtTanksCount / _gameData.GameConfig.TanksForLevelUp;
 		}
 	}
 }

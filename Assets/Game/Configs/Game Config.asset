@@ -23,4 +23,13 @@ MonoBehaviour:
   <MergePanel>k__BackingField: {fileID: 1304101394511491795, guid: 31320687e6ef73e4689792225f1899d9, type: 3}
   <Tanks>k__BackingField:
   - {fileID: 4177030344112816276, guid: 7003a0c28ed131a478b0f72c7c26bd39, type: 3}
+  - {fileID: 8611767396056641971, guid: 64bdfd1708b53a541a21ebad7aca690e, type: 3}
+  - {fileID: 4562107206664540133, guid: 69015384c6a9b1e4db636bb8e7a5d2ba, type: 3}
+  - {fileID: 5996491792437611319, guid: af0b5f84d14d0a041b3bfb760a1d4af3, type: 3}
+  - {fileID: 2702435650622196186, guid: 4603ef3b9d024fa4bbcb00ba278571a4, type: 3}
+  - {fileID: 7978899965197524747, guid: 1e2ce1735af75e14ba7fcf207f096bea, type: 3}
+  - {fileID: 5519750725509876529, guid: de6a33d499d07db40bf3b6e029bf10b6, type: 3}
+  - {fileID: 4372647554790369704, guid: 4b7ca2b18becc7040aa3c035822b59ac, type: 3}
   <MergeItem>k__BackingField: {fileID: 6070556825159037575, guid: c4c4598410520954ea0e5cdddb7ca094, type: 3}
+  <TankPrice>k__BackingField: 1000
+  <TanksForLevelUp>k__BackingField: 19
