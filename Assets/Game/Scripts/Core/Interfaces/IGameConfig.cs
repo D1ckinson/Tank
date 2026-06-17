@@ -11,5 +11,7 @@ namespace Assets.Game.Scripts.Core.Interfaces
 		public MergePanel MergePanel { get; }
 		public Tank[] Tanks { get; }
 		public MergeItem MergeItem { get; }
+		public int TankPrice { get; }
+		public int TanksForLevelUp { get; }
 	}
 }

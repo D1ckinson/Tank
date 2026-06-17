@@ -15,7 +15,7 @@ namespace Assets.Game.Scripts.Core.SaveLogic
 		public int[] MergeGridLevels => _saves.MergeGridLevels.ToArray();
 		public int TankLevel => _saves.TankLevel;
 		public int Money => _saves.Money;
-		public int MergeCount => _saves.MergeCount;
+		public int BoughtTanksCount => _saves.BoughtTanksCount;
 		public int GameLevel => _saves.GameLevel;
 	}
 }
@@ -27,7 +27,7 @@ namespace YG
 		public int[] MergeGridLevels = new int[9];
 		public int TankLevel;
 		public int Money;
-		public int MergeCount;
+		public int BoughtTanksCount;
 		public int GameLevel;
 	}
 }

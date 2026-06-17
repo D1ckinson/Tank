@@ -22,14 +22,14 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void Start()
 		{
-			CreateUi();
-
 			IGameConfig gameConfig = _gameData.GameConfig;
 			ISaveService saveService = _gameData.SaveService;
 
 			gameConfig.MenuEnvironment[Biome.Winter].Instantiate();
 
 			_mergePanel = gameConfig.MergePanel.Instantiate();
+			_mergePanel.PanelFreed += ToggleBuyButton;
+
 			Tank[] tanks = gameConfig.Tanks;
 
 			int[] mergeGridLevels = saveService.MergeGridLevels;
@@ -52,6 +52,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				mergeItem.Init(tanks, tankLevel, tankPanel);
 				tankPanel.SetItem(mergeItem);
 			}
+
+			CreateUi();
 		}
 
 		private void OnDestroy()
@@ -60,18 +62,46 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			{
 				_menuWindow.BuyTankButton.Button.Unsubscribe(BuyTank);
 			}
+
+			if (_mergePanel != null)
+			{
+				_mergePanel.PanelFreed -= ToggleBuyButton;
+			}
 		}
 
 		private void CreateUi()
 		{
 			IUiConfig uiConfig = _gameData.UiConfig;
+			ISaveService saveService = _gameData.SaveService;
+			IGameConfig gameConfig = _gameData.GameConfig;
+
+			int price = CalculatePrice();
+
 			MenuCanvas menuCanvas = uiConfig.Get<MenuCanvas>().Instantiate();
 
 			_menuWindow = uiConfig.Get<MenuWindow>().Instantiate(menuCanvas.MenuContainer);
+			_menuWindow.MoneyCountText.SetText(saveService.Money);
 
 			BuyTankButton buyTankButton = _menuWindow.BuyTankButton;
+
 			buyTankButton.Button.Subscribe(BuyTank);
-			//buyTankButton.PriceText.SetText();
+			buyTankButton.PriceText.SetText(price);
+			buyTankButton.LevelProgressBar.value = saveService.BoughtTanksCount % gameConfig.TanksForLevelUp;
+
+			ToggleBuyButton();
+		}
+
+		private int CalculatePrice()
+		{
+			if (_gameData == null)
+			{
+				return 0;
+			}
+
+			IGameConfig gameConfig = _gameData.GameConfig;
+			ISaveService saveService = _gameData.SaveService;
+
+			return gameConfig.TankPrice * ((saveService.BoughtTanksCount / gameConfig.TanksForLevelUp) + 1);
 		}
 
 		private void BuyTank()
@@ -87,6 +117,18 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			item.Init(_gameData.GameConfig.Tanks, 0, panel);
 
 			panel.SetItem(item);
+			ToggleBuyButton();
+		}
+
+		private void ToggleBuyButton()
+		{
+			//BuyTankButton buyTankButton = _menuWindow.BuyTankButton;
+
+			//bool canBuy = _mergePanel.Panels.Any(panel => panel.IsEmpty)
+			//	&& _gameData.SaveService.Money >= CalculatePrice();
+
+			//buyTankButton.Button.interactable = canBuy;
+			//buyTankButton.Notification.SetActive(canBuy);
 		}
 	}
 }

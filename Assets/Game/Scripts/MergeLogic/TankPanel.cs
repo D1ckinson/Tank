@@ -1,4 +1,5 @@
-﻿using Assets.Scripts.Tools.Base;
+﻿using System;
+using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.MergeLogic
@@ -6,15 +7,51 @@ namespace Assets.Game.Scripts.MergeLogic
 	public class TankPanel : MonoBehaviour
 	{
 		[SerializeField] private Transform _itemPoint;
+		[SerializeField] private Renderer _renderer;
 
-		private MergeItem _item;
+		private Color _defaultColor;
 
-		public bool IsEmpty => _item == null;
+		public event Action OnClean;
+
+		public MergeItem Item { get; private set; }
+		public bool IsEmpty => Item == null;
+		public Vector3 ItemPosition => _itemPoint.position;
+
+		private void Awake()
+		{
+			_defaultColor = _renderer.material.color;
+		}
+
+		private void OnDestroy()
+		{
+			OnClean = null;
+		}
 
 		public void SetItem(MergeItem mergeItem)
 		{
-			_item = mergeItem.ThrowIfNull();
-			_item.transform.position = _itemPoint.position;
+			Item = mergeItem.ThrowIfNull();
+			Item.transform.position = _itemPoint.position;
+		}
+
+		public void Clean()
+		{
+			Item = null;
+			OnClean?.Invoke();
+		}
+
+		public void Highlight(Color color)
+		{
+			SetColor(color);
+		}
+
+		public void ResetHighlight()
+		{
+			SetColor(_defaultColor);
+		}
+
+		private void SetColor(Color color)
+		{
+			_renderer.material.color = color;
 		}
 	}
 }

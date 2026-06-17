@@ -5,7 +5,7 @@
 		public int[] MergeGridLevels { get; }
 		public int TankLevel { get; }
 		public int Money { get; }
-		public int MergeCount {  get; }
+		public int BoughtTanksCount {  get; }
 		public int GameLevel {  get; }
 	}
 }
