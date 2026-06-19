@@ -95,16 +95,6 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_gameData.SaveService.SaveField(_mergePanel.Panels);
 		}
 
-		private int CalculatePrice()
-		{
-			if (_gameData == null)
-			{
-				return 0;
-			}
-
-			return _gameData.GameConfig.TankPrice * (GetSpawnLevel() + 1);
-		}
-
 		private void BuyTank()
 		{
 			TankPanel panel = _mergePanel.Panels.FirstOrDefault(panel => panel.IsEmpty);
@@ -116,12 +106,12 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			MergeItem item = _gameData.GameConfig.MergeItem.Instantiate();
 
-			item.Init(_gameData.GameConfig.Tanks, GetSpawnLevel(), panel);
+			item.Init(_gameData.GameConfig.Tanks, _gameData.SpawnLevel, panel);
 			panel.SetItem(item);
 
 			ISaveService saveService = _gameData.SaveService;
 
-			saveService.SpendMoney(CalculatePrice());
+			saveService.SpendMoney(_gameData.TankPrice);
 			saveService.IncreaseBoughtTanksCount();
 			saveService.SaveField(_mergePanel.Panels);
 
@@ -133,53 +123,18 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			BuyTankButton buyTankButton = _menuWindow.BuyTankButton;
 			ISaveService saveService = _gameData.SaveService;
 
-			int price = CalculatePrice();
+			int price = _gameData.TankPrice;
 
 			bool canBuy = _mergePanel.Panels.Any(panel => panel.IsEmpty)
 				&& saveService.Money >= price;
 
 			buyTankButton.Button.interactable = canBuy;
 			buyTankButton.Notification.SetActive(canBuy);
-
-			int boughtCount = saveService.BoughtTanksCount;
-			int tanksForNextLevels = _gameData.GameConfig.TanksForLevelUp;
-			int tanksForFirstLevel = _gameData.GameConfig.TanksForLevelUp * 2;
-
-			int levelProgress = 0;
-			int maxProgressBarValue = tanksForNextLevels;
-
-			if (boughtCount < tanksForFirstLevel)
-			{
-				levelProgress = boughtCount;
-				maxProgressBarValue = tanksForFirstLevel;
-			}
-			else
-			{
-				levelProgress = (boughtCount - tanksForFirstLevel) % tanksForNextLevels;
-			}
-
-			buyTankButton.LevelNumber.SetText(GetSpawnLevel());
+			buyTankButton.LevelNumber.SetText(_gameData.SpawnLevel);
 			buyTankButton.PriceText.SetText(price);
-			buyTankButton.LevelProgressBar.maxValue = maxProgressBarValue;
-			buyTankButton.LevelProgressBar.value = levelProgress;
+			buyTankButton.LevelProgressBar.value = _gameData.LevelProgressNormalized;
 
 			_menuWindow.MoneyCountText.SetText(saveService.Money);
-		}
-
-		private int GetSpawnLevel()
-		{
-			int boughtCount = _gameData.SaveService.BoughtTanksCount;
-			int tanksForNextLevels = _gameData.GameConfig.TanksForLevelUp;
-			int tanksForFirstLevel = tanksForNextLevels * 2;
-
-			if (boughtCount < tanksForFirstLevel)
-			{
-				return 0;
-			}
-
-			int remainingCount = boughtCount - tanksForFirstLevel;
-
-			return 1 + (remainingCount / tanksForNextLevels);
 		}
 	}
 }

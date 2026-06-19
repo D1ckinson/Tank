@@ -22,11 +22,54 @@ namespace Assets.Game.Scripts.Core.Base
 			public readonly IUiConfig UiConfig;
 			public readonly ISaveService SaveService;
 
+			public int SpawnLevel => GetSpawnLevel();
+			public float LevelProgressNormalized => GetLevelProgressNormalized();
+			public int TankPrice => GameConfig.TankPrice * (SpawnLevel + 1);
+
+			private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
+
 			public GameData(IGameConfig gameConfig, IUiConfig uiConfig, ISaveService saveService)
 			{
 				GameConfig = gameConfig.ThrowIfNull();
 				UiConfig = uiConfig.ThrowIfNull();
 				SaveService = saveService.ThrowIfNull();
+			}
+
+			private int GetSpawnLevel()
+			{
+				int boughtCount = SaveService.BoughtTanksCount;
+				int tanksForNextLevels = GameConfig.TanksForLevelUp;
+
+				if (boughtCount < TanksForFirstLevel)
+				{
+					return 0;
+				}
+
+				int remainingCount = boughtCount - TanksForFirstLevel;
+
+				return 1 + (remainingCount / tanksForNextLevels);
+			}
+
+			private float GetLevelProgressNormalized()
+			{
+				int boughtCount = SaveService.BoughtTanksCount;
+				int tanksForNextLevels = GameConfig.TanksForLevelUp;
+
+				float currentProgress;
+				float maxProgressValue;
+
+				if (boughtCount < TanksForFirstLevel)
+				{
+					currentProgress = boughtCount;
+					maxProgressValue = TanksForFirstLevel;
+				}
+				else
+				{
+					currentProgress = (boughtCount - TanksForFirstLevel) % tanksForNextLevels;
+					maxProgressValue = tanksForNextLevels;
+				}
+
+				return maxProgressValue == 0f ? 0f : currentProgress / maxProgressValue;
 			}
 		}
 	}

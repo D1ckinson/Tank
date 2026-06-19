@@ -216,7 +216,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f378d15928ce4342b03b2482cfbc22a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <LevelView>k__BackingField: {fileID: 0}
 --- !u!1 &2594443887832802848
 GameObject:
   m_ObjectHideFlags: 0
