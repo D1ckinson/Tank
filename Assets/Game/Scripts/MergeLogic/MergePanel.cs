@@ -1,21 +1,28 @@
 ﻿using System;
 using Assets.Scripts.Tools.Base;
+using TMPro;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.MergeLogic
 {
 	public class MergePanel : MonoBehaviour
 	{
-		[field: SerializeField] public Transform TankPoint { get; private set; }
+		[SerializeField] private Transform _tankPoint;
+
+		private Transform _currentTankView;
+
+		[field: SerializeField] public TMP_Text TankLevelText { get; private set; }
 		[field: SerializeField] public TankPanel[] Panels { get; private set; }
 
 		public event Action PanelSetItem;
 		public event Action PanelCleaned;
+		public event Action<int> ItemIncreaseLevel;
 
 		private void Awake()
 		{
 			Panels.ForEach(panel => panel.ItemSet += NotifyItemSet);
 			Panels.ForEach(panel => panel.Cleaned += NotifyItemClean);
+			Panels.ForEach(panel => panel.ItemIncreaseLevel += NotifyItemIncreaseLevel);
 		}
 
 		private void OnDestroy()
@@ -26,11 +33,24 @@ namespace Assets.Game.Scripts.MergeLogic
 				{
 					panel.ItemSet -= NotifyItemSet;
 					panel.ItemSet -= NotifyItemClean;
+					panel.ItemIncreaseLevel -= NotifyItemIncreaseLevel;
 				}
 			}
 
 			PanelSetItem = null;
 			PanelCleaned = null;
+			ItemIncreaseLevel = null;
+		}
+
+		public void SetCurrentTankView(Transform transform)
+		{
+			if (_currentTankView != null)
+			{
+				_currentTankView.DestroyGameObject();
+			}
+
+			_currentTankView = transform.ThrowIfNull();
+			_currentTankView.SetPositionAndRotation(_tankPoint.position, _tankPoint.rotation);
 		}
 
 		private void NotifyItemClean()
@@ -41,6 +61,11 @@ namespace Assets.Game.Scripts.MergeLogic
 		private void NotifyItemSet()
 		{
 			PanelSetItem?.Invoke();
+		}
+
+		private void NotifyItemIncreaseLevel(int level)
+		{
+			ItemIncreaseLevel?.Invoke(level);
 		}
 	}
 }

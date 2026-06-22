@@ -1,5 +1,5 @@
 ﻿using System;
-using Assets.Game.Scripts.Core.Base;
+using Assets.Game.Scripts.Tanks;
 using Assets.Scripts.Tools.Base;
 using TMPro;
 #if UNITY_EDITOR
@@ -22,6 +22,8 @@ namespace Assets.Game.Scripts.MergeLogic
 		private TankPanel _tankPanel;
 		private TankPanel _targetTankPanel;
 		private Tank[] _tanks;
+
+		public event Action<int> LevelRaised;
 
 		public int TankLevel { get; private set; }
 
@@ -59,6 +61,8 @@ namespace Assets.Game.Scripts.MergeLogic
 				_mouseDragger.OnDragStart -= OnDragStart;
 				_mouseDragger.OnDragEnd -= OnDragEnd;
 			}
+
+			LevelRaised = null;
 		}
 
 		private void OnTriggerEnter(Collider other)
@@ -97,6 +101,7 @@ namespace Assets.Game.Scripts.MergeLogic
 			TankLevel++;
 
 			SetView();
+			LevelRaised?.Invoke(TankLevel);
 		}
 
 		private void SetView()
@@ -108,7 +113,7 @@ namespace Assets.Game.Scripts.MergeLogic
 				_model.DestroyGameObject();
 			}
 
-			_model = _tanks[TankLevel % _tanks.Length].Instantiate(_itemPoint).transform;
+			_model = _tanks.GetCyclic(TankLevel).Instantiate(_itemPoint).transform;
 			_model.ScaleTo(_modelScale);
 		}
 

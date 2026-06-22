@@ -2,7 +2,6 @@
 using Assets.Game.Scripts.Core.Configs;
 using Assets.Game.Scripts.Extensions;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Assets.Game.Scripts.Core.Bootstraps
 {
@@ -28,7 +27,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void Start()
 		{
-			SceneManager.LoadScene((int)SceneName.Menu);
+			SceneName.Menu.Load();
 		}
 	}
 }

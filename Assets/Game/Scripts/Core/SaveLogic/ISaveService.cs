@@ -7,12 +7,14 @@ namespace Assets.Game.Scripts.Core.SaveLogic
 		public int[] MergeGridLevels { get; }
 		public int TankLevel { get; }
 		public int Money { get; }
-		public int BoughtTanksCount {  get; }
-		public int GameLevel {  get; }
+		public int BoughtTanksCount { get; }
+		public int GameLevel { get; }
 
 		public void IncreaseBoughtTanksCount();
 
 		public void SaveField(TankPanel[] tankPanels);
+
+		public void SaveTankLevel(int level);
 
 		public void SpendMoney(int amount);
 	}

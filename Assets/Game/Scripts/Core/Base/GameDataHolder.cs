@@ -21,6 +21,7 @@ namespace Assets.Game.Scripts.Core.Base
 			public readonly IGameConfig GameConfig;
 			public readonly IUiConfig UiConfig;
 			public readonly ISaveService SaveService;
+			public readonly ILevelSetter LevelSetter;
 
 			public int SpawnLevel => GetSpawnLevel();
 			public float LevelProgressNormalized => GetLevelProgressNormalized();
@@ -33,6 +34,8 @@ namespace Assets.Game.Scripts.Core.Base
 				GameConfig = gameConfig.ThrowIfNull();
 				UiConfig = uiConfig.ThrowIfNull();
 				SaveService = saveService.ThrowIfNull();
+
+				LevelSetter = new LevelSetter(GameConfig);
 			}
 
 			private int GetSpawnLevel()

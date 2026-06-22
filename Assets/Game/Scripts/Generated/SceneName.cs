@@ -6,9 +6,19 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
+using UnityEngine.SceneManagement;
+
 public enum SceneName
 {
 	Init,
 	Menu,
 	Battle,
+}
+
+public static class SceneNameExtension
+{
+	public static void Load(this SceneName sceneName)
+	{
+		SceneManager.LoadScene(sceneName.ToString());
+	}
 }

@@ -42,6 +42,13 @@ namespace Assets.Game.Scripts.Core.SaveLogic
 			YG2.SaveProgress();
 		}
 
+		public void SaveTankLevel(int level)
+		{
+			_saves.TankLevel = level.ThrowIfNegative();
+
+			YG2.SaveProgress();
+		}
+
 		public void SpendMoney(int amount)
 		{
 			amount.ThrowIfNegative().ThrowIfMoreThan(Money);

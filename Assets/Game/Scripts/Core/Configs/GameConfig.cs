@@ -2,6 +2,8 @@
 using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.MergeLogic;
+using Assets.Game.Scripts.Tanks;
+
 #if UNITY_EDITOR
 using Assets.Scripts.Tools.Base;
 #endif
@@ -17,6 +19,8 @@ namespace Assets.Game.Scripts.Core.Configs
 	public class GameConfig : ScriptableObject, IGameConfig
 	{
 		[SerializeField] private SerializedDictionary<Biome, Transform> _menuEnvironment;
+		[SerializeField] private SerializedDictionary<Biome, Material> _skyboxes;
+		[SerializeField] private LevelConfig[] _levelConfigs;
 
 		[field: SerializeField] public MergePanel MergePanel { get; private set; }
 		[field: SerializeField] public Tank[] Tanks { get; private set; }
@@ -25,6 +29,9 @@ namespace Assets.Game.Scripts.Core.Configs
 		[field: SerializeField] public int TanksForLevelUp { get; private set; } = 17;
 
 		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment => _menuEnvironment;
+		public IReadOnlyDictionary<Biome, Material> Skyboxes => _skyboxes;
+
+		public ILevelConfig[] LevelConfigs => _levelConfigs;
 
 #if UNITY_EDITOR
 		private void OnValidate()

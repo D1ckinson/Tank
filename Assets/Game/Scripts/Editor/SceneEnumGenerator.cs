@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using UnityEditor;
+using UnityEngine.SceneManagement;
 
 namespace Assets.Game.Scripts.Editor
 {
@@ -56,6 +57,9 @@ namespace Assets.Game.Scripts.Editor
 			stringBuilder.AppendLine("//------------------------------------------------------------------------------");
 			stringBuilder.AppendLine();
 
+			stringBuilder.AppendLine("using UnityEngine.SceneManagement;");
+			stringBuilder.AppendLine();
+
 			stringBuilder.AppendLine($"public enum {EnumName}");
 			stringBuilder.AppendLine("{");
 
@@ -64,6 +68,15 @@ namespace Assets.Game.Scripts.Editor
 				stringBuilder.AppendLine($"	{name},");
 			}
 
+			stringBuilder.AppendLine("}");
+			stringBuilder.AppendLine();
+
+			stringBuilder.AppendLine($"public static class {EnumName}Extension");
+			stringBuilder.AppendLine("{");
+			stringBuilder.AppendLine("	public static void Load(this SceneName sceneName)");
+			stringBuilder.AppendLine("	{");
+			stringBuilder.AppendLine("		SceneManager.LoadScene(sceneName.ToString());");
+			stringBuilder.AppendLine("	}");
 			stringBuilder.AppendLine("}");
 
 			string classText = stringBuilder.ToString();
