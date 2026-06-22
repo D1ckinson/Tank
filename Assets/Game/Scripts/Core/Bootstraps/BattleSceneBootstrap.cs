@@ -2,6 +2,7 @@
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.Tanks;
+using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Core.Bootstraps
@@ -22,16 +23,17 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			ILevelSetter levelSetter = _gameData.LevelSetter;
 
 			LevelEnvironment levelEnvironment = levelSetter.SetLevel(saveService.GameLevel);
+			Tank tank = _gameData.TankFactory.Create(saveService.TankLevel);
 
+			tank.SetPosition(levelEnvironment.PlayerPoint);
 
+			levelEnvironment.OrbitCamera.Init(_gameData.InputReader);
+			_gameData.InputReader.Enable();
 		}
-	}
 
-	public class TankFactory
-	{
-		public Tank Create()
+		private void OnDestroy()
 		{
-			return null;
+			_gameData.InputReader.Disable();
 		}
 	}
 }

@@ -42,35 +42,4 @@ namespace Assets.Game.Scripts.Tanks
 
 		}
 	}
-
-	[CreateAssetMenu(menuName = "Configs/Tank Config")]
-	public class TankConfig : ScriptableObject
-	{
-		[field: SerializeField]
-		public Bullet Bullet { get; private set; }
-
-		[field: SerializeField]
-		public Bullet SpecialBullet { get; private set; }
-
-		[field: SerializeField]
-		[field: Min(1)]
-		public int ShootCount { get; private set; } = 4;
-
-		[field: SerializeField]
-		[field: Min(1f)]
-		public float ReloadTime { get; private set; } = 2f;
-
-		private void OnEnable()
-		{
-			if (SpecialBullet == null)
-			{
-				SpecialBullet = Bullet;
-			}
-		}
-	}
-
-	public abstract class Bullet : MonoBehaviour
-	{
-
-	}
 }

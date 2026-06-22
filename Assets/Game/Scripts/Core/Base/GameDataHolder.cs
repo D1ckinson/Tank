@@ -1,5 +1,7 @@
 ﻿using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
+using Assets.Game.Scripts.Inputs;
+using Assets.Game.Scripts.Tanks;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -9,11 +11,14 @@ namespace Assets.Game.Scripts.Core.Base
 	{
 		public GameData Data { get; private set; }
 
+		private void OnDestroy()
+		{
+			Data?.InputReader.Dispose();
+		}
+
 		public void Init(IGameConfig gameConfig, IUiConfig uiConfig)
 		{
-			ISaveService saveService = new YGSaveService();
-
-			Data = new(gameConfig, uiConfig, saveService);
+			Data = new(gameConfig, uiConfig);
 		}
 
 		public class GameData
@@ -22,6 +27,8 @@ namespace Assets.Game.Scripts.Core.Base
 			public readonly IUiConfig UiConfig;
 			public readonly ISaveService SaveService;
 			public readonly ILevelSetter LevelSetter;
+			public readonly ITankFactory TankFactory;
+			public readonly InputReader InputReader;
 
 			public int SpawnLevel => GetSpawnLevel();
 			public float LevelProgressNormalized => GetLevelProgressNormalized();
@@ -29,13 +36,17 @@ namespace Assets.Game.Scripts.Core.Base
 
 			private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
 
-			public GameData(IGameConfig gameConfig, IUiConfig uiConfig, ISaveService saveService)
+			public GameData(IGameConfig gameConfig, IUiConfig uiConfig)
 			{
 				GameConfig = gameConfig.ThrowIfNull();
 				UiConfig = uiConfig.ThrowIfNull();
-				SaveService = saveService.ThrowIfNull();
 
+				SaveService = new YGSaveService();
 				LevelSetter = new LevelSetter(GameConfig);
+				TankFactory = new TankFactory(GameConfig);
+
+				InputMap inputMap = new();
+				InputReader = new(inputMap);
 			}
 
 			private int GetSpawnLevel()

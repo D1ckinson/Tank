@@ -6,5 +6,6 @@ namespace Assets.Game.Scripts.Core.Base
 	{
 		[field: SerializeField] public Transform[] EnemyPoints { get; private set; }
 		[field: SerializeField] public Transform PlayerPoint { get; private set; }
+		[field: SerializeField] public OrbitCamera OrbitCamera { get; private set; }
 	}
 }

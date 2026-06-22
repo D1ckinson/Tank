@@ -546,6 +546,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f378d15928ce4342b03b2482cfbc22a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _shootPoints:
+  - {fileID: 4713658550479917580}
 --- !u!1 &6029273034108869916
 GameObject:
   m_ObjectHideFlags: 0

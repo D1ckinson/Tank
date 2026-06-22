@@ -1,0 +1,46 @@
+{
+    "version": 1,
+    "name": "Input Actions Map",
+    "maps": [
+        {
+            "name": "Player",
+            "id": "75427a53-1f06-473f-9c3b-f0d1f5ac7d6a",
+            "actions": [
+                {
+                    "name": "Delta",
+                    "type": "Value",
+                    "id": "c8939474-4934-4bbe-9903-e8d6cb90480f",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "75ef3b0c-de3a-4518-8a59-78469e898b70",
+                    "path": "<Mouse>/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Delta",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8bec0f6e-8178-432a-a63a-780e73bf7976",
+                    "path": "<Touchscreen>/primaryTouch/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Delta",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

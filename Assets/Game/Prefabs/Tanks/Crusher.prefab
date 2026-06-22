@@ -43,7 +43,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5828252516082884851}
   m_Layer: 0
-  m_Name: BulletPoint
+  m_Name: Shoot Point 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -110,6 +110,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f378d15928ce4342b03b2482cfbc22a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _shootPoints:
+  - {fileID: 5828252516082884851}
+  - {fileID: 5559445518193619042}
+  - {fileID: 8072614782293542675}
 --- !u!1 &1080902460292215550
 GameObject:
   m_ObjectHideFlags: 0
@@ -346,7 +350,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8072614782293542675}
   m_Layer: 0
-  m_Name: BulletPoint (2)
+  m_Name: Shoot Point 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -377,7 +381,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5559445518193619042}
   m_Layer: 0
-  m_Name: BulletPoint (1)
+  m_Name: Shoot Point 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -768,7 +772,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7063981840839421248}
   m_Layer: 0
-  m_Name: BulletPoints
+  m_Name: Shoot Points
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

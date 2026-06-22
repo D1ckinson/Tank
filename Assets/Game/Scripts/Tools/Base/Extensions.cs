@@ -371,6 +371,19 @@ namespace Assets.Scripts.Tools.Base
 			}
 		}
 
+		public static void ClampThis(this ref float value, float min, float max)
+		{
+			if (value < min)
+			{
+				value = min;
+			}
+
+			if (value > max)
+			{
+				value = max;
+			}
+		}
+
 		public static int Clamp(this int value, int min, int max)
 		{
 			if (value < min)

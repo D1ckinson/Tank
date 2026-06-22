@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Core.Interfaces
 {
-	public interface IGameConfig : ILevelSetterData
+	public interface IGameConfig : ILevelSetterData, ITankFactoryData
 	{
 		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment { get; }
 		public MergePanel MergePanel { get; }

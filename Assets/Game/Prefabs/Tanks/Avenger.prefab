@@ -152,6 +152,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f378d15928ce4342b03b2482cfbc22a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _shootPoints:
+  - {fileID: 4086251197377362575}
 --- !u!1 &2850911396879850669
 GameObject:
   m_ObjectHideFlags: 0
@@ -228,7 +230,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4086251197377362575}
   m_Layer: 0
-  m_Name: ShootPoint
+  m_Name: Shoot Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

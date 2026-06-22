@@ -116,7 +116,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6292819314116581593}
   m_Layer: 0
-  m_Name: ShootPoints
+  m_Name: Shoot Points
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -151,9 +151,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1921284516603617031}
   m_Layer: 0
-  m_Name: ShootPoint (1)
+  m_Name: Shoot Point 2
   m_TagString: Untagged
-  m_Icon: {fileID: 7866945982896999795, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -527,9 +527,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8294315885147702289}
   m_Layer: 0
-  m_Name: ShootPoint (2)
+  m_Name: Shoot Point 3
   m_TagString: Untagged
-  m_Icon: {fileID: 7866945982896999795, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -644,9 +644,9 @@ GameObject:
   m_Component:
   - component: {fileID: 94505267406172592}
   m_Layer: 0
-  m_Name: ShootPoint (3)
+  m_Name: Shoot Point 4
   m_TagString: Untagged
-  m_Icon: {fileID: 7866945982896999795, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -829,6 +829,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f378d15928ce4342b03b2482cfbc22a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _shootPoints:
+  - {fileID: 4660923628744035451}
+  - {fileID: 1921284516603617031}
+  - {fileID: 8294315885147702289}
+  - {fileID: 94505267406172592}
 --- !u!1 &9209944160729769985
 GameObject:
   m_ObjectHideFlags: 0
@@ -839,9 +844,9 @@ GameObject:
   m_Component:
   - component: {fileID: 4660923628744035451}
   m_Layer: 0
-  m_Name: ShootPoint
+  m_Name: Shoot Point 1
   m_TagString: Untagged
-  m_Icon: {fileID: 7866945982896999795, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1

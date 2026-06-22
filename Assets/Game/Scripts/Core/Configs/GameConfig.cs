@@ -3,15 +3,13 @@ using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.Tanks;
+using AYellowpaper.SerializedCollections;
+using UnityEngine;
 
 #if UNITY_EDITOR
 using Assets.Scripts.Tools.Base;
-#endif
-using AYellowpaper.SerializedCollections;
-#if UNITY_EDITOR
 using UnityEditor;
 #endif
-using UnityEngine;
 
 namespace Assets.Game.Scripts.Core.Configs
 {
@@ -23,6 +21,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		[SerializeField] private LevelConfig[] _levelConfigs;
 
 		[field: SerializeField] public MergePanel MergePanel { get; private set; }
+		[field: SerializeField] public TankConfig[] TankConfigs { get; private set; }
 		[field: SerializeField] public Tank[] Tanks { get; private set; }
 		[field: SerializeField] public MergeItem MergeItem { get; private set; }
 		[field: SerializeField] public int TankPrice { get; private set; } = 1000;
