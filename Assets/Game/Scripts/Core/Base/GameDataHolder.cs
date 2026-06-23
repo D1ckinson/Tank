@@ -1,4 +1,7 @@
-﻿using Assets.Game.Scripts.Core.Interfaces;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.Inputs;
 using Assets.Game.Scripts.Tanks;
@@ -30,9 +33,15 @@ namespace Assets.Game.Scripts.Core.Base
 			public readonly ITankFactory TankFactory;
 			public readonly InputReader InputReader;
 
+			private readonly Dictionary<Biome, ILevelConfig[]> _biomeLevels;
+
 			public int SpawnLevel => GetSpawnLevel();
 			public float LevelProgressNormalized => GetLevelProgressNormalized();
 			public int TankPrice => GameConfig.TankPrice * (SpawnLevel + 1);
+			public int CurrentLevelIndexInBiome => GetCurrentLevelIndexInBiome();
+			public Biome CurrentBiome => GetCurrentBiome();
+			public Biome NextBiome => GetNextBiome();
+			public ILevelConfig[] CurrentBiomeConfigs => _biomeLevels[GetCurrentBiome()];
 
 			private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
 
@@ -47,6 +56,8 @@ namespace Assets.Game.Scripts.Core.Base
 
 				InputMap inputMap = new();
 				InputReader = new(inputMap);
+
+				_biomeLevels = SetBiomeLevels();
 			}
 
 			private int GetSpawnLevel()
@@ -84,6 +95,77 @@ namespace Assets.Game.Scripts.Core.Base
 				}
 
 				return maxProgressValue == 0f ? 0f : currentProgress / maxProgressValue;
+			}
+
+			private Biome GetNextBiome()
+			{
+				Biome[] biomes = GameConfig.BiomeOrder;
+				Biome currentBiome = GetCurrentBiome();
+
+				int biomeIndex = biomes.IndexOf(currentBiome);
+
+				return biomes.GetCyclic(biomeIndex + 1);
+			}
+
+			private Dictionary<Biome, ILevelConfig[]> SetBiomeLevels()
+			{
+				Dictionary<Biome, ILevelConfig[]> biomeLevels = new();
+
+				foreach (Biome biome in Constants.GetEnums<Biome>())
+				{
+					if (biome != Biome.None)
+					{
+						biomeLevels[biome] = GameConfig.LevelConfigs.Where(config => config.Biome == biome).ToArray();
+					}
+				}
+
+				return biomeLevels;
+			}
+
+			private int GetCurrentLevelIndexInBiome()
+			{
+				ILevelConfig[] currentConfigs = GetCurrentBiomeLevelConfigs();
+				int levelIndex = SaveService.GameLevel % GameConfig.LevelConfigs.Length;
+
+				foreach (Biome biome in GameConfig.BiomeOrder)
+				{
+					ILevelConfig[] configs = _biomeLevels[biome];
+
+					if (configs == currentConfigs)
+					{
+						return levelIndex;
+					}
+
+					levelIndex -= configs.Length;
+				}
+
+				return 0;
+			}
+
+			private Biome GetCurrentBiome()
+			{
+				return GetCurrentBiomeLevelConfigs()[0].Biome;
+			}
+
+			private ILevelConfig[] GetCurrentBiomeLevelConfigs()
+			{
+				int levelIndex = SaveService.GameLevel % GameConfig.LevelConfigs.Length;
+
+				foreach (Biome biome in GameConfig.BiomeOrder)
+				{
+					ILevelConfig[] levelConfigs = _biomeLevels[biome];
+					int biomeLevelsCount = levelConfigs.Length;
+
+					if (levelIndex >= biomeLevelsCount)
+					{
+						levelIndex -= biomeLevelsCount;
+						continue;
+					}
+
+					return levelConfigs;
+				}
+
+				return _biomeLevels[GameConfig.BiomeOrder[0]];
 			}
 		}
 	}

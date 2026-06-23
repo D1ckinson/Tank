@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
@@ -26,15 +27,13 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			IGameConfig gameConfig = _gameData.GameConfig;
 			ISaveService saveService = _gameData.SaveService;
 
-			gameConfig.MenuEnvironment[Biome.Winter].Instantiate();
+			gameConfig.MenuEnvironment[_gameData.CurrentBiome].Instantiate();
 			_mergePanel = gameConfig.MergePanel.Instantiate();
-
-			Tank[] tanks = gameConfig.Tanks;
-			int[] mergeGridLevels = saveService.MergeGridLevels;
 
 			UpdateTankView();
 
 			int tankLevel;
+			int[] mergeGridLevels = saveService.MergeGridLevels;
 
 			for (int i = 0; i < mergeGridLevels.Length; i++)
 			{
@@ -48,7 +47,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				MergeItem mergeItem = gameConfig.MergeItem.Instantiate();
 				TankPanel tankPanel = _mergePanel.Panels[i];
 
-				mergeItem.Init(tanks, tankLevel, tankPanel);
+				mergeItem.Init(gameConfig.Tanks, tankLevel, tankPanel);
 				tankPanel.SetItem(mergeItem);
 			}
 
@@ -80,18 +79,53 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private void CreateUi()
 		{
 			IUiConfig uiConfig = _gameData.UiConfig;
-			ISaveService saveService = _gameData.SaveService;
 			IGameConfig gameConfig = _gameData.GameConfig;
 
 			MenuCanvas menuCanvas = uiConfig.Get<MenuCanvas>().Instantiate();
-
 			_menuWindow = uiConfig.Get<MenuWindow>().Instantiate(menuCanvas.MenuContainer);
-			_menuWindow.MoneyCountText.SetText(saveService.Money);
+
+			_menuWindow.MoneyCountText.SetText(_gameData.SaveService.Money);
+			_menuWindow.CurrentBiomeIcon.sprite = gameConfig.BiomeIcons[_gameData.CurrentBiome];
+			_menuWindow.NextBiomeIcon.sprite = gameConfig.BiomeIcons[_gameData.NextBiome];
+
+			int levelIndex = _gameData.CurrentLevelIndexInBiome;
+			ILevelConfig[] levelConfigs = _gameData.CurrentBiomeConfigs;
+			LevelView levelViewPrefab = uiConfig.Get<LevelView>();
+
+			IReadOnlyDictionary<LevelStatus, Sprite> levelStatusIcons = gameConfig.LevelStatusIcons;
+			IReadOnlyDictionary<LevelParameter, Sprite> levelParameterIcons = gameConfig.LevelParameterIcons;
+
+			for (int i = 0; i < levelConfigs.Length; i++)
+			{
+				LevelView levelView = levelViewPrefab.Instantiate(_menuWindow.LevelProgressGroup);
+				ILevelConfig levelConfig = levelConfigs[i];
+
+				if (levelParameterIcons.TryGetValue(levelConfig.LevelParameter, out Sprite icon))
+				{
+					levelView.AdditionalIcon.sprite = icon;
+					levelView.AdditionalIcon.Enable();
+				}
+
+				LevelStatus levelStatus;
+
+				if (i < levelIndex)
+				{
+					levelStatus = LevelStatus.Done;
+				}
+				else if (i == levelIndex)
+				{
+					levelStatus = LevelStatus.Current;
+				}
+				else
+				{
+					levelStatus = LevelStatus.Locked;
+				}
+
+				levelView.LevelIcon.sprite = levelStatusIcons[levelStatus];
+			}
 
 			_menuWindow.FightButton.Subscribe(LoadBattleScene);
-
-			BuyTankButton buyTankButton = _menuWindow.BuyTankButton;
-			buyTankButton.Button.Subscribe(BuyTank);
+			_menuWindow.BuyTankButton.Button.Subscribe(BuyTank);
 
 			UpdateBuyButtonView();
 		}

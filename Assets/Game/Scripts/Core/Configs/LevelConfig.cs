@@ -9,5 +9,6 @@ namespace Assets.Game.Scripts.Core.Configs
 	{
 		[field: SerializeField] public LevelEnvironment Environment { get; private set; }
 		[field: SerializeField] public Biome Biome { get; private set; }
+		[field: SerializeField] public LevelParameter LevelParameter { get; private set; }
 	}
 }

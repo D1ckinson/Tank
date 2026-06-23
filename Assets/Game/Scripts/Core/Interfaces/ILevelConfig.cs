@@ -6,5 +6,6 @@ namespace Assets.Game.Scripts.Core.Interfaces
 	{
 		public Biome Biome { get; }
 		public LevelEnvironment Environment { get; }
+		public LevelParameter LevelParameter { get; }
 	}
 }

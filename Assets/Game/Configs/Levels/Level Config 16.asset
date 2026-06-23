@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6883eddd80632f145bf1396db1b504a5, type: 3}
-  m_Name: Ui Config
+  m_Script: {fileID: 11500000, guid: 9a6b857b83dd10844b9a8910d7eff06d, type: 3}
+  m_Name: Level Config 16
   m_EditorClassIdentifier: 
-  _uiElements:
-  - {fileID: 4738878043281318038, guid: 39a81994f6ff35341ae2372070126271, type: 3}
-  - {fileID: 8865248615399832386, guid: cf398667f9d085344bda7e4caee63d4b, type: 3}
+  <Environment>k__BackingField: {fileID: 8660699740859572234, guid: f879da11fc88f534e8fff66e3b15ac45, type: 3}
+  <Biome>k__BackingField: 3
+  <LevelParameter>k__BackingField: 0

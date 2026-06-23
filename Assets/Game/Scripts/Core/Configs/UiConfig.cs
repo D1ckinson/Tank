@@ -22,6 +22,24 @@ namespace Assets.Game.Scripts.Core.Configs
 			InitializeMap();
 		}
 
+		public T Get<T>()
+			where T : UiElement
+		{
+			if (_uiElementsMap == null)
+			{
+				InitializeMap();
+			}
+
+			if (_uiElementsMap.TryGetValue(typeof(T), out UiElement element))
+			{
+				return element as T;
+			}
+
+			Debug.LogError($"[UiConfig] UI element of type {typeof(T).Name} was not found in the configuration!");
+
+			return null;
+		}
+
 		private void InitializeMap()
 		{
 			_uiElementsMap = new Dictionary<Type, UiElement>();
@@ -49,23 +67,6 @@ namespace Assets.Game.Scripts.Core.Configs
 
 				_uiElementsMap.Add(type, element);
 			}
-		}
-
-		public T Get<T>() where T : UiElement
-		{
-			if (_uiElementsMap == null)
-			{
-				InitializeMap();
-			}
-
-			if (_uiElementsMap.TryGetValue(typeof(T), out var element))
-			{
-				return element as T;
-			}
-
-			Debug.LogError($"[UiConfig] UI element of type {typeof(T).Name} was not found in the configuration!");
-
-			return null;
 		}
 
 #if UNITY_EDITOR

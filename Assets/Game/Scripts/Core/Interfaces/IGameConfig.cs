@@ -8,11 +8,15 @@ namespace Assets.Game.Scripts.Core.Interfaces
 {
 	public interface IGameConfig : ILevelSetterData, ITankFactoryData
 	{
-		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment { get; }
 		public MergePanel MergePanel { get; }
 		public Tank[] Tanks { get; }
 		public MergeItem MergeItem { get; }
 		public int TankPrice { get; }
 		public int TanksForLevelUp { get; }
+		public Biome[] BiomeOrder { get; }
+		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment { get; }
+		public IReadOnlyDictionary<Biome, Sprite> BiomeIcons { get; }
+		public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons { get; }
+		public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons { get; }
 	}
 }
