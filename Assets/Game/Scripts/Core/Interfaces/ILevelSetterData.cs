@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using Assets.Game.Scripts.Core.Base;
+using Assets.Game.Scripts.Core.Enums;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Core.Interfaces

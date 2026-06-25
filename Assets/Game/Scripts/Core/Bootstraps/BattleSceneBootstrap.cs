@@ -1,4 +1,5 @@
 ﻿using Assets.Game.Scripts.Core.Base;
+using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.Tanks;
@@ -140,7 +141,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void Zoom()
 		{
-			_levelEnvironment.OrbitCamera.Zoom();
+			_levelEnvironment.OrbitCamera.ZoomIn();
 		}
 	}
 }

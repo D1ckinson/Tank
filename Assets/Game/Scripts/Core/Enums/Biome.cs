@@ -1,4 +1,4 @@
-﻿namespace Assets.Game.Scripts.Core.Base
+﻿namespace Assets.Game.Scripts.Core.Enums
 {
 	public enum Biome
 	{

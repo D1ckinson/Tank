@@ -1,6 +1,7 @@
 ﻿using System;
 using Assets.Game.Scripts.Inputs;
 using Assets.Scripts.Tools.Base;
+using DG.Tweening;
 using UnityEngine;
 
 public class OrbitCamera : MonoBehaviour
@@ -20,7 +21,13 @@ public class OrbitCamera : MonoBehaviour
 	[SerializeField][Range(0f, -180f)] private float _minVerticalAngle = -45f;
 	[SerializeField][Range(0f, 180f)] private float _maxVerticalAngle = 45f;
 
-	private Transform _camera;
+	[Space]
+	[SerializeField][Min(0.1f)] private float _zoomFov = 20f;
+	[SerializeField][Min(0.1f)] private float _zoomDuration = 0.5f;
+
+	private float _defaultFov;
+	private Camera _camera;
+	private Tween _tween;
 	private IInputReader _input;
 
 	private float _angleX;
@@ -44,7 +51,8 @@ public class OrbitCamera : MonoBehaviour
 
 	private void Start()
 	{
-		_camera = Camera.main.transform;
+		_camera = Camera.main;
+		_defaultFov = _camera.fieldOfView;
 	}
 
 	private void LateUpdate()
@@ -57,8 +65,8 @@ public class OrbitCamera : MonoBehaviour
 		Quaternion rotation = Quaternion.Euler(_angleY, _angleX, 0);
 		Vector3 direction = new(0, 0, -_distance);
 
-		_camera.position = _target.position + (rotation * direction);
-		_camera.LookAt(_target.position);
+		_camera.SetPosition(_target.position + (rotation * direction));
+		_camera.transform.LookAt(_target.position);
 
 		_hasInput = false;
 	}
@@ -69,6 +77,8 @@ public class OrbitCamera : MonoBehaviour
 		{
 			_input.Move -= OnMove;
 		}
+
+		_tween?.Kill();
 	}
 
 	public void Init(IInputReader input)
@@ -79,9 +89,16 @@ public class OrbitCamera : MonoBehaviour
 		_input.Move += OnMove;
 	}
 
-	public void Zoom()
+	public void ZoomIn()
 	{
+		_tween?.Kill();
+		_tween = _camera.DOFieldOfView(_zoomFov, _zoomDuration);
+	}
 
+	public void ZoomOut()
+	{
+		_tween?.Kill();
+		_tween = _camera.DOFieldOfView(_defaultFov, _zoomDuration);
 	}
 
 	private void OnMove(Vector2 move)

@@ -5,6 +5,8 @@ using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.Tanks;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
+using Assets.Game.Scripts.Core.Enums;
+
 
 #if UNITY_EDITOR
 using Assets.Scripts.Tools.Base;

@@ -1,4 +1,5 @@
 ﻿using Assets.Game.Scripts.Core.Base;
+using Assets.Game.Scripts.Core.Enums;
 
 namespace Assets.Game.Scripts.Core.Interfaces
 {
