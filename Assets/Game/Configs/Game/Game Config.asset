@@ -52,6 +52,12 @@ MonoBehaviour:
       Value: {fileID: 21300000, guid: d7f1ab0b07091474ba4ce7516f10b2b8, type: 3}
     - Key: 3
       Value: {fileID: 21300000, guid: 537ff88fb82d78b4692b3864ba0c5b38, type: 3}
+  _icons:
+    _serializedList:
+    - Key: 0
+      Value: {fileID: 21300000, guid: a916b0b5445f8ac4bb01bf571929a11c, type: 3}
+    - Key: 1
+      Value: {fileID: 21300000, guid: 93b194ea51383ed49a3687170402195d, type: 3}
   _levelConfigs:
   - {fileID: 11400000, guid: a8fd0b0edcc875646be8569ceff6774f, type: 2}
   - {fileID: 11400000, guid: 0855b5c52f3d0884cb8ff712826652c7, type: 2}

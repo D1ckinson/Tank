@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Ranger Config
   m_EditorClassIdentifier: 
   <Tank>k__BackingField: {fileID: 4177030344112816276, guid: 7003a0c28ed131a478b0f72c7c26bd39, type: 3}
-  <Bullet>k__BackingField: {fileID: 0}
-  <SpecialBullet>k__BackingField: {fileID: 0}
+  <Bullet>k__BackingField: {fileID: 6648519481578275719, guid: a60b898d5c7db1d48acccbc0a8de8164, type: 3}
+  <SpecialBullet>k__BackingField: {fileID: 6648519481578275719, guid: a60b898d5c7db1d48acccbc0a8de8164, type: 3}
   <ShootCount>k__BackingField: 4
+  <ShootsToCharge>k__BackingField: 3
   <ReloadTime>k__BackingField: 2

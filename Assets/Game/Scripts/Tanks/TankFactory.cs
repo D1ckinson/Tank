@@ -18,6 +18,7 @@ namespace Assets.Game.Scripts.Tanks
 			TankConfig tankConfig = _configs.GetCyclic(tankLevel);
 
 			Tank tank = tankConfig.Tank.Instantiate();
+			tank.Init(tankConfig);
 
 			return tank;
 		}

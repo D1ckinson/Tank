@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
@@ -7,11 +6,10 @@ using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
-using UnityEngine;
 
 namespace Assets.Game.Scripts.Core.Bootstraps
 {
-	public class MenuSceneBootstrap : MonoBehaviour
+	public class MenuSceneBootstrap : MenuBootstrap
 	{
 		private GameDataHolder.GameData _gameData;
 		private MenuWindow _menuWindow;
@@ -83,46 +81,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			MenuCanvas menuCanvas = uiConfig.Get<MenuCanvas>().Instantiate();
 			_menuWindow = uiConfig.Get<MenuWindow>().Instantiate(menuCanvas.MenuContainer);
-
-			_menuWindow.MoneyCountText.SetText(_gameData.SaveService.Money);
-			_menuWindow.CurrentBiomeIcon.sprite = gameConfig.BiomeIcons[_gameData.CurrentBiome];
-			_menuWindow.NextBiomeIcon.sprite = gameConfig.BiomeIcons[_gameData.NextBiome];
-
-			int levelIndex = _gameData.CurrentLevelIndexInBiome;
-			ILevelConfig[] levelConfigs = _gameData.CurrentBiomeConfigs;
-			LevelView levelViewPrefab = uiConfig.Get<LevelView>();
-
-			IReadOnlyDictionary<LevelStatus, Sprite> levelStatusIcons = gameConfig.LevelStatusIcons;
-			IReadOnlyDictionary<LevelParameter, Sprite> levelParameterIcons = gameConfig.LevelParameterIcons;
-
-			for (int i = 0; i < levelConfigs.Length; i++)
-			{
-				LevelView levelView = levelViewPrefab.Instantiate(_menuWindow.LevelProgressGroup);
-				ILevelConfig levelConfig = levelConfigs[i];
-
-				if (levelParameterIcons.TryGetValue(levelConfig.LevelParameter, out Sprite icon))
-				{
-					levelView.AdditionalIcon.sprite = icon;
-					levelView.AdditionalIcon.Enable();
-				}
-
-				LevelStatus levelStatus;
-
-				if (i < levelIndex)
-				{
-					levelStatus = LevelStatus.Done;
-				}
-				else if (i == levelIndex)
-				{
-					levelStatus = LevelStatus.Current;
-				}
-				else
-				{
-					levelStatus = LevelStatus.Locked;
-				}
-
-				levelView.LevelIcon.sprite = levelStatusIcons[levelStatus];
-			}
+			SetMenuWindowView(_menuWindow, uiConfig.Get<LevelView>(), _gameData);
 
 			_menuWindow.FightButton.Subscribe(LoadBattleScene);
 			_menuWindow.BuyTankButton.Button.Subscribe(BuyTank);

@@ -79,6 +79,11 @@ public class OrbitCamera : MonoBehaviour
 		_input.Move += OnMove;
 	}
 
+	public void Zoom()
+	{
+
+	}
+
 	private void OnMove(Vector2 move)
 	{
 		_angleX += move.x * _sensitivityX;

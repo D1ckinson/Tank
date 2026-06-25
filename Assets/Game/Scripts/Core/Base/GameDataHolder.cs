@@ -24,7 +24,7 @@ namespace Assets.Game.Scripts.Core.Base
 			Data = new(gameConfig, uiConfig);
 		}
 
-		public class GameData
+		public class GameData : IMenuWindowViewData
 		{
 			public readonly IGameConfig GameConfig;
 			public readonly IUiConfig UiConfig;
@@ -42,8 +42,12 @@ namespace Assets.Game.Scripts.Core.Base
 			public Biome CurrentBiome => GetCurrentBiome();
 			public Biome NextBiome => GetNextBiome();
 			public ILevelConfig[] CurrentBiomeConfigs => _biomeLevels[GetCurrentBiome()];
-
+			public ILevelConfig CurrentLevelConfigs => CurrentBiomeConfigs[CurrentLevelIndexInBiome];
 			private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
+			public int Money => SaveService.Money;
+			public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => GameConfig.LevelParameterIcons;
+			public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => GameConfig.LevelStatusIcons;
+			public IReadOnlyDictionary<Biome, Sprite> BiomeIcons => GameConfig.BiomeIcons;
 
 			public GameData(IGameConfig gameConfig, IUiConfig uiConfig)
 			{

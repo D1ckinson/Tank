@@ -298,6 +298,11 @@ namespace Assets.Scripts.Tools.Base
 			component.transform.position = position;
 		}
 
+		public static void SetPositionAndRotation(this Component component, Transform transform)
+		{
+			component.transform.SetPositionAndRotation(transform.position, transform.rotation);
+		}
+
 		public static bool Approximately(this float value, float second)
 		{
 			return Mathf.Approximately(value, second);

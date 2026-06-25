@@ -19,6 +19,10 @@ namespace Assets.Game.Scripts.Tanks
 		public int ShootCount { get; private set; } = 4;
 
 		[field: SerializeField]
+		[field: Min(1)]
+		public int ShootsToCharge { get; private set; } = 3;
+
+		[field: SerializeField]
 		[field: Min(1f)]
 		public float ReloadTime { get; private set; } = 2f;
 

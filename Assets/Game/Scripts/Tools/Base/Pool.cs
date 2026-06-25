@@ -5,89 +5,93 @@ using UnityEngine;
 
 namespace Assets.Scripts.Tools.Base
 {
-    public class Pool<T>
-        where T : Component
-    {
-        private readonly List<T> _items = new();
-        private readonly Func<T> _createFunc;
-        private readonly Func<T, bool> _itemActive;
+	public class Pool<T>
+		where T : Component
+	{
+		private readonly Transform _parent;
+		private readonly List<T> _items = new();
+		private readonly Func<T> _createFunc;
+		private readonly Func<T, bool> _itemActive;
 
-        public Pool(Func<T> createFunc, int preCreatedCount = 10, Func<T, bool> itemActive = null)
-        {
-            _createFunc = createFunc ?? throw new ArgumentNullException();
-            _itemActive = itemActive ??= item => item.gameObject.activeSelf;
+		public Pool(Func<T> createFunc, int preCreatedCount = 10, Func<T, bool> itemActive = null)
+		{
+			_createFunc = createFunc ?? throw new ArgumentNullException();
+			_itemActive = itemActive ??= item => item.gameObject.activeSelf;
+			_parent = new GameObject($"{nameof(T)}Pool").transform;
 
-            for (int i = 0; i < preCreatedCount; i++)
-            {
-                Create();
-            }
-        }
+			for (int i = 0; i < preCreatedCount; i++)
+			{
+				Create();
+			}
+		}
 
-        public int ReleaseCount => _items.Count(_itemActive);
+		public int ReleaseCount => _items.Count(_itemActive);
 
-        public List<T> GetAllActive()
-        {
-            return _items.FindAll(item => item.gameObject.activeSelf);
-        }
+		public List<T> GetAllActive()
+		{
+			return _items.FindAll(item => item.gameObject.activeSelf);
+		}
 
-        public T Get(bool isActive = true)
-        {
-            T item = _items.FirstOrDefault(item => _itemActive(item) == false) ?? Create();
-            item.gameObject.SetActive(isActive);
+		public T Get(bool isActive = true)
+		{
+			T item = _items.FirstOrDefault(item => _itemActive(item) == false) ?? Create();
+			item.gameObject.SetActive(isActive);
 
-            return item;
-        }
+			return item;
+		}
 
-        public T Get(Transform position, bool isActive = true)
-        {
-            T item = _items.FirstOrDefault(item => item.gameObject.activeSelf == false) ?? Create();
+		public T Get(Transform position, bool isActive = true)
+		{
+			T item = _items.FirstOrDefault(item => item.gameObject.activeSelf == false) ?? Create();
 
-            item.transform.position = position.position;
-            item.gameObject.SetActive(isActive);
+			item.transform.position = position.position;
+			item.gameObject.SetActive(isActive);
 
-            return item;
-        }
+			return item;
+		}
 
-        public T Get(Vector3 position, bool isActive = true)
-        {
-            T item = _items.FirstOrDefault(item => item.gameObject.activeSelf == false) ?? Create();
+		public T Get(Vector3 position, bool isActive = true)
+		{
+			T item = _items.FirstOrDefault(item => item.gameObject.activeSelf == false) ?? Create();
 
-            item.transform.position = position;
-            item.gameObject.SetActive(isActive);
+			item.transform.position = position;
+			item.gameObject.SetActive(isActive);
 
-            return item;
-        }
+			return item;
+		}
 
-        public void DisableAll()
-        {
-            _items.ForEach(item => item.SetActive(false));
-        }
+		public void DisableAll()
+		{
+			_items.ForEach(item => item.SetActive(false));
+		}
 
-        private T Create()
-        {
-            T item = _createFunc.Invoke();
-            _items.Add(item);
-            item.gameObject.SetActive(false);
+		private T Create()
+		{
+			T item = _createFunc.Invoke();
+			_items.Add(item);
 
-            return item;
-        }
+			item.transform.SetParent(_parent);
+			item.gameObject.SetActive(false);
 
-        public void ForEach(Action<T> action)
-        {
-            _items.ForEach(action);
-        }
+			return item;
+		}
 
-        public void DestroyAll()
-        {
-            foreach (T item in _items)
-            {
-                if (item == null)
-                {
-                    continue;
-                }
+		public void ForEach(Action<T> action)
+		{
+			_items.ForEach(action);
+		}
 
-                UnityEngine.Object.Destroy(item.gameObject);
-            }
-        }
-    }
+		public void DestroyAll()
+		{
+			foreach (T item in _items)
+			{
+				if (item == null)
+				{
+					continue;
+				}
+
+				UnityEngine.Object.Destroy(item.gameObject);
+			}
+		}
+	}
 }

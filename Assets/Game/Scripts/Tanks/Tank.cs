@@ -17,6 +17,8 @@ namespace Assets.Game.Scripts.Tanks
 
 		public Vector3 ShootPoint { get; private set; }
 		public Vector3[] ShootPoints { get; private set; }
+		public int ShootCount => _config != null ? _config.ShootCount : 1;
+		public int ShootsToCharge => _config != null ? _config.ShootsToCharge : 1;
 
 		private void Awake()
 		{

@@ -21,6 +21,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		[SerializeField] private SerializedDictionary<Biome, Sprite> _biomeIcons;
 		[SerializeField] private SerializedDictionary<LevelParameter, Sprite> _levelParameterIcons;
 		[SerializeField] private SerializedDictionary<LevelStatus, Sprite> _levelStatusIcons;
+		[SerializeField] private SerializedDictionary<Icon, Sprite> _icons;
 		[SerializeField] private LevelConfig[] _levelConfigs;
 
 		[field: SerializeField] public MergePanel MergePanel { get; private set; }
@@ -36,8 +37,8 @@ namespace Assets.Game.Scripts.Core.Configs
 		public IReadOnlyDictionary<Biome, Sprite> BiomeIcons => _biomeIcons;
 		public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => _levelParameterIcons;
 		public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => _levelStatusIcons;
-
 		public ILevelConfig[] LevelConfigs => _levelConfigs;
+		public IReadOnlyDictionary<Icon, Sprite> Icons => _icons;
 
 #if UNITY_EDITOR
 		private void OnValidate()
