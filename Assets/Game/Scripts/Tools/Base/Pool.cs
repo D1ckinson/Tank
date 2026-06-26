@@ -17,7 +17,7 @@ namespace Assets.Scripts.Tools.Base
 		{
 			_createFunc = createFunc ?? throw new ArgumentNullException();
 			_itemActive = itemActive ??= item => item.gameObject.activeSelf;
-			_parent = new GameObject($"{nameof(T)}Pool").transform;
+			_parent = new GameObject($"{typeof(T).Name}Pool").transform;
 
 			for (int i = 0; i < preCreatedCount; i++)
 			{

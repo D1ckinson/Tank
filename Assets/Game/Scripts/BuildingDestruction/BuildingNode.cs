@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assets.Game.Scripts.Core.Interfaces;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.BuildingDestruction
 {
-	public class BuildingNode : MonoBehaviour
+	public class BuildingNode : MonoBehaviour, IDamageable
 	{
 		[SerializeField] private List<BuildingNode> _neighbors = new();
 		[SerializeField] private bool _isGrounded = false;
@@ -23,20 +24,17 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			SubscribeToNeighbors();
 		}
 
-		private void SubscribeToNeighbors()
+		private void OnDestroy()
 		{
-			if (_isSubscribed)
-				return;
-
 			foreach (BuildingNode neighbor in _neighbors)
 			{
-				if (neighbor != null && neighbor != this)
+				if (neighbor != null)
 				{
-					neighbor.OnNodeDestroyed += OnNeighborDestroyed;
+					neighbor.OnNodeDestroyed -= OnNeighborDestroyed;
 				}
 			}
 
-			_isSubscribed = true;
+			_neighbors.Clear();
 		}
 
 		public void Initialize()
@@ -45,6 +43,11 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			_isDestroyed = false;
 			_isSubscribed = false;
 			_isGrounded = false;
+		}
+
+		public void TakeDamage(float _)
+		{
+			DestroyBlock();
 		}
 
 		public void AddNeighbor(BuildingNode neighbor)
@@ -60,21 +63,7 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			_isGrounded = grounded;
 		}
 
-		private void OnNeighborDestroyed(BuildingNode destroyedNode)
-		{
-			if (_neighbors.Remove(destroyedNode))
-			{
-				destroyedNode.OnNodeDestroyed -= OnNeighborDestroyed;
-			}
-
-			if (HasPathToGround() == false)
-			{
-				TriggerCollapse();
-			}
-		}
-
-		[ContextMenu("РАЗРУШАТЬ!")]
-		public void DestroyBlock()
+		private void DestroyBlock()
 		{
 			if (_isDestroyed)
 				return;
@@ -82,7 +71,7 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			TriggerCollapse();
 		}
 
-		public bool HasPathToGround()
+		private bool HasPathToGround()
 		{
 			if (_isGrounded)
 				return true;
@@ -119,7 +108,7 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			return false;
 		}
 
-		public void TriggerCollapse()
+		private void TriggerCollapse()
 		{
 			if (_isDestroyed)
 				return;
@@ -165,17 +154,33 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			Destroy(gameObject, 5f);
 		}
 
-		private void OnDestroy()
+		private void SubscribeToNeighbors()
 		{
+			if (_isSubscribed)
+				return;
+
 			foreach (BuildingNode neighbor in _neighbors)
 			{
-				if (neighbor != null)
+				if (neighbor != null && neighbor != this)
 				{
-					neighbor.OnNodeDestroyed -= OnNeighborDestroyed;
+					neighbor.OnNodeDestroyed += OnNeighborDestroyed;
 				}
 			}
 
-			_neighbors.Clear();
+			_isSubscribed = true;
+		}
+
+		private void OnNeighborDestroyed(BuildingNode destroyedNode)
+		{
+			if (_neighbors.Remove(destroyedNode))
+			{
+				destroyedNode.OnNodeDestroyed -= OnNeighborDestroyed;
+			}
+
+			if (HasPathToGround() == false)
+			{
+				TriggerCollapse();
+			}
 		}
 	}
 }

@@ -100,7 +100,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -118,3 +118,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0ef9c5db37641b4dbae7c8b2ef65a7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <FlySpeed>k__BackingField: 30
+  <Damage>k__BackingField: 10
+  <DamageRadius>k__BackingField: 4

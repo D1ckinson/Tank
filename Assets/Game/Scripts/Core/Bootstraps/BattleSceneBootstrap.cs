@@ -23,6 +23,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private IconContainer[] _bulletIcons;
 		private IconContainer[] _chargeIcons;
 
+		private bool _isFireCanceled;
+
 		private void Awake()
 		{
 			_gameData = FindObjectOfType<GameDataHolder>().Data;
@@ -47,6 +49,25 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private void OnDestroy()
 		{
 			_gameData.InputReader.Disable();
+
+			if (_hudWindow != null)
+			{
+				AimButton aimButton = _hudWindow.AimButton;
+
+				aimButton.PointerDown -= ZoomIn;
+				aimButton.PointerUp -= Fire;
+			}
+
+			if (_aimWindow != null)
+			{
+				_aimWindow.BackButton.Unsubscribe(CancelFire);
+			}
+
+			if (_battleMenu != null)
+			{
+				_battleMenu.RestartButton.Unsubscribe(OpenRestartWindow);
+				_battleMenu.SettingButton.Unsubscribe(OpenSettingsWindow);
+			}
 		}
 
 		private void CreateUi()
@@ -85,42 +106,39 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			AimButton aimButton = _hudWindow.AimButton;
 
-			aimButton.PointerDown += Zoom;//
-			aimButton.PointerUp += Fire;//
+			aimButton.PointerDown += ZoomIn;
+			aimButton.PointerUp += Fire;
 
-			_aimWindow.BackButton.Subscribe(CancelFire);//
+			_aimWindow.BackButton.Subscribe(CancelFire);
 
 			IconContainer iconContainerPrefab = uiConfig.Get<IconContainer>();
 
-			Transform bulletsIconsParent = _aimWindow.BulletsIconsGroup;
-			_bulletIcons = new IconContainer[_tank.ShootCount];
+			_bulletIcons = CreateIconGroup(_tank.MaxShootCount, Icon.Bullet, _aimWindow.BulletsIconsGroup);
+			_chargeIcons = CreateIconGroup(_tank.ShootsToCharge, Icon.Charge, _aimWindow.ChargeIconsGroup);
 
-			for (int i = 0; i < _bulletIcons.Length; i++)//
-			{
-				IconContainer iconContainer = iconContainerPrefab.Instantiate(bulletsIconsParent);
-				iconContainer.Icon.sprite = _gameData.GameConfig.Icons[Icon.Bullet];
-
-				_bulletIcons[i] = iconContainer;
-			}
-
-			Transform chargeIconsParent = _aimWindow.ChargeIconsGroup;
-			_chargeIcons = new IconContainer[_tank.ShootsToCharge];
-
-			for (int i = 0; i < _chargeIcons.Length; i++)//
-			{
-				IconContainer iconContainer = iconContainerPrefab.Instantiate(chargeIconsParent);
-				iconContainer.Icon.sprite = _gameData.GameConfig.Icons[Icon.Charge];
-
-				_bulletIcons[i] = iconContainer;
-			}
-
-			_battleMenu.RestartButton.Subscribe(OpenRestartWindow);//
-			_battleMenu.SettingButton.Subscribe(OpenSettingsWindow);//
+			_battleMenu.RestartButton.Subscribe(OpenRestartWindow);
+			_battleMenu.SettingButton.Subscribe(OpenSettingsWindow);
 
 			_aimWindow.Disable();
 			_battleMenu.Disable();
 			_hudWindow.HealthBar.Disable();
 			_hudWindow.KillCountView.Disable();
+		}
+
+		private IconContainer[] CreateIconGroup(int count, Icon icon, Transform parent)
+		{
+			IconContainer[] iconContainers = new IconContainer[count];
+			IconContainer iconContainerPrefab = _gameData.UiConfig.Get<IconContainer>();
+
+			for (int i = 0; i < count; i++)
+			{
+				IconContainer iconContainer = iconContainerPrefab.Instantiate(parent);
+				iconContainer.Icon.sprite = _gameData.GameConfig.Icons[icon];
+
+				iconContainers[i] = iconContainer;
+			}
+
+			return iconContainers;
 		}
 
 		private void OpenSettingsWindow()
@@ -133,15 +151,71 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void CancelFire()
 		{
+			_isFireCanceled = true;
+			ZoomOut();
 		}
 
 		private void Fire()
 		{
+			if (_isFireCanceled)
+			{
+				return;
+			}
+
+			if (_tank.IsSpecialShootReady)
+			{
+				_tank.SpecialShoot();
+			}
+			else
+			{
+				_tank.Shoot();
+			}
+
+			UpdateAimView();
+			ZoomOut();
 		}
 
-		private void Zoom()
+		private void UpdateAimView()
 		{
+			_bulletIcons.ForEach(ComponentAction.Disable);
+
+			for (int i = 0; i < _tank.ShootCount; i++)
+			{
+				_bulletIcons[i].Enable();
+			}
+
+			_chargeIcons.ForEach(container => container.Icon.color = Color.black);
+
+			for (int i = 0; i < _tank.ChargesCount; i++)
+			{
+				_chargeIcons[i].Icon.color = Color.white;
+			}
+		}
+
+		private void ZoomIn()
+		{
+			_isFireCanceled = false;
 			_levelEnvironment.OrbitCamera.ZoomIn();
+
+			_aimWindow.Enable();
+			_menuWindow.Disable();
+			_battleMenu.Disable();
+			_hudWindow.HealthBar.Enable();
+			_hudWindow.KillCountView.Enable();
+			_hudWindow.AimButton.Hide();
+
+			_tank.Aim();
+		}
+
+		private void ZoomOut()
+		{
+			_levelEnvironment.OrbitCamera.ZoomOut();
+
+			_aimWindow.Disable();
+			_hudWindow.AimButton.Show();
+			_battleMenu.Enable();
+
+			_tank.CancelAim();
 		}
 	}
 }

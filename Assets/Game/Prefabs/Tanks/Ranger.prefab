@@ -180,6 +180,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9020359448176876023}
   - component: {fileID: 4177030344112816276}
+  - component: {fileID: 3862748121530436040}
   m_Layer: 0
   m_Name: Ranger
   m_TagString: Untagged
@@ -218,6 +219,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _shootPoints:
   - {fileID: 7193112378711610976}
+  _animator: {fileID: 3862748121530436040}
+--- !u!95 &3862748121530436040
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2544042459494450154}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 63d37cb28f5a02a49a4b8228f8288dbc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2594443887832802848
 GameObject:
   m_ObjectHideFlags: 0

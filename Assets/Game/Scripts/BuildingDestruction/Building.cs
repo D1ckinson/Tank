@@ -145,6 +145,7 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			{
 				if (node.IsGrounded) groundedCount++;
 			}
+
 			Debug.Log($"[Building] Граф построен! Нод: {nodesToBake.Count}, заземлено: {groundedCount}");
 
 			CheckOrphans(nodesToBake);
@@ -154,7 +155,6 @@ namespace Assets.Game.Scripts.BuildingDestruction
 		{
 			if (colliderA == null || colliderB == null) return false;
 
-			Vector3 centerA = colliderA.bounds.center;
 			Vector3 centerB = colliderB.bounds.center;
 
 			Vector3 pointOnA = colliderA.ClosestPoint(centerB);
