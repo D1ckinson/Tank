@@ -1,11 +1,13 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Assets.Game.Scripts.Core.Base;
+using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
+using Assets.Game.Scripts.Enemies;
 using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.Tanks;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
-using Assets.Game.Scripts.Core.Enums;
 
 #if UNITY_EDITOR
 using Assets.Scripts.Tools.Base;
@@ -24,6 +26,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		[SerializeField] private SerializedDictionary<LevelStatus, Sprite> _levelStatusIcons;
 		[SerializeField] private SerializedDictionary<Icon, Sprite> _icons;
 		[SerializeField] private LevelConfig[] _levelConfigs;
+		[SerializeField] private EnemyConfig[] _enemyConfigs;
 
 		[field: SerializeField] public MergePanel MergePanel { get; private set; }
 		[field: SerializeField] public TankConfig[] TankConfigs { get; private set; }
@@ -33,6 +36,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		[field: SerializeField] public int TanksForLevelUp { get; private set; } = 17;
 		[field: SerializeField] public Biome[] BiomeOrder { get; private set; }
 
+		public IReadOnlyDictionary<EnemyType, EnemyConfig> EnemyConfigs { get; private set; }
 		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment => _menuEnvironment;
 		public IReadOnlyDictionary<Biome, Material> Skyboxes => _skyboxes;
 		public IReadOnlyDictionary<Biome, Sprite> BiomeIcons => _biomeIcons;
@@ -68,5 +72,10 @@ namespace Assets.Game.Scripts.Core.Configs
 			}
 		}
 #endif
+
+		private void OnEnable()
+		{
+			EnemyConfigs = _enemyConfigs.ToDictionary(config => config.EnemyType);
+		}
 	}
 }

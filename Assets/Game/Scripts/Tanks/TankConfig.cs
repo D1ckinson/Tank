@@ -16,7 +16,15 @@ namespace Assets.Game.Scripts.Tanks
 
 		[field: SerializeField]
 		[field: Min(1)]
-		public int ShootCount { get; private set; } = 4;
+		public int ShootCount { get; private set; } = 1;
+
+		[field: SerializeField]
+		[field: Min(1)]
+		public int SpecialShootCount { get; private set; } = 3;
+
+		[field: SerializeField]
+		[field: Min(1)]
+		public int AmmoCount { get; private set; } = 4;
 
 		[field: SerializeField]
 		[field: Min(1)]

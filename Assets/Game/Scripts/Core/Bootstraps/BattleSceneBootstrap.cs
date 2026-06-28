@@ -1,7 +1,9 @@
-﻿using Assets.Game.Scripts.Core.Base;
+﻿using System.Collections.Generic;
+using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
+using Assets.Game.Scripts.Enemies;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
@@ -42,6 +44,20 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			_levelEnvironment.OrbitCamera.Init(_gameData.InputReader);
 			_gameData.InputReader.Enable();
+
+			EnemySpawnData[] spawnData = _levelEnvironment.EnemySpawnData;
+			IReadOnlyDictionary<EnemyType, EnemyConfig> enemyConfigs = _gameData.GameConfig.EnemyConfigs;
+
+			foreach (EnemySpawnData data in spawnData)
+			{
+				EnemyType enemyType = data.EnemyType;
+
+				Transform enemyPoint = data.Point;
+				Transform[] enemyPath = data.Path;
+
+				Enemy enemy = enemyConfigs[enemyType].EnemyPrefab.Instantiate();
+				//enemy.Init();
+			}
 
 			CreateUi();
 		}
@@ -113,7 +129,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			IconContainer iconContainerPrefab = uiConfig.Get<IconContainer>();
 
-			_bulletIcons = CreateIconGroup(_tank.MaxShootCount, Icon.Bullet, _aimWindow.BulletsIconsGroup);
+			_bulletIcons = CreateIconGroup(_tank.MaxAmmoCount, Icon.Bullet, _aimWindow.BulletsIconsGroup);
 			_chargeIcons = CreateIconGroup(_tank.ShootsToCharge, Icon.Charge, _aimWindow.ChargeIconsGroup);
 
 			_battleMenu.RestartButton.Subscribe(OpenRestartWindow);
@@ -179,7 +195,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			_bulletIcons.ForEach(ComponentAction.Disable);
 
-			for (int i = 0; i < _tank.ShootCount; i++)
+			for (int i = 0; i < _tank.AmmoCount; i++)
 			{
 				_bulletIcons[i].Enable();
 			}

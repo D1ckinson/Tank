@@ -17,6 +17,6 @@ namespace Assets.Game.Scripts.Tanks
 
 		protected abstract void OnTriggerEnter(Collider other);
 
-		public abstract void Fly(Vector3 forward);
+		public abstract void Fly(Vector3 direction);
 	}
 }

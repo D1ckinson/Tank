@@ -612,6 +612,8 @@ namespace Assets.Scripts.Tools.Base
 		{
 			if (array == null || array.Length == 0)
 			{
+				Debug.LogWarning("GetCyclic failed: Array is null or empty.");
+
 				return default;
 			}
 
