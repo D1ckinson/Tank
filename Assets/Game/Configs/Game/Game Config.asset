@@ -77,6 +77,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ea2af941961efc74e9f6dcfa3742d261, type: 2}
   - {fileID: 11400000, guid: 06dc1ff0bc526c442941c68e5e7b712a, type: 2}
   - {fileID: 11400000, guid: 5a2400b266ccb0e4db8b1de6a3c34303, type: 2}
+  _enemyConfigs:
+  - {fileID: 11400000, guid: 1a0eb9fcc6064644aaa69432c404f71e, type: 2}
   <MergePanel>k__BackingField: {fileID: 1304101394511491795, guid: 31320687e6ef73e4689792225f1899d9, type: 3}
   <TankConfigs>k__BackingField:
   - {fileID: 11400000, guid: 5091eeff84364fc409f4b25cd9ec9f6f, type: 2}

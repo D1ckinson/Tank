@@ -44,7 +44,8 @@ namespace Assets.Game.Scripts.Core.Base
 			public Biome NextBiome => GetNextBiome();
 			public ILevelConfig[] CurrentBiomeConfigs => _biomeLevels[GetCurrentBiome()];
 			public ILevelConfig CurrentLevelConfigs => CurrentBiomeConfigs[CurrentLevelIndexInBiome];
-			private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
+			//private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
+			private int TanksForFirstLevel => 8;
 			public int Money => SaveService.Money;
 			public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => GameConfig.LevelParameterIcons;
 			public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => GameConfig.LevelStatusIcons;
@@ -68,7 +69,8 @@ namespace Assets.Game.Scripts.Core.Base
 			private int GetSpawnLevel()
 			{
 				int boughtCount = SaveService.BoughtTanksCount;
-				int tanksForNextLevels = GameConfig.TanksForLevelUp;
+				//int tanksForNextLevels = GameConfig.TanksForLevelUp;
+				int tanksForNextLevels = 8;
 
 				if (boughtCount < TanksForFirstLevel)
 				{

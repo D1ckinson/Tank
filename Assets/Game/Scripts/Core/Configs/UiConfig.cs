@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Core.Configs
 {
-	[CreateAssetMenu(menuName = "Configs/UiConfig")]
+	[CreateAssetMenu(menuName = "Configs/Ui Config")]
 	public class UiConfig : ScriptableObject, IUiConfig
 	{
 		[ContextMenuItem("Update Prefab List", "FindAllUiElements")]

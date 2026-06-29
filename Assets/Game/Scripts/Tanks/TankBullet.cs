@@ -4,33 +4,33 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Tanks
 {
-	public class TankBullet : Bullet
-	{
-		private Vector3 _direction;
+    public class TankBullet : Bullet
+    {
+        private Vector3 _direction;
 
-		private void Update()
-		{
-			transform.position += FlySpeed * Time.deltaTime * _direction;
-		}
+        private void Update()
+        {
+            transform.position += FlySpeed * Time.deltaTime * _direction;
+        }
 
-		protected override void OnTriggerEnter(Collider _)
-		{
-			Collider[] colliders = Physics.OverlapSphere(transform.position, DamageRadius);
+        protected override void OnTriggerEnter(Collider _)
+        {
+            Collider[] colliders = Physics.OverlapSphere(transform.position, DamageRadius);
 
-			foreach (Collider collider in colliders)
-			{
-				if (collider.TryGetComponent(out IDamageable damageable))
-				{
-					damageable.TakeDamage(Damage);
-				}
-			}
+            foreach (Collider collider in colliders)
+            {
+                if (collider.TryGetComponent(out IDamageable damageable))
+                {
+                    damageable.TakeDamage(Damage);
+                }
+            }
 
-			this.Disable();
-		}
+            this.Disable();
+        }
 
-		public override void Fly(Vector3 forward)
-		{
-			_direction = forward.ThrowIfDefault();
-		}
-	}
+        public override void Fly(Vector3 to)
+        {
+            _direction = (to - transform.position).normalized;
+        }
+    }
 }

@@ -94,7 +94,7 @@ Transform:
   m_GameObject: {fileID: 969935170690306892}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.25, y: 24, z: -99.75}
+  m_LocalPosition: {x: 1.75, y: 26, z: -98}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -119,7 +119,7 @@ MonoBehaviour:
   _minHorizontalAngle: -30
   _maxHorizontalAngle: 30
   _minVerticalAngle: -15
-  _maxVerticalAngle: 30
+  _maxVerticalAngle: 25
   _zoomFov: 18
   _zoomDuration: 0.2
 --- !u!1 &4396503405341584380
@@ -401,22 +401,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <EnemySpawnData>k__BackingField:
   - EnemyType: 1
-    Point: {fileID: 0}
+    Point: {fileID: 6121708871847947834}
     Path: []
   - EnemyType: 1
-    Point: {fileID: 0}
+    Point: {fileID: 4667219039081170848}
     Path: []
   - EnemyType: 1
-    Point: {fileID: 0}
+    Point: {fileID: 8831779450069660392}
     Path: []
   - EnemyType: 1
-    Point: {fileID: 0}
+    Point: {fileID: 5091919934503264380}
     Path: []
   - EnemyType: 1
-    Point: {fileID: 0}
+    Point: {fileID: 4746412343179125607}
     Path: []
   - EnemyType: 1
-    Point: {fileID: 0}
+    Point: {fileID: 8461630874396648995}
     Path: []
   <PlayerPoint>k__BackingField: {fileID: 5063528933892840844}
   <OrbitCamera>k__BackingField: {fileID: 6488347987718248900}

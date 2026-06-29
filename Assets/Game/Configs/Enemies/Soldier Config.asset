@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cda89e5ff0756a846bf4fd28200e069d, type: 3}
+  m_Name: Soldier Config
+  m_EditorClassIdentifier: 
+  <EnemyType>k__BackingField: 1
+  <EnemyPrefab>k__BackingField: {fileID: 4885522718796762071, guid: 67643f5a1bbf2404a8635a1071a50015, type: 3}
+  <Bullet>k__BackingField: {fileID: 6648519481578275719, guid: a60b898d5c7db1d48acccbc0a8de8164, type: 3}
+  <Health>k__BackingField: 10
+  <MoveSpeed>k__BackingField: 1.5
+  <IsMoving>k__BackingField: 0
+  <ShootCount>k__BackingField: 4
+  <BurstCount>k__BackingField: 2
+  <ShootDelay>k__BackingField: 0.2
+  <BurstDelay>k__BackingField: 1

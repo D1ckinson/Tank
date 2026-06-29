@@ -48,16 +48,18 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			EnemySpawnData[] spawnData = _levelEnvironment.EnemySpawnData;
 			IReadOnlyDictionary<EnemyType, EnemyConfig> enemyConfigs = _gameData.GameConfig.EnemyConfigs;
 
-			foreach (EnemySpawnData data in spawnData)
-			{
-				EnemyType enemyType = data.EnemyType;
+			EnemyBuilder enemyBuilder = new(_tank);
 
-				Transform enemyPoint = data.Point;
-				Transform[] enemyPath = data.Path;
+			//foreach (EnemySpawnData data in spawnData)
+			//{
+			//	EnemyConfig enemyConfig = enemyConfigs[data.EnemyType];
 
-				Enemy enemy = enemyConfigs[enemyType].EnemyPrefab.Instantiate();
-				//enemy.Init();
-			}
+			//	Enemy enemy = enemyBuilder.Build(enemyConfig, data);
+			//}
+
+			EnemySpawnData data = spawnData[0];
+			EnemyConfig enemyConfig = enemyConfigs[data.EnemyType];
+			Enemy enemy = enemyBuilder.Build(enemyConfig, data);
 
 			CreateUi();
 		}
