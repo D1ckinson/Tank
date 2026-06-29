@@ -1,11 +1,14 @@
-﻿using Assets.Game.Scripts.Enemies;
+﻿using System;
+using Assets.Game.Scripts.Enemies;
 using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 namespace Assets.Game.Scripts.StateMachineLogic.EnemyStates
 {
-	public class AttackState : EnemyState
+	[Preserve]
+	public class AttackState : EnemyState, IDisposable
 	{
 		private readonly Enemy _enemy;
 		private readonly Transform _target;
@@ -14,7 +17,6 @@ namespace Assets.Game.Scripts.StateMachineLogic.EnemyStates
 		private readonly int _burstCount;
 		private readonly float _shootDelay;
 		private readonly float _burstDelay;
-		private readonly float _rotationSpeed;
 
 		private float _nextTimeShoot;
 		private float _nextTimeBurst;
@@ -28,8 +30,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.EnemyStates
 			int shootCount,
 			int burstCount,
 			float shootDelay,
-			float burstDelay,
-			float rotationSpeed = 180f)
+			float burstDelay)
 			: base(stateMachine)
 		{
 			_enemy = enemy.ThrowIfNull();
@@ -39,7 +40,6 @@ namespace Assets.Game.Scripts.StateMachineLogic.EnemyStates
 			_burstCount = burstCount.ThrowIfZeroOrLess();
 			_shootDelay = shootDelay.ThrowIfZeroOrLess();
 			_burstDelay = burstDelay.ThrowIfZeroOrLess();
-			_rotationSpeed = rotationSpeed.ThrowIfNegative();
 		}
 
 		public override void Enter()
@@ -48,13 +48,15 @@ namespace Assets.Game.Scripts.StateMachineLogic.EnemyStates
 			_currentBurstCount = 0;
 			_nextTimeShoot = 0f;
 			_nextTimeBurst = 0f;
+
+			_enemy.HealthChanged += OnHealthChange;
 		}
 
 		public override void Update()
 		{
-			if (ShouldTurn())
+			if (_enemy.Rotator.IsFacingTarget(_target) == false)
 			{
-				RotateTowardsTarget();
+				_enemy.Rotator.RotateTo(_target);
 
 				return;
 			}
@@ -93,42 +95,14 @@ namespace Assets.Game.Scripts.StateMachineLogic.EnemyStates
 			_nextTimeBurst = time + _burstDelay;
 		}
 
-		private bool ShouldTurn()
+		public override void Exit()
 		{
-			Quaternion targetRotation = GetTargetRotation();
-			float angle = Quaternion.Angle(_enemy.transform.rotation, targetRotation);
-
-			return angle > 5f;
+			_enemy.HealthChanged -= OnHealthChange;
 		}
 
-		private void RotateTowardsTarget()
+		public void Dispose()
 		{
-			Quaternion targetRotation = GetTargetRotation();
-
-			_enemy.transform.rotation = Quaternion.RotateTowards(
-				_enemy.transform.rotation,
-				targetRotation,
-				_rotationSpeed * Time.deltaTime);
-
-			float angle = Quaternion.Angle(_enemy.transform.rotation, targetRotation);
-
-			if (angle >= 1f)
-			{
-				return;
-			}
-
-			_enemy.transform.rotation = targetRotation;
-		}
-
-		private Quaternion GetTargetRotation()
-		{
-			Vector3 directionToTarget = (_target.position - _enemy.transform.position).normalized;
-
-			directionToTarget.y = 0;
-
-			return directionToTarget.sqrMagnitude < 0.001f
-				? _enemy.transform.rotation
-				: Quaternion.LookRotation(directionToTarget);
+			_enemy.HealthChanged -= OnHealthChange;
 		}
 	}
 }

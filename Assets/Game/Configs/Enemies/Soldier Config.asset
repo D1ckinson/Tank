@@ -13,11 +13,10 @@ MonoBehaviour:
   m_Name: Soldier Config
   m_EditorClassIdentifier: 
   <EnemyType>k__BackingField: 1
-  <EnemyPrefab>k__BackingField: {fileID: 4885522718796762071, guid: 67643f5a1bbf2404a8635a1071a50015, type: 3}
+  <EnemyPrefab>k__BackingField: {fileID: 4466657097031358946, guid: 67643f5a1bbf2404a8635a1071a50015, type: 3}
   <Bullet>k__BackingField: {fileID: 6648519481578275719, guid: a60b898d5c7db1d48acccbc0a8de8164, type: 3}
-  <Health>k__BackingField: 10
-  <MoveSpeed>k__BackingField: 1.5
-  <IsMoving>k__BackingField: 0
+  <Health>k__BackingField: 100
+  <MoveSpeed>k__BackingField: 5
   <ShootCount>k__BackingField: 4
   <BurstCount>k__BackingField: 2
   <ShootDelay>k__BackingField: 0.2

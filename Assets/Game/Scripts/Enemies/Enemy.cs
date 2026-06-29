@@ -3,19 +3,23 @@ using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.StateMachineLogic.EnemyStates;
 using Assets.Game.Scripts.Tanks;
+using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Enemies
 {
-	public class Enemy : MonoBehaviour, IDamageable
+	public abstract class Enemy : MonoBehaviour, IDamageable
 	{
 		[SerializeField] private Transform _shootPoint;
+		[SerializeField] private Bar _bar;
 
 		private EnemyConfig _config;
 		private Tank _tank;
 		private StateMachine _stateMachine;
 		private Pool<Bullet> _bulletsPool;
+
+		[field: SerializeField] public Rotator Rotator { get; private set; }
 
 		/// <summary>
 		/// Occurs when the enemy's health changes.
@@ -48,6 +52,8 @@ namespace Assets.Game.Scripts.Enemies
 
 			Health = _config.Health;
 			_stateMachine.SetState<IdleState>();
+
+			_bar.Ini(this);
 		}
 
 		public void TakeDamage(float damage)
@@ -58,6 +64,11 @@ namespace Assets.Game.Scripts.Enemies
 			Health = result;
 
 			HealthChanged?.Invoke(Health, _config.Health);
+
+			if (Health <= 0f)
+			{
+				OnDeath();
+			}
 		}
 
 		public void Shoot()
@@ -65,5 +76,7 @@ namespace Assets.Game.Scripts.Enemies
 			Bullet bullet = _bulletsPool.Get(_shootPoint);
 			bullet.Fly(_tank.transform.position);
 		}
+
+		protected abstract void OnDeath();
 	}
 }

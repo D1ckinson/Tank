@@ -50,16 +50,12 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			EnemyBuilder enemyBuilder = new(_tank);
 
-			//foreach (EnemySpawnData data in spawnData)
-			//{
-			//	EnemyConfig enemyConfig = enemyConfigs[data.EnemyType];
+			foreach (EnemySpawnData data in spawnData)
+			{
+				EnemyConfig enemyConfig = enemyConfigs[data.EnemyType];
 
-			//	Enemy enemy = enemyBuilder.Build(enemyConfig, data);
-			//}
-
-			EnemySpawnData data = spawnData[0];
-			EnemyConfig enemyConfig = enemyConfigs[data.EnemyType];
-			Enemy enemy = enemyBuilder.Build(enemyConfig, data);
+				Enemy enemy = enemyBuilder.Build(enemyConfig, data);
+			}
 
 			CreateUi();
 		}

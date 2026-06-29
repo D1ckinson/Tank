@@ -114,8 +114,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _target: {fileID: 6917178154646513450}
   _distance: 9.5
-  _sensitivityX: 1
-  _sensitivityY: 1
+  _sensitivityX: 0.1
+  _sensitivityY: 0.1
   _minHorizontalAngle: -30
   _maxHorizontalAngle: 30
   _minVerticalAngle: -15
@@ -402,7 +402,8 @@ MonoBehaviour:
   <EnemySpawnData>k__BackingField:
   - EnemyType: 1
     Point: {fileID: 6121708871847947834}
-    Path: []
+    Path:
+    - {fileID: 6121708871847947834}
   - EnemyType: 1
     Point: {fileID: 4667219039081170848}
     Path: []

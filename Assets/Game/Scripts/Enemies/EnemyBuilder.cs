@@ -3,6 +3,7 @@ using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.StateMachineLogic.EnemyStates;
 using Assets.Game.Scripts.Tanks;
 using Assets.Scripts.Tools.Base;
+using UnityEngine;
 
 namespace Assets.Game.Scripts.Enemies
 {
@@ -21,9 +22,10 @@ namespace Assets.Game.Scripts.Enemies
 			spawnData.ThrowIfDefault();
 
 			Enemy enemy = config.EnemyPrefab.Instantiate();
-
 			StateMachine stateMachine = new();
-			bool isMoving = config.IsMoving;
+
+			Transform[] path = spawnData.Path;
+			bool isMoving = path != null && path.Length > 0;
 
 			stateMachine.Add(new IdleState(stateMachine, isMoving, _tank))
 				.Add(new AttackState(
@@ -33,11 +35,12 @@ namespace Assets.Game.Scripts.Enemies
 					config.ShootCount,
 					config.BurstCount,
 					config.ShootDelay,
-					config.BurstDelay));
+					config.BurstDelay))
+				.Add(new DeathState(stateMachine));
 
 			if (isMoving)
 			{
-				stateMachine.Add(new MoveState(stateMachine, enemy.transform, spawnData.Path, config.MoveSpeed));
+				stateMachine.Add(new MoveState(stateMachine, enemy, spawnData.Path, config.MoveSpeed));
 			}
 
 			enemy.Init(config, _tank, spawnData.Point, stateMachine);

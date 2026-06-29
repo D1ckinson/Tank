@@ -23,5 +23,13 @@ namespace Assets.Game.Scripts.StateMachineLogic.EnemyStates
 		{
 			return _stateMachine.TrySetState<T>();
 		}
+
+		protected void OnHealthChange(float current, float _)
+		{
+			if (current <= 0f)
+			{
+				SetState<DeathState>();
+			}
+		}
 	}
 }
