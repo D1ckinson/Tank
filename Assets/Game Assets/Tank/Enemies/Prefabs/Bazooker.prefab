@@ -42,8 +42,6 @@ GameObject:
   - component: {fileID: 3232716617254278474}
   - component: {fileID: 9076924983185086577}
   - component: {fileID: 3886911883097476702}
-  - component: {fileID: 7981881065610359487}
-  - component: {fileID: 7885364507080003773}
   - component: {fileID: 6928049097911847991}
   m_Layer: 0
   m_Name: Bazooker
@@ -61,7 +59,7 @@ Transform:
   m_GameObject: {fileID: 4138023367297425149}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -117,45 +115,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.8, y: 2, z: 0.8}
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &7981881065610359487
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4138023367297425149}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf94c81f0474dbb4fab692b92d3c2a1e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _animator: {fileID: 1632674083492839356}
-  _weapon: {fileID: 3725394474563577645}
-  _weaponCollider: {fileID: 5055749809326136072}
-  _ragdoll: {fileID: 4166863900836632084}
---- !u!114 &7885364507080003773
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4138023367297425149}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 876f3370eba2e864e904b4bb7712d4c2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _enemy: {fileID: 7981881065610359487}
-  _audioSource: {fileID: 6928049097911847991}
-  _reloadDuration: 1
-  _shootCooldown: 0
-  _bulletType: 3
-  _bulletsCapacity: 1
-  _muzzleType: 0
-  _shootPoint: {fileID: 3991455467061476280}
-  _rotationSpeed: 180
-  _animator: {fileID: 1632674083492839356}
-  _enemyAnimation: {fileID: 4146106094567339420}
 --- !u!82 &6928049097911847991
 AudioSource:
   m_ObjectHideFlags: 0
@@ -265,7 +224,6 @@ GameObject:
   - component: {fileID: 7458201846692198809}
   - component: {fileID: 5055749809326136072}
   - component: {fileID: 7889010339243805779}
-  - component: {fileID: 3725394474563577645}
   m_Layer: 0
   m_Name: Bazooka
   m_TagString: Untagged
@@ -283,8 +241,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.41428304, y: 0.2607348, z: -0.45376387, w: 0.7446377}
   m_LocalPosition: {x: -0.077, y: 0.24, z: 0.397}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.07, y: 0.07, z: 0.07}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1450937159650709276}
   m_LocalEulerAnglesHint: {x: -157.644, y: -124.270004, z: 105.358}
@@ -389,19 +347,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &3725394474563577645
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6082501012578401981}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a31f3a6c351af64f8cac3e63a637d8d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!1001 &1267662624805425363
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -480,126 +425,7 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 411349118769922975, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1632674083492839356}
-    - targetCorrespondingSourceObject: {fileID: 411349118769922975, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4146106094567339420}
-    - targetCorrespondingSourceObject: {fileID: 411349118769922967, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5776013329096444938}
-    - targetCorrespondingSourceObject: {fileID: 411349118769922971, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5290000779119824690}
-    - targetCorrespondingSourceObject: {fileID: 411349118769922973, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4677740853743005646}
-    - targetCorrespondingSourceObject: {fileID: 4742802449783233851, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6168852451200547968}
   m_SourcePrefab: {fileID: 100100000, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
---- !u!1 &1450937159650546500 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 411349118769922967, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-  m_PrefabInstance: {fileID: 1267662624805425363}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &5776013329096444938
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1450937159650546500}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4eb51fc81d4589e458509dc280550606, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _infos:
-  - BiomeType: 2
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
-      Index: 1
-    - Material: {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
-      Index: 2
-    - Material: {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
-      Index: 3
-  - BiomeType: 1
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 1
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 2
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 3
-  - BiomeType: 0
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 15caf34f90b885b49b5dd24c8ab94434, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: 15caf34f90b885b49b5dd24c8ab94434, type: 2}
-      Index: 1
-    - Material: {fileID: 2100000, guid: 15caf34f90b885b49b5dd24c8ab94434, type: 2}
-      Index: 2
-    - Material: {fileID: 2100000, guid: 15caf34f90b885b49b5dd24c8ab94434, type: 2}
-      Index: 3
-  _renderer: {fileID: 1450937159655759398}
---- !u!1 &1450937159650546504 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 411349118769922971, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-  m_PrefabInstance: {fileID: 1267662624805425363}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &5290000779119824690
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1450937159650546504}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4eb51fc81d4589e458509dc280550606, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _infos:
-  - BiomeType: 2
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
-      Index: 1
-    - Material: {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
-      Index: 2
-    - Material: {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
-      Index: 3
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 4
-  - BiomeType: 1
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 1
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 2
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 3
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 4
-  - BiomeType: 0
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 15caf34f90b885b49b5dd24c8ab94434, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: 15caf34f90b885b49b5dd24c8ab94434, type: 2}
-      Index: 1
-    - Material: {fileID: 2100000, guid: 15caf34f90b885b49b5dd24c8ab94434, type: 2}
-      Index: 2
-    - Material: {fileID: 2100000, guid: 15caf34f90b885b49b5dd24c8ab94434, type: 2}
-      Index: 3
-    - Material: {fileID: 2100000, guid: 15caf34f90b885b49b5dd24c8ab94434, type: 2}
-      Index: 4
-  _renderer: {fileID: 1450937159655759396}
 --- !u!1 &1450937159650546508 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 411349118769922975, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
@@ -626,55 +452,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &4146106094567339420
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1450937159650546508}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0565ecad28dc4554aac760a1e811f040, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!1 &1450937159650546510 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 411349118769922973, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-  m_PrefabInstance: {fileID: 1267662624805425363}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4677740853743005646
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1450937159650546510}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4eb51fc81d4589e458509dc280550606, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _infos:
-  - BiomeType: 2
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
-      Index: 1
-  - BiomeType: 1
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 1
-  - BiomeType: 0
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
-      Index: 1
-  _renderer: {fileID: 1450937159655759402}
 --- !u!4 &1450937159650709276 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 411349118769962959, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
@@ -685,65 +462,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 411349118769963007, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
   m_PrefabInstance: {fileID: 1267662624805425363}
   m_PrefabAsset: {fileID: 0}
---- !u!137 &1450937159655759396 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 411349118756261623, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-  m_PrefabInstance: {fileID: 1267662624805425363}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &1450937159655759398 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 411349118756261621, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-  m_PrefabInstance: {fileID: 1267662624805425363}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &1450937159655759402 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 411349118756261625, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-  m_PrefabInstance: {fileID: 1267662624805425363}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4166863900836632084 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2901453770088318663, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-  m_PrefabInstance: {fileID: 1267662624805425363}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1450937159650546508}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c73313a0f07e2b54783330ccdcf959cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!23 &5424174207184415805 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6544062049851358446, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-  m_PrefabInstance: {fileID: 1267662624805425363}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &5784440255100718568 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4742802449783233851, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-  m_PrefabInstance: {fileID: 1267662624805425363}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &6168852451200547968
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5784440255100718568}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4eb51fc81d4589e458509dc280550606, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _infos:
-  - BiomeType: 2
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: baad19ee10c55d5468ccb5c4733be7a6, type: 2}
-      Index: 0
-  - BiomeType: 1
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: b941861938cf23f42af9fef51ddfa9e6, type: 2}
-      Index: 0
-  - BiomeType: 0
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
-      Index: 0
-  _renderer: {fileID: 5424174207184415805}

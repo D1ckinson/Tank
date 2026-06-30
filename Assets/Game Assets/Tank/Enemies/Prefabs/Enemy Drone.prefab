@@ -209,7 +209,6 @@ GameObject:
   - component: {fileID: 77919529986072894}
   - component: {fileID: 77919529985368646}
   - component: {fileID: 77919529983858712}
-  - component: {fileID: 9045191403156137587}
   m_Layer: 8
   m_Name: helixV1
   m_TagString: Untagged
@@ -282,20 +281,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &9045191403156137587
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 77919529986236528}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4426c13753594544f801d2aa823351c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _speed: 1080
-  _axis: 1
 --- !u!1 &77919529986237496
 GameObject:
   m_ObjectHideFlags: 0
@@ -1348,7 +1333,6 @@ GameObject:
   - component: {fileID: 77919529986067598}
   - component: {fileID: 77919529985290312}
   - component: {fileID: 77919529983857974}
-  - component: {fileID: 6176315619233215833}
   m_Layer: 8
   m_Name: helixO2
   m_TagString: Untagged
@@ -1421,20 +1405,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6176315619233215833
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 77919529986297390}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4426c13753594544f801d2aa823351c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _speed: 1080
-  _axis: 1
 --- !u!1 &77919529986299064
 GameObject:
   m_ObjectHideFlags: 0
@@ -1991,7 +1961,6 @@ GameObject:
   - component: {fileID: 77919529986065658}
   - component: {fileID: 77919529985364842}
   - component: {fileID: 77919529983861248}
-  - component: {fileID: 8275976938927808413}
   m_Layer: 8
   m_Name: helixO1
   m_TagString: Untagged
@@ -2064,20 +2033,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8275976938927808413
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 77919529986317562}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4426c13753594544f801d2aa823351c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _speed: 1080
-  _axis: 1
 --- !u!1 &77919529986319654
 GameObject:
   m_ObjectHideFlags: 0
@@ -2469,7 +2424,6 @@ GameObject:
   - component: {fileID: 77919529986119808}
   - component: {fileID: 77919529985275698}
   - component: {fileID: 77919529984287646}
-  - component: {fileID: 2046702075356120757}
   m_Layer: 8
   m_Name: helixV2
   m_TagString: Untagged
@@ -2542,20 +2496,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &2046702075356120757
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 77919529986335572}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4426c13753594544f801d2aa823351c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _speed: 1080
-  _axis: 1
 --- !u!1 &77919529986341224
 GameObject:
   m_ObjectHideFlags: 0
@@ -2832,15 +2772,9 @@ GameObject:
   - component: {fileID: 8472814508573845214}
   - component: {fileID: 2470768333698121112}
   - component: {fileID: -7347569320984822159}
-  - component: {fileID: 2051547351705600902}
-  - component: {fileID: 8870911907532480827}
-  - component: {fileID: 7795441695489761964}
-  - component: {fileID: 8374268702895675286}
-  - component: {fileID: 6711001935162279846}
   - component: {fileID: 4452681801823460027}
-  - component: {fileID: 3395882793341488278}
   m_Layer: 8
-  m_Name: DroneEnemy
+  m_Name: Enemy Drone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3105,96 +3039,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &2051547351705600902
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 790234145171136498}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 34b41b9d73f389349be49cde40469f94, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _rigidbody: {fileID: -6596945489475917644}
-  _helicopter: {fileID: 4347667195683506908}
-  _movingForce: 2
-  _tiltForce: 8
-  _turnTiltForce: 10
-  _effectiveHeight: 15
-  _rotationSpeed: 180
-  _enemy: {fileID: 8870911907532480827}
-  _engineEfficiency: 1
---- !u!114 &8870911907532480827
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 790234145171136498}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 966b9fb0697d7af47bbe13e5658a36b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _helicopterPart: {fileID: 3395882793341488278}
-  _explosion: {fileID: 8374268702895675286}
-  _destructionParts: []
-  _destructionMaterialsRenderer: {fileID: 7795441695489761964}
-  _firePartilcePosition: {x: 0, y: 0, z: 0}
-  _firePargiclePrefab: {fileID: 167718, guid: ef184c5ce02b68d4188ce99b4b612bc2, type: 3}
-  _rototAudioSource: {fileID: 2470768333698121112}
---- !u!114 &7795441695489761964
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 790234145171136498}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0632fc1d005552d43902df0cbdfa2408, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _renderers: []
---- !u!114 &8374268702895675286
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 790234145171136498}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fca67fd6b433554c9b3ed11d4248923, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _explosionParticlePrefab: {fileID: 5738518211207305529, guid: e0bc8922ba6683046bebe1ddeb0e687f, type: 3}
-  _explosionDuration: 2
---- !u!114 &6711001935162279846
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 790234145171136498}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79e7c22f112ff804fbae9b784fedf305, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _enemy: {fileID: 8870911907532480827}
-  _audioSource: {fileID: 4452681801823460027}
-  _reloadDuration: 2
-  _shootCooldown: 0.2
-  _bulletType: 4
-  _bulletsCapacity: 4
-  _muzzleType: 0
-  _bulletPoints:
-  - {fileID: 7579073960665405546}
-  - {fileID: 7272220168112593041}
-  _helicopter: {fileID: 4347667195683506908}
 --- !u!82 &4452681801823460027
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3291,18 +3135,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &3395882793341488278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 790234145171136498}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 507b069c0bb18c24a89a4fc138611284, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1584221122411357486
 GameObject:
   m_ObjectHideFlags: 0
@@ -3348,7 +3180,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4739867349177659091}
-  - component: {fileID: 6961177438909476892}
   m_Layer: 8
   m_Name: Camera
   m_TagString: Untagged
@@ -3372,45 +3203,6 @@ Transform:
   - {fileID: 7764775444566929940}
   m_Father: {fileID: 4347667195683506908}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6961177438909476892
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3098056476726109999}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45e653bab7fb20e499bda25e1b646fea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_ExcludedPropertiesInInspector:
-  - m_Script
-  m_LockStageInInspector: 
-  m_StreamingVersion: 20170927
-  m_Priority: 0
-  m_StandbyUpdate: 2
-  m_LookAt: {fileID: 0}
-  m_Follow: {fileID: 0}
-  m_Lens:
-    FieldOfView: 30
-    OrthographicSize: 5
-    NearClipPlane: 0.3
-    FarClipPlane: 1000
-    Dutch: 0
-    ModeOverride: 0
-    LensShift: {x: 0, y: 0}
-    GateFit: 2
-    FocusDistance: 10
-    m_SensorSize: {x: 1, y: 1}
-  m_Transitions:
-    m_BlendHint: 0
-    m_InheritPosition: 0
-    m_OnCameraLive:
-      m_PersistentCalls:
-        m_Calls: []
-  m_LegacyBlendHint: 0
-  m_ComponentOwner: {fileID: 7764775444566929940}
 --- !u!1 &5383434021645513035
 GameObject:
   m_ObjectHideFlags: 0
@@ -3420,7 +3212,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7764775444566929940}
-  - component: {fileID: 8224343000074059716}
   m_Layer: 8
   m_Name: cm
   m_TagString: Untagged
@@ -3443,18 +3234,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4739867349177659091}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8224343000074059716
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5383434021645513035}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &7897887596078584430
 GameObject:
   m_ObjectHideFlags: 0

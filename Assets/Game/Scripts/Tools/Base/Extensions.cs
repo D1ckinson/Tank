@@ -741,6 +741,11 @@ namespace Assets.Scripts.Tools.Base
 			return Attribute.IsDefined(member, typeof(T));
 		}
 
+		public static Vector3 DirectionTo(this Transform origin, Transform target)
+		{
+			return target.position - origin.position;
+		}
+
 		private struct ItemDistanceData<T>
 			where T : Component
 		{

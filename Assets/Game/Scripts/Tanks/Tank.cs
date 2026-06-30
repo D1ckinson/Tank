@@ -16,7 +16,7 @@ namespace Assets.Game.Scripts.Tanks
         private Pool<Bullet> _bulletPool;
         private Pool<Bullet> _specialBulletPool;
 
-        public event Action<float> StartReload;
+        //public event Action<float> StartReload;
         public event Action Fired;
 
         public int ChargesCount { get; private set; }
@@ -32,7 +32,7 @@ namespace Assets.Game.Scripts.Tanks
 
         private void OnDestroy()
         {
-            StartReload = null;
+            //StartReload = null;
             Fired = null;
         }
 

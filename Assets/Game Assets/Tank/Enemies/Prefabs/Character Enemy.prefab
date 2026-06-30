@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 411349118769962977}
-  - component: {fileID: 7348261741327094128}
   m_Layer: 0
   m_Name: Skelet.c
   m_TagString: Untagged
@@ -33,53 +32,6 @@ Transform:
   - {fileID: 411349118769963001}
   m_Father: {fileID: 411349118769963007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7348261741327094128
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 411349118769922945}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b2d8418b0b9634b1892b0268dd9c2743, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  boneShape: 1
-  drawBones: 1
-  drawTripods: 0
-  boneSize: 2
-  tripodSize: 1
-  boneColor: {r: 0, g: 0, b: 1, a: 0.5}
-  m_Transforms:
-  - {fileID: 411349118769962997}
-  - {fileID: 411349118769962979}
-  - {fileID: 411349118769962981}
-  - {fileID: 411349118769962983}
-  - {fileID: 411349118769962967}
-  - {fileID: 411349118769962907}
-  - {fileID: 411349118769962959}
-  - {fileID: 411349118769962975}
-  - {fileID: 411349118769962951}
-  - {fileID: 411349118769962955}
-  - {fileID: 411349118769962897}
-  - {fileID: 411349118769962901}
-  - {fileID: 411349118769962969}
-  - {fileID: 411349118769962909}
-  - {fileID: 411349118769962993}
-  - {fileID: 411349118769962945}
-  - {fileID: 411349118769962953}
-  - {fileID: 411349118769962957}
-  - {fileID: 411349118769962899}
-  - {fileID: 411349118769962903}
-  - {fileID: 411349118769962995}
-  - {fileID: 411349118769962947}
-  - {fileID: 411349118769962989}
-  - {fileID: 411349118769962961}
-  - {fileID: 411349118769962971}
-  - {fileID: 411349118769962991}
-  - {fileID: 411349118769962963}
-  - {fileID: 411349118769962973}
 --- !u!1 &411349118769922947
 GameObject:
   m_ObjectHideFlags: 0
@@ -908,7 +860,6 @@ GameObject:
   m_Component:
   - component: {fileID: 411349118769962999}
   - component: {fileID: 411349118756261621}
-  - component: {fileID: 8013704879323238800}
   m_Layer: 0
   m_Name: Police_pants
   m_TagString: Untagged
@@ -1016,50 +967,6 @@ SkinnedMeshRenderer:
     m_Center: {x: -0.0018442124, y: 0.4672444, z: 0.0656122}
     m_Extent: {x: 0.30301887, y: 0.39997387, z: 0.274413}
   m_DirtyAABB: 0
---- !u!114 &8013704879323238800
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 411349118769922967}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4eb51fc81d4589e458509dc280550606, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _infos:
-  - BiomeType: 2
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: baad19ee10c55d5468ccb5c4733be7a6, type: 2}
-      Index: 1
-    - Material: {fileID: 2100000, guid: baad19ee10c55d5468ccb5c4733be7a6, type: 2}
-      Index: 2
-    - Material: {fileID: 2100000, guid: baad19ee10c55d5468ccb5c4733be7a6, type: 2}
-      Index: 3
-  - BiomeType: 1
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: b941861938cf23f42af9fef51ddfa9e6, type: 2}
-      Index: 1
-    - Material: {fileID: 2100000, guid: b941861938cf23f42af9fef51ddfa9e6, type: 2}
-      Index: 2
-    - Material: {fileID: 2100000, guid: b941861938cf23f42af9fef51ddfa9e6, type: 2}
-      Index: 3
-  - BiomeType: 0
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
-      Index: 1
-    - Material: {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
-      Index: 2
-    - Material: {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
-      Index: 3
-  _renderer: {fileID: 411349118756261621}
 --- !u!1 &411349118769922969
 GameObject:
   m_ObjectHideFlags: 0
@@ -1102,7 +1009,6 @@ GameObject:
   m_Component:
   - component: {fileID: 411349118769963003}
   - component: {fileID: 411349118756261623}
-  - component: {fileID: 5972611895160790284}
   m_Layer: 0
   m_Name: Shirt
   m_TagString: Untagged
@@ -1211,50 +1117,6 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.00000035762787, y: 0.9992908, z: -0.022728108}
     m_Extent: {x: 0.5517026, y: 0.31829122, z: 0.24037516}
   m_DirtyAABB: 0
---- !u!114 &5972611895160790284
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 411349118769922971}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4eb51fc81d4589e458509dc280550606, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _infos:
-  - BiomeType: 2
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: baad19ee10c55d5468ccb5c4733be7a6, type: 2}
-      Index: 1
-    - Material: {fileID: 2100000, guid: baad19ee10c55d5468ccb5c4733be7a6, type: 2}
-      Index: 2
-    - Material: {fileID: 2100000, guid: baad19ee10c55d5468ccb5c4733be7a6, type: 2}
-      Index: 3
-  - BiomeType: 1
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: b941861938cf23f42af9fef51ddfa9e6, type: 2}
-      Index: 1
-    - Material: {fileID: 2100000, guid: b941861938cf23f42af9fef51ddfa9e6, type: 2}
-      Index: 2
-    - Material: {fileID: 2100000, guid: b941861938cf23f42af9fef51ddfa9e6, type: 2}
-      Index: 3
-  - BiomeType: 0
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 15caf34f90b885b49b5dd24c8ab94434, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
-      Index: 2
-    - Material: {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
-      Index: 3
-    - Material: {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
-      Index: 3
-  _renderer: {fileID: 411349118756261623}
 --- !u!1 &411349118769922973
 GameObject:
   m_ObjectHideFlags: 0
@@ -1265,7 +1127,6 @@ GameObject:
   m_Component:
   - component: {fileID: 411349118769963005}
   - component: {fileID: 411349118756261625}
-  - component: {fileID: 1018875144755559604}
   m_Layer: 0
   m_Name: Shoes_01
   m_TagString: Untagged
@@ -1371,38 +1232,6 @@ SkinnedMeshRenderer:
     m_Center: {x: -0.0000013187528, y: 0.037412997, z: 0.047955442}
     m_Extent: {x: 0.2491, y: 0.11002526, z: 0.15418042}
   m_DirtyAABB: 0
---- !u!114 &1018875144755559604
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 411349118769922973}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4eb51fc81d4589e458509dc280550606, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _infos:
-  - BiomeType: 2
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: b941861938cf23f42af9fef51ddfa9e6, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: b941861938cf23f42af9fef51ddfa9e6, type: 2}
-      Index: 1
-  - BiomeType: 1
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: baad19ee10c55d5468ccb5c4733be7a6, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: baad19ee10c55d5468ccb5c4733be7a6, type: 2}
-      Index: 1
-  - BiomeType: 0
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
-      Index: 0
-    - Material: {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
-      Index: 1
-  _renderer: {fileID: 411349118756261625}
 --- !u!1 &411349118769922975
 GameObject:
   m_ObjectHideFlags: 0
@@ -1412,9 +1241,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 411349118769963007}
-  - component: {fileID: 2901453770088318663}
   m_Layer: 0
-  m_Name: EnemyCharacter
+  m_Name: Character Enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1440,44 +1268,6 @@ Transform:
   - {fileID: 411349118769962985}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2901453770088318663
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 411349118769922975}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c73313a0f07e2b54783330ccdcf959cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 1
-  _colliders:
-  - {fileID: 7813870858183962113}
-  - {fileID: 278666086813280948}
-  - {fileID: 4668110654306185937}
-  - {fileID: 7629323752448625822}
-  - {fileID: 3501995359191785606}
-  - {fileID: 6488365545783289051}
-  - {fileID: 1666244326922883141}
-  - {fileID: 6892633139284189674}
-  - {fileID: 2333686871540487022}
-  - {fileID: 3156050779356885103}
-  - {fileID: 7628425563088105692}
-  _rigidbodies:
-  - {fileID: 8002871532915772323}
-  - {fileID: 3915892547706787766}
-  - {fileID: 1780241319466096591}
-  - {fileID: 6426802042307110682}
-  - {fileID: 7278767766052811843}
-  - {fileID: 5297424671420774873}
-  - {fileID: 2683256287278142775}
-  - {fileID: 798706237981714760}
-  - {fileID: 7954615755329753326}
-  - {fileID: 4717315970912471412}
-  - {fileID: 9043785866439094791}
-  _destructionRigidbody: {fileID: 3915892547706787766}
 --- !u!1 &411349118769922993
 GameObject:
   m_ObjectHideFlags: 0
@@ -2717,7 +2507,6 @@ GameObject:
   - component: {fileID: 5375610340050388865}
   - component: {fileID: 9022357718095218724}
   - component: {fileID: 6544062049851358446}
-  - component: {fileID: 6256388166001296481}
   m_Layer: 0
   m_Name: blue_helmet
   m_TagString: Untagged
@@ -2735,8 +2524,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: 0.5}
   m_LocalPosition: {x: -0, y: -1.621, z: -0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 411349118769962947}
   m_LocalEulerAnglesHint: {x: 90, y: 90, z: 0}
@@ -2790,29 +2579,3 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6256388166001296481
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4742802449783233851}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4eb51fc81d4589e458509dc280550606, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _infos:
-  - BiomeType: 2
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
-      Index: 0
-  - BiomeType: 1
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
-      Index: 0
-  - BiomeType: 0
-    MaterialInfos:
-    - Material: {fileID: 2100000, guid: 15caf34f90b885b49b5dd24c8ab94434, type: 2}
-      Index: 0
-  _renderer: {fileID: 6544062049851358446}

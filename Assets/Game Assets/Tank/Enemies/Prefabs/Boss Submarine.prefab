@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 9099622072655358047}
   - component: {fileID: 794960513284415055}
   - component: {fileID: 5062264269699762163}
-  - component: {fileID: 7003011770767088826}
   - component: {fileID: 4513322908012632930}
   m_Layer: 12
   m_Name: Cylinder.001_cell.021
@@ -85,19 +84,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7003011770767088826
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 98088806753262350}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &4513322908012632930
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -136,7 +122,6 @@ GameObject:
   - component: {fileID: 3909658284621611494}
   - component: {fileID: 129325595480663699}
   - component: {fileID: 24898174883126219}
-  - component: {fileID: 444524115141430627}
   - component: {fileID: 5312612938058174218}
   m_Layer: 12
   m_Name: Cylinder.001_cell.017
@@ -210,19 +195,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &444524115141430627
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 281344445042027938}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &5312612938058174218
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -261,7 +233,6 @@ GameObject:
   - component: {fileID: 6989953436435104436}
   - component: {fileID: 3095901749959226787}
   - component: {fileID: 8394140177170429720}
-  - component: {fileID: 6688758580823605065}
   - component: {fileID: 5534170656182105642}
   m_Layer: 12
   m_Name: Cylinder.001_cell.013
@@ -335,19 +306,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6688758580823605065
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 338692050583596834}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &5534170656182105642
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -386,7 +344,6 @@ GameObject:
   - component: {fileID: 2822725790542048083}
   - component: {fileID: 8782065884890050629}
   - component: {fileID: 4741128380421017406}
-  - component: {fileID: 424792345894129202}
   - component: {fileID: 3058291378661238325}
   m_Layer: 12
   m_Name: Cylinder.002_cell.009
@@ -460,19 +417,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &424792345894129202
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 408745917824430347}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &3058291378661238325
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -511,7 +455,6 @@ GameObject:
   - component: {fileID: 7698783479925784423}
   - component: {fileID: 6978422305078969621}
   - component: {fileID: 1804583728364739926}
-  - component: {fileID: 4819103726700962999}
   - component: {fileID: 1742136230311079342}
   m_Layer: 12
   m_Name: Cylinder.003_cell.007
@@ -585,19 +528,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4819103726700962999
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 419461555378647782}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &1742136230311079342
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -636,7 +566,6 @@ GameObject:
   - component: {fileID: 7649969066687191344}
   - component: {fileID: 3238599515762114871}
   - component: {fileID: 704285910560134224}
-  - component: {fileID: 979211127305689234}
   - component: {fileID: 6546560488826693011}
   m_Layer: 12
   m_Name: Cylinder.002_cell.024
@@ -710,19 +639,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &979211127305689234
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 427964829606533284}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &6546560488826693011
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -761,7 +677,6 @@ GameObject:
   - component: {fileID: 5301727738592805181}
   - component: {fileID: 3019081785829678465}
   - component: {fileID: 5937079735824076536}
-  - component: {fileID: 7256842668539546872}
   - component: {fileID: 3502398970428852210}
   m_Layer: 12
   m_Name: Cylinder.002_cell.014
@@ -835,19 +750,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7256842668539546872
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 521377285209304453}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &3502398970428852210
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -886,7 +788,6 @@ GameObject:
   - component: {fileID: 2603861484015828258}
   - component: {fileID: 3407725662623343003}
   - component: {fileID: 4779555428185166311}
-  - component: {fileID: 7494909144991278094}
   - component: {fileID: 4674069518529202291}
   m_Layer: 12
   m_Name: Cylinder.001_cell
@@ -960,19 +861,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7494909144991278094
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 591188330194039994}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &4674069518529202291
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1011,7 +899,6 @@ GameObject:
   - component: {fileID: 5180839031125649325}
   - component: {fileID: 9173155714460395027}
   - component: {fileID: 4378128862071565247}
-  - component: {fileID: 3597997882072253625}
   - component: {fileID: 398650223393531784}
   m_Layer: 12
   m_Name: Cylinder.002_cell.018
@@ -1085,19 +972,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3597997882072253625
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 736559939666610481}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &398650223393531784
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1136,7 +1010,6 @@ GameObject:
   - component: {fileID: 5868964894085680821}
   - component: {fileID: 1972927359842275597}
   - component: {fileID: 7679926943168189389}
-  - component: {fileID: 1206458434331389255}
   - component: {fileID: 5172609779153800346}
   m_Layer: 12
   m_Name: Cylinder.002_cell.006
@@ -1210,19 +1083,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1206458434331389255
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 922575945836424773}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &5172609779153800346
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1261,7 +1121,6 @@ GameObject:
   - component: {fileID: 3472172609692277677}
   - component: {fileID: 3801161280555227691}
   - component: {fileID: 3559031677814857914}
-  - component: {fileID: 7230003410737634075}
   - component: {fileID: 8550222731008130814}
   m_Layer: 12
   m_Name: Cylinder.002_cell.026
@@ -1335,19 +1194,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7230003410737634075
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 976597549408239086}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &8550222731008130814
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1386,7 +1232,6 @@ GameObject:
   - component: {fileID: 691487634522782928}
   - component: {fileID: 4487790144305809191}
   - component: {fileID: 2488440223418664339}
-  - component: {fileID: 2826409946891376397}
   - component: {fileID: 1428231573508329689}
   m_Layer: 12
   m_Name: Cylinder.002_cell.020
@@ -1460,19 +1305,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &2826409946891376397
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1003957350533296022}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &1428231573508329689
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1511,7 +1343,6 @@ GameObject:
   - component: {fileID: 6600553880624024085}
   - component: {fileID: 5365738053962426613}
   - component: {fileID: 6423090415447398328}
-  - component: {fileID: 957812213286521685}
   - component: {fileID: 3062327557719240871}
   m_Layer: 12
   m_Name: Cylinder.001_cell.004
@@ -1585,19 +1416,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &957812213286521685
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1068580564098855867}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &3062327557719240871
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1636,7 +1454,6 @@ GameObject:
   - component: {fileID: 4217450849845262050}
   - component: {fileID: 5979990491472523061}
   - component: {fileID: 6385407277977580864}
-  - component: {fileID: 293589460916948848}
   - component: {fileID: 6768719396653606124}
   m_Layer: 12
   m_Name: Cylinder.003_cell.001
@@ -1710,19 +1527,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &293589460916948848
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1242880701413498269}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &6768719396653606124
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1761,8 +1565,6 @@ GameObject:
   - component: {fileID: 6986321815481991437}
   - component: {fileID: 3730412265477349973}
   - component: {fileID: 4077442596692888227}
-  - component: {fileID: 8634031315375743588}
-  - component: {fileID: 2930086857792576554}
   - component: {fileID: 5639411584424520048}
   - component: {fileID: 111624668451900423}
   m_Layer: 12
@@ -1838,38 +1640,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8634031315375743588
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1374564394074162860}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec70371b60080324bb22a0c66f063fd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _enemy: {fileID: -5704757140962184735}
-  _audioSource: {fileID: 111624668451900423}
-  _shootPoint: {fileID: 3386287670466494264}
-  _shootDuration: 2
-  _bossDestructionPart: {fileID: 2930086857792576554}
-  _enemySubmarine: {fileID: -5704757140962184735}
-  _muzzleType: 0
---- !u!114 &2930086857792576554
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1374564394074162860}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &5639411584424520048
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2108,7 +1878,6 @@ GameObject:
   - component: {fileID: 5572464786112168221}
   - component: {fileID: 7079517812029247160}
   - component: {fileID: 3469786733087126423}
-  - component: {fileID: 1727354878437245419}
   - component: {fileID: 4969864237662593836}
   m_Layer: 12
   m_Name: Cylinder.003_cell.006
@@ -2182,19 +1951,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1727354878437245419
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1513530288064856123}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &4969864237662593836
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2233,7 +1989,6 @@ GameObject:
   - component: {fileID: 6055533017783675053}
   - component: {fileID: 1261229449290221582}
   - component: {fileID: 3186460372631702607}
-  - component: {fileID: 5842191784461055475}
   - component: {fileID: 2498072136568118234}
   m_Layer: 12
   m_Name: Cylinder.002_cell.001
@@ -2307,19 +2062,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5842191784461055475
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1542237447379215407}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &2498072136568118234
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2358,7 +2100,6 @@ GameObject:
   - component: {fileID: 136267019263247554}
   - component: {fileID: 8012767649519992980}
   - component: {fileID: 2967618585753409656}
-  - component: {fileID: 7801461116875938168}
   - component: {fileID: 6717224945757538450}
   m_Layer: 12
   m_Name: Cylinder.001_cell.014
@@ -2432,19 +2173,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7801461116875938168
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1569901365608256585}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &6717224945757538450
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2481,7 +2209,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3288438961453445660}
-  - component: {fileID: 6468438593536242302}
   - component: {fileID: 5039405545608740679}
   m_Layer: 12
   m_Name: Explosion
@@ -2505,20 +2232,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3837870431488302560}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6468438593536242302
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1651182466614415425}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fca67fd6b433554c9b3ed11d4248923, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _explosionParticlePrefab: {fileID: 5738518211207305529, guid: e0bc8922ba6683046bebe1ddeb0e687f, type: 3}
-  _explosionDuration: 2
 --- !u!82 &5039405545608740679
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2626,7 +2339,6 @@ GameObject:
   - component: {fileID: 6416673651509896517}
   - component: {fileID: 8800381909664886295}
   - component: {fileID: 6777452447540651662}
-  - component: {fileID: 4216876226511238093}
   - component: {fileID: 3405827815404992760}
   m_Layer: 12
   m_Name: Cylinder.001_cell.001
@@ -2700,19 +2412,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4216876226511238093
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1673019212920070305}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &3405827815404992760
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2749,7 +2448,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6919245554236832473}
-  - component: {fileID: 7685696161735528633}
   - component: {fileID: 613469473666786666}
   m_Layer: 12
   m_Name: Explosion (1)
@@ -2773,20 +2471,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3837870431488302560}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7685696161735528633
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1756936442027719318}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fca67fd6b433554c9b3ed11d4248923, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _explosionParticlePrefab: {fileID: 5738518211207305529, guid: e0bc8922ba6683046bebe1ddeb0e687f, type: 3}
-  _explosionDuration: 2
 --- !u!82 &613469473666786666
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2894,7 +2578,6 @@ GameObject:
   - component: {fileID: 5218869121025894170}
   - component: {fileID: 8784055023806264626}
   - component: {fileID: 5203197995907466475}
-  - component: {fileID: 1535786888010319830}
   - component: {fileID: 3631608640380188608}
   m_Layer: 12
   m_Name: Cylinder.001_cell.010
@@ -2968,19 +2651,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1535786888010319830
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1780457459768910328}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &3631608640380188608
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3019,7 +2689,6 @@ GameObject:
   - component: {fileID: 6150375603560028285}
   - component: {fileID: 7528997925868752730}
   - component: {fileID: 3178037702704370752}
-  - component: {fileID: 940239526462209089}
   - component: {fileID: 1637425920762463336}
   m_Layer: 12
   m_Name: Cylinder.001_cell.015
@@ -3093,19 +2762,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &940239526462209089
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1794262144630053961}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &1637425920762463336
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3144,7 +2800,6 @@ GameObject:
   - component: {fileID: 4036598974638397705}
   - component: {fileID: 3276781141643341802}
   - component: {fileID: 6356622294521253049}
-  - component: {fileID: 4812265392692950472}
   - component: {fileID: 2823384299666528115}
   m_Layer: 12
   m_Name: Cylinder.002_cell.029
@@ -3218,19 +2873,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4812265392692950472
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1808090721706219974}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &2823384299666528115
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3269,7 +2911,6 @@ GameObject:
   - component: {fileID: 525168379891388986}
   - component: {fileID: 3101293257196890970}
   - component: {fileID: 6121468288161918492}
-  - component: {fileID: 5584534377755305452}
   - component: {fileID: 8963480973039104259}
   m_Layer: 12
   m_Name: Cylinder.002_cell.015
@@ -3343,19 +2984,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5584534377755305452
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2033535683430401987}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &8963480973039104259
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3394,7 +3022,6 @@ GameObject:
   - component: {fileID: 3626263428909080108}
   - component: {fileID: 8767444926769721038}
   - component: {fileID: 4032514878537689106}
-  - component: {fileID: 3921760867930801536}
   - component: {fileID: 479746751960472225}
   m_Layer: 12
   m_Name: Cylinder.001_cell.019
@@ -3468,19 +3095,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3921760867930801536
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2217333996861776657}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &479746751960472225
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3550,7 +3164,6 @@ GameObject:
   - component: {fileID: 8123601737615480933}
   - component: {fileID: 6663147300891105106}
   - component: {fileID: 8860440231302755490}
-  - component: {fileID: 2376639175915601453}
   - component: {fileID: 4618939971326683872}
   m_Layer: 12
   m_Name: Cylinder.001_cell.007
@@ -3624,19 +3237,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &2376639175915601453
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2595944218274765195}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &4618939971326683872
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3675,7 +3275,6 @@ GameObject:
   - component: {fileID: 4849157089210029673}
   - component: {fileID: 48308187116611479}
   - component: {fileID: 5145228917051470765}
-  - component: {fileID: 7002149727382071814}
   - component: {fileID: 7464513563386682132}
   m_Layer: 12
   m_Name: Cylinder.001_cell.026
@@ -3749,19 +3348,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7002149727382071814
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2678700944938871746}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &7464513563386682132
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3800,7 +3386,6 @@ GameObject:
   - component: {fileID: 5506306312646496035}
   - component: {fileID: 2973377877638363506}
   - component: {fileID: 1685345628335441860}
-  - component: {fileID: 7619540887818136973}
   - component: {fileID: 2921245022081510076}
   m_Layer: 12
   m_Name: Cylinder.003_cell.009
@@ -3874,19 +3459,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7619540887818136973
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2727073868742109894}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &2921245022081510076
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3925,7 +3497,6 @@ GameObject:
   - component: {fileID: 5835664568297752202}
   - component: {fileID: 1923735137687532435}
   - component: {fileID: 2867175412388930935}
-  - component: {fileID: 8919873179459915434}
   - component: {fileID: 6090006430035588395}
   m_Layer: 12
   m_Name: Cylinder.001_cell.006
@@ -3999,19 +3570,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8919873179459915434
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2774200830568805459}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &6090006430035588395
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4050,7 +3608,6 @@ GameObject:
   - component: {fileID: 452897651886571568}
   - component: {fileID: 2558628455813613980}
   - component: {fileID: 6207642277908789432}
-  - component: {fileID: 4656152776032945542}
   - component: {fileID: 1216569145539037675}
   m_Layer: 12
   m_Name: Cylinder.002_cell.008
@@ -4124,19 +3681,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4656152776032945542
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2795243634311942478}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &1216569145539037675
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4175,7 +3719,6 @@ GameObject:
   - component: {fileID: 2014219096680162015}
   - component: {fileID: 8320744262445004152}
   - component: {fileID: 8777990561511372317}
-  - component: {fileID: 8519334825291630629}
   - component: {fileID: 4242725637049634536}
   m_Layer: 12
   m_Name: Cylinder.003_cell.002
@@ -4249,19 +3792,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8519334825291630629
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2922294672646025817}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &4242725637049634536
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4300,7 +3830,6 @@ GameObject:
   - component: {fileID: 1389137062315214380}
   - component: {fileID: 6840351262132085088}
   - component: {fileID: 8105227251993325997}
-  - component: {fileID: 259480858474789518}
   - component: {fileID: 7726342897045669496}
   m_Layer: 12
   m_Name: Cylinder.001_cell.025
@@ -4374,19 +3903,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &259480858474789518
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2952392998999252168}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &7726342897045669496
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4570,7 +4086,6 @@ GameObject:
   - component: {fileID: 4674690198091853292}
   - component: {fileID: 574372560588109403}
   - component: {fileID: 7973679224967682581}
-  - component: {fileID: 9107960471735145524}
   - component: {fileID: 7687835325162045512}
   m_Layer: 12
   m_Name: Cylinder.003_cell
@@ -4644,19 +4159,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &9107960471735145524
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3165818232409510235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &7687835325162045512
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4695,7 +4197,6 @@ GameObject:
   - component: {fileID: 6456231620473977575}
   - component: {fileID: 3577546847087673409}
   - component: {fileID: 5090781521706884623}
-  - component: {fileID: 4921690072497109338}
   - component: {fileID: 7577490792984294959}
   m_Layer: 12
   m_Name: Cylinder.002_cell.028
@@ -4769,19 +4270,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4921690072497109338
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3330557445689521372}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &7577490792984294959
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4820,7 +4308,6 @@ GameObject:
   - component: {fileID: 7736383144063585009}
   - component: {fileID: 5537891488901418272}
   - component: {fileID: 7872809012481902045}
-  - component: {fileID: 8697218085998269520}
   - component: {fileID: 7726458559777775455}
   m_Layer: 12
   m_Name: Cylinder.001_cell.022
@@ -4894,19 +4381,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8697218085998269520
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3576639204474039767}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &7726458559777775455
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4945,7 +4419,6 @@ GameObject:
   - component: {fileID: 1092787373203814421}
   - component: {fileID: 3052177961317600856}
   - component: {fileID: 2570102857939121399}
-  - component: {fileID: 5052656798545242257}
   - component: {fileID: 7159327241900896289}
   m_Layer: 12
   m_Name: Cylinder.002_cell.027
@@ -5019,19 +4492,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5052656798545242257
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3717174240625013888}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &7159327241900896289
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5070,7 +4530,6 @@ GameObject:
   - component: {fileID: 8603742962547664105}
   - component: {fileID: 4479177210654688361}
   - component: {fileID: 854305689731939896}
-  - component: {fileID: 6039015178341669727}
   - component: {fileID: 2558780665346007023}
   m_Layer: 12
   m_Name: Cylinder.002_cell.017
@@ -5144,19 +4603,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6039015178341669727
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3750573743130586519}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &2558780665346007023
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5195,7 +4641,6 @@ GameObject:
   - component: {fileID: 8652478222838134977}
   - component: {fileID: 3646296064019319712}
   - component: {fileID: 6555061675679234766}
-  - component: {fileID: 2499942864391984172}
   - component: {fileID: 8791571968859796049}
   m_Layer: 12
   m_Name: Cylinder.002_cell.002
@@ -5269,19 +4714,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &2499942864391984172
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3980139560825234064}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &8791571968859796049
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5320,7 +4752,6 @@ GameObject:
   - component: {fileID: 2044853175173195969}
   - component: {fileID: 1725686550815128121}
   - component: {fileID: 8972910124363668943}
-  - component: {fileID: 3790024386593426987}
   - component: {fileID: 5052022683752688489}
   m_Layer: 12
   m_Name: Cylinder.001_cell.012
@@ -5394,19 +4825,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3790024386593426987
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3990006494645884127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &5052022683752688489
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5443,11 +4861,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4871221471228421555}
-  - component: {fileID: -5704757140962184735}
   - component: {fileID: 4873931195069793550}
   - component: {fileID: 6144313919975403129}
   m_Layer: 12
-  m_Name: Submarine
+  m_Name: Boss Submarine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5471,100 +4888,6 @@ Transform:
   - {fileID: 5772547161873587092}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-5704757140962184735
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4033442169999840588}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b26108c51a757a5499edfbab8c9884fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _targetPositionY: -3.1
-  _speed: 100
-  _rigidbody: {fileID: 4873931195069793550}
-  _parts:
-  - {fileID: 7494909144991278094}
-  - {fileID: 4216876226511238093}
-  - {fileID: 8407610543491229681}
-  - {fileID: 9141763391572207315}
-  - {fileID: 957812213286521685}
-  - {fileID: 1199080263866512284}
-  - {fileID: 8919873179459915434}
-  - {fileID: 2376639175915601453}
-  - {fileID: 4201528969915975403}
-  - {fileID: 1835349413828015365}
-  - {fileID: 1535786888010319830}
-  - {fileID: 8964590319268808051}
-  - {fileID: 3790024386593426987}
-  - {fileID: 6688758580823605065}
-  - {fileID: 7801461116875938168}
-  - {fileID: 940239526462209089}
-  - {fileID: 7843321867988366612}
-  - {fileID: 444524115141430627}
-  - {fileID: 9041452950009490531}
-  - {fileID: 3921760867930801536}
-  - {fileID: 1427128388144316827}
-  - {fileID: 7003011770767088826}
-  - {fileID: 8697218085998269520}
-  - {fileID: 7684363519968710730}
-  - {fileID: 82604664885533153}
-  - {fileID: 259480858474789518}
-  - {fileID: 7002149727382071814}
-  - {fileID: 3567954280956691575}
-  - {fileID: 5186486740575398933}
-  - {fileID: 3617520718763706464}
-  - {fileID: 8519198390874733210}
-  - {fileID: 5842191784461055475}
-  - {fileID: 2499942864391984172}
-  - {fileID: 8833591750060815464}
-  - {fileID: 6848841712486165689}
-  - {fileID: 8074639905910626603}
-  - {fileID: 1206458434331389255}
-  - {fileID: 5260479174516049850}
-  - {fileID: 4656152776032945542}
-  - {fileID: 424792345894129202}
-  - {fileID: 9165821113896565608}
-  - {fileID: 4363685862008182294}
-  - {fileID: 1727507890845327850}
-  - {fileID: 8010065236498008305}
-  - {fileID: 7256842668539546872}
-  - {fileID: 5584534377755305452}
-  - {fileID: 7037517681930689674}
-  - {fileID: 6039015178341669727}
-  - {fileID: 3597997882072253625}
-  - {fileID: 2003578032380667423}
-  - {fileID: 2826409946891376397}
-  - {fileID: 4661070747340637874}
-  - {fileID: 6055031423880417357}
-  - {fileID: 9166300440150455661}
-  - {fileID: 979211127305689234}
-  - {fileID: 6747733772145333529}
-  - {fileID: 7230003410737634075}
-  - {fileID: 5052656798545242257}
-  - {fileID: 4921690072497109338}
-  - {fileID: 4812265392692950472}
-  - {fileID: 9107960471735145524}
-  - {fileID: 293589460916948848}
-  - {fileID: 8519334825291630629}
-  - {fileID: 8989296299314159356}
-  - {fileID: 9065589253115433112}
-  - {fileID: 1737856807494933262}
-  - {fileID: 1727354878437245419}
-  - {fileID: 4819103726700962999}
-  - {fileID: 6056215872378324556}
-  - {fileID: 7619540887818136973}
-  - {fileID: 2930086857792576554}
-  - {fileID: 2574041110864766475}
-  _health: 80
-  _explosions:
-  - {fileID: 6468438593536242302}
-  - {fileID: 7685696161735528633}
-  - {fileID: 1156318364630282517}
-  _submarine: {fileID: 6955098687376217702}
 --- !u!54 &4873931195069793550
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5626,7 +4949,6 @@ GameObject:
   - component: {fileID: 3991740125337273505}
   - component: {fileID: 5731909900277664843}
   - component: {fileID: 1102243852453851110}
-  - component: {fileID: 3567954280956691575}
   - component: {fileID: 2808414646345189980}
   m_Layer: 12
   m_Name: Cylinder.001_cell.027
@@ -5700,19 +5022,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3567954280956691575
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4191026750238621677}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &2808414646345189980
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5751,7 +5060,6 @@ GameObject:
   - component: {fileID: 8179454435281794576}
   - component: {fileID: 8160436361055538451}
   - component: {fileID: 61832740208941542}
-  - component: {fileID: 5260479174516049850}
   - component: {fileID: 5191204929469084004}
   m_Layer: 12
   m_Name: Cylinder.002_cell.007
@@ -5825,19 +5133,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5260479174516049850
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4410551443374148871}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &5191204929469084004
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5876,8 +5171,6 @@ GameObject:
   - component: {fileID: 7244099598064039987}
   - component: {fileID: 6603976904025291700}
   - component: {fileID: 8701097679047155966}
-  - component: {fileID: 2574041110864766475}
-  - component: {fileID: 8361565475166306532}
   - component: {fileID: 8699665906824431636}
   - component: {fileID: 3070129264662536117}
   m_Layer: 12
@@ -5953,38 +5246,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &2574041110864766475
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4502650550135548105}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
---- !u!114 &8361565475166306532
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4502650550135548105}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec70371b60080324bb22a0c66f063fd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _enemy: {fileID: -5704757140962184735}
-  _audioSource: {fileID: 3070129264662536117}
-  _shootPoint: {fileID: 2660982585150104708}
-  _shootDuration: 2
-  _bossDestructionPart: {fileID: 2574041110864766475}
-  _enemySubmarine: {fileID: -5704757140962184735}
-  _muzzleType: 0
 --- !u!54 &8699665906824431636
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6119,7 +5380,6 @@ GameObject:
   - component: {fileID: 5872749108599179887}
   - component: {fileID: 3295531624210225826}
   - component: {fileID: 4843689731232064681}
-  - component: {fileID: 1835349413828015365}
   - component: {fileID: 7259849914239684058}
   m_Layer: 12
   m_Name: Cylinder.001_cell.009
@@ -6193,19 +5453,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1835349413828015365
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4691627513073121609}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &7259849914239684058
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6244,7 +5491,6 @@ GameObject:
   - component: {fileID: 4562583874229637104}
   - component: {fileID: 8998395754257300224}
   - component: {fileID: 70992371015079272}
-  - component: {fileID: 1199080263866512284}
   - component: {fileID: 1320835460850312289}
   m_Layer: 12
   m_Name: Cylinder.001_cell.005
@@ -6318,19 +5564,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1199080263866512284
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4938336944806058550}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &1320835460850312289
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6369,7 +5602,6 @@ GameObject:
   - component: {fileID: 4373708880487919794}
   - component: {fileID: 2161700657647358343}
   - component: {fileID: 2191879006603798577}
-  - component: {fileID: 8519198390874733210}
   - component: {fileID: 7177995120756353233}
   m_Layer: 12
   m_Name: Cylinder.002_cell
@@ -6443,19 +5675,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8519198390874733210
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4990327205994212461}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &7177995120756353233
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6494,7 +5713,6 @@ GameObject:
   - component: {fileID: 3269415392431431755}
   - component: {fileID: 4240412720908689445}
   - component: {fileID: 7046585892034482359}
-  - component: {fileID: 4201528969915975403}
   - component: {fileID: 8166141445472563596}
   m_Layer: 12
   m_Name: Cylinder.001_cell.008
@@ -6568,19 +5786,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4201528969915975403
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5350179497222461988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &8166141445472563596
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6619,7 +5824,6 @@ GameObject:
   - component: {fileID: 7304000654493694378}
   - component: {fileID: 1747259675772000017}
   - component: {fileID: 1484386396174627397}
-  - component: {fileID: 7037517681930689674}
   - component: {fileID: 4372502274628164438}
   m_Layer: 12
   m_Name: Cylinder.002_cell.016
@@ -6693,19 +5897,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7037517681930689674
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5611605781952418566}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &4372502274628164438
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6744,7 +5935,6 @@ GameObject:
   - component: {fileID: 1888484451150150903}
   - component: {fileID: 7177835064595687239}
   - component: {fileID: 2155774443725892316}
-  - component: {fileID: 7843321867988366612}
   - component: {fileID: 1096034618037910785}
   m_Layer: 12
   m_Name: Cylinder.001_cell.016
@@ -6818,19 +6008,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7843321867988366612
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5765398050815833581}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &1096034618037910785
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6869,7 +6046,6 @@ GameObject:
   - component: {fileID: 797127692036909015}
   - component: {fileID: 9113336187434488598}
   - component: {fileID: 6525784723765629291}
-  - component: {fileID: 8407610543491229681}
   - component: {fileID: 4800892678346802115}
   m_Layer: 12
   m_Name: Cylinder.001_cell.002
@@ -6943,19 +6119,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8407610543491229681
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5842303896284986559}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &4800892678346802115
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6994,7 +6157,6 @@ GameObject:
   - component: {fileID: 7925588800049639006}
   - component: {fileID: 3253207012386686039}
   - component: {fileID: 8293315323687613993}
-  - component: {fileID: 9166300440150455661}
   - component: {fileID: 1364444693429907677}
   m_Layer: 12
   m_Name: Cylinder.002_cell.023
@@ -7068,19 +6230,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &9166300440150455661
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6128960399803658964}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &1364444693429907677
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7119,7 +6268,6 @@ GameObject:
   - component: {fileID: 1766289766173053337}
   - component: {fileID: 4233901250815806043}
   - component: {fileID: 1173719951194756071}
-  - component: {fileID: 4661070747340637874}
   - component: {fileID: 6246600950686667105}
   m_Layer: 12
   m_Name: Cylinder.002_cell.021
@@ -7193,19 +6341,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4661070747340637874
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6131918876363240160}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &6246600950686667105
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7244,7 +6379,6 @@ GameObject:
   - component: {fileID: 4038307689000370208}
   - component: {fileID: 6266133727887895507}
   - component: {fileID: 2436746249936628053}
-  - component: {fileID: 5186486740575398933}
   - component: {fileID: 2062216486478625099}
   m_Layer: 12
   m_Name: Cylinder.001_cell.028
@@ -7318,19 +6452,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5186486740575398933
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6246827301226604105}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &2062216486478625099
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7369,7 +6490,6 @@ GameObject:
   - component: {fileID: 95886165275002193}
   - component: {fileID: 7818539206324775254}
   - component: {fileID: 4078048233514798779}
-  - component: {fileID: 1427128388144316827}
   - component: {fileID: 7063680073088789093}
   m_Layer: 12
   m_Name: Cylinder.001_cell.020
@@ -7443,19 +6563,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1427128388144316827
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6464732759997866673}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &7063680073088789093
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7494,7 +6601,6 @@ GameObject:
   - component: {fileID: 1102475495219705927}
   - component: {fileID: 2769064652572270535}
   - component: {fileID: 5468874303158179680}
-  - component: {fileID: 9065589253115433112}
   - component: {fileID: 525124911528033884}
   m_Layer: 12
   m_Name: Cylinder.003_cell.004
@@ -7568,19 +6674,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &9065589253115433112
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6477627806189237051}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &525124911528033884
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7619,7 +6712,6 @@ GameObject:
   - component: {fileID: 3811662920750124812}
   - component: {fileID: 1067519812261787193}
   - component: {fileID: 5506434655779184838}
-  - component: {fileID: 3617520718763706464}
   - component: {fileID: 821549799237724714}
   m_Layer: 12
   m_Name: Cylinder.001_cell.029
@@ -7693,19 +6785,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3617520718763706464
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6520936024243637673}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &821549799237724714
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7775,7 +6854,6 @@ GameObject:
   - component: {fileID: 7723111212560881485}
   - component: {fileID: 4885870664971249443}
   - component: {fileID: 6454181592002091209}
-  - component: {fileID: 9141763391572207315}
   - component: {fileID: 6423119963683241591}
   m_Layer: 12
   m_Name: Cylinder.001_cell.003
@@ -7849,19 +6927,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &9141763391572207315
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6825515908787625652}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &6423119963683241591
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7900,7 +6965,6 @@ GameObject:
   - component: {fileID: 1708553298398358250}
   - component: {fileID: 5266352608981123094}
   - component: {fileID: 1825508027549904259}
-  - component: {fileID: 1727507890845327850}
   - component: {fileID: 1703094245972902533}
   m_Layer: 12
   m_Name: Cylinder.002_cell.012
@@ -7974,19 +7038,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1727507890845327850
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7092813769939347543}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &1703094245972902533
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -8025,7 +7076,6 @@ GameObject:
   - component: {fileID: 7991025988238536556}
   - component: {fileID: 18324735458086231}
   - component: {fileID: 9195306030556802089}
-  - component: {fileID: 6055031423880417357}
   - component: {fileID: 8958413914271980150}
   m_Layer: 12
   m_Name: Cylinder.002_cell.022
@@ -8099,19 +7149,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6055031423880417357
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7163045138357488190}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &8958413914271980150
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -8150,7 +7187,6 @@ GameObject:
   - component: {fileID: 2873916254469596319}
   - component: {fileID: 2692958632207258646}
   - component: {fileID: 993757315394410467}
-  - component: {fileID: 1737856807494933262}
   - component: {fileID: 8806265107048316309}
   m_Layer: 12
   m_Name: Cylinder.003_cell.005
@@ -8224,19 +7260,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1737856807494933262
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7546217947668170317}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &8806265107048316309
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -8273,7 +7296,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2549753144061401768}
-  - component: {fileID: 1156318364630282517}
   - component: {fileID: 5991953751169769812}
   m_Layer: 12
   m_Name: Explosion (2)
@@ -8297,20 +7319,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3837870431488302560}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1156318364630282517
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7631681989187729792}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3fca67fd6b433554c9b3ed11d4248923, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _explosionParticlePrefab: {fileID: 5738518211207305529, guid: e0bc8922ba6683046bebe1ddeb0e687f, type: 3}
-  _explosionDuration: 2
 --- !u!82 &5991953751169769812
 AudioSource:
   m_ObjectHideFlags: 0
@@ -8418,7 +7426,6 @@ GameObject:
   - component: {fileID: 2320501142076293309}
   - component: {fileID: 8474948146797017365}
   - component: {fileID: 5801646506246461510}
-  - component: {fileID: 8964590319268808051}
   - component: {fileID: 6369289443592766219}
   m_Layer: 12
   m_Name: Cylinder.001_cell.011
@@ -8492,19 +7499,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8964590319268808051
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7674911805610572227}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &6369289443592766219
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -8543,7 +7537,6 @@ GameObject:
   - component: {fileID: 7517885587348514259}
   - component: {fileID: 2645707718604727461}
   - component: {fileID: 3176964483311651128}
-  - component: {fileID: 2003578032380667423}
   - component: {fileID: 3233083878127150011}
   m_Layer: 12
   m_Name: Cylinder.002_cell.019
@@ -8617,19 +7610,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &2003578032380667423
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8007454741775781421}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &3233083878127150011
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -8668,7 +7648,6 @@ GameObject:
   - component: {fileID: 482200734301339408}
   - component: {fileID: 8866485691382053337}
   - component: {fileID: 4344678632122922259}
-  - component: {fileID: 4363685862008182294}
   - component: {fileID: 5416937183590140789}
   m_Layer: 12
   m_Name: Cylinder.002_cell.011
@@ -8742,19 +7721,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4363685862008182294
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8027757903879111955}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &5416937183590140789
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -8793,7 +7759,6 @@ GameObject:
   - component: {fileID: 2923544798785704790}
   - component: {fileID: 9177044304515432968}
   - component: {fileID: 6303258020527174897}
-  - component: {fileID: 6056215872378324556}
   - component: {fileID: 6266283165978461223}
   m_Layer: 12
   m_Name: Cylinder.003_cell.008
@@ -8867,19 +7832,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6056215872378324556
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8031499450908294557}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &6266283165978461223
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -8918,7 +7870,6 @@ GameObject:
   - component: {fileID: 757848705934248808}
   - component: {fileID: 8595882512760436996}
   - component: {fileID: 5721437784763993429}
-  - component: {fileID: 8010065236498008305}
   - component: {fileID: 5991537249179888400}
   m_Layer: 12
   m_Name: Cylinder.002_cell.013
@@ -8992,19 +7943,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8010065236498008305
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8108592102207416930}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &5991537249179888400
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9043,7 +7981,6 @@ GameObject:
   - component: {fileID: 4264630002466311239}
   - component: {fileID: 1760531172740594125}
   - component: {fileID: 3571593845594455810}
-  - component: {fileID: 8074639905910626603}
   - component: {fileID: 1860619457403073584}
   m_Layer: 12
   m_Name: Cylinder.002_cell.005
@@ -9117,19 +8054,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8074639905910626603
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8131838853779291171}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &1860619457403073584
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9168,7 +8092,6 @@ GameObject:
   - component: {fileID: 4862244687300586917}
   - component: {fileID: 7061373743510463236}
   - component: {fileID: 5030838444207095518}
-  - component: {fileID: 82604664885533153}
   - component: {fileID: 5994144574049008102}
   m_Layer: 12
   m_Name: Cylinder.001_cell.024
@@ -9242,19 +8165,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &82604664885533153
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8559411690658693941}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &5994144574049008102
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9293,7 +8203,6 @@ GameObject:
   - component: {fileID: 7331454226325338854}
   - component: {fileID: 3929028276038922299}
   - component: {fileID: 7574087405224188766}
-  - component: {fileID: 7684363519968710730}
   - component: {fileID: 650436802856515674}
   m_Layer: 12
   m_Name: Cylinder.001_cell.023
@@ -9367,19 +8276,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7684363519968710730
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8667582283701041175}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &650436802856515674
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9418,7 +8314,6 @@ GameObject:
   - component: {fileID: 5473778001277866729}
   - component: {fileID: 5518519360311697979}
   - component: {fileID: 6688561764192459987}
-  - component: {fileID: 6747733772145333529}
   - component: {fileID: 4377748100467942766}
   m_Layer: 12
   m_Name: Cylinder.002_cell.025
@@ -9492,19 +8387,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6747733772145333529
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8688632804783676817}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &4377748100467942766
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9543,7 +8425,6 @@ GameObject:
   - component: {fileID: 426876978034401607}
   - component: {fileID: 6300897447932794114}
   - component: {fileID: 8919188593222869130}
-  - component: {fileID: 9041452950009490531}
   - component: {fileID: 8836767709476748553}
   m_Layer: 12
   m_Name: Cylinder.001_cell.018
@@ -9617,19 +8498,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &9041452950009490531
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8723704287120857488}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &8836767709476748553
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9668,7 +8536,6 @@ GameObject:
   - component: {fileID: 1930165350335160371}
   - component: {fileID: 1778473076697818363}
   - component: {fileID: 2306173644819074527}
-  - component: {fileID: 9165821113896565608}
   - component: {fileID: 3217169942287759914}
   m_Layer: 12
   m_Name: Cylinder.002_cell.010
@@ -9742,19 +8609,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &9165821113896565608
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8877778861819728314}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &3217169942287759914
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9793,7 +8647,6 @@ GameObject:
   - component: {fileID: 2619835369800648010}
   - component: {fileID: 6447143163794141565}
   - component: {fileID: 8315991427888528228}
-  - component: {fileID: 6848841712486165689}
   - component: {fileID: 4767967404216312569}
   m_Layer: 12
   m_Name: Cylinder.002_cell.004
@@ -9867,19 +8720,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6848841712486165689
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9017879979931502072}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &4767967404216312569
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9918,7 +8758,6 @@ GameObject:
   - component: {fileID: 6380557817674752328}
   - component: {fileID: 1273397606245037605}
   - component: {fileID: 28568264851038204}
-  - component: {fileID: 8989296299314159356}
   - component: {fileID: 5517496436651473532}
   m_Layer: 12
   m_Name: Cylinder.003_cell.003
@@ -9992,19 +8831,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8989296299314159356
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9109357135676961413}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &5517496436651473532
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10043,7 +8869,6 @@ GameObject:
   - component: {fileID: 8510934263264788134}
   - component: {fileID: 5668437952911898758}
   - component: {fileID: 7839144718534124111}
-  - component: {fileID: 8833591750060815464}
   - component: {fileID: 5228312741032124220}
   m_Layer: 12
   m_Name: Cylinder.002_cell.003
@@ -10117,19 +8942,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8833591750060815464
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9123810944155464784}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26bdb74aa1151ee4588baff41ed9f6ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isDestroyedImmediately: 0
 --- !u!54 &5228312741032124220
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10257,71 +9069,14 @@ PrefabInstance:
       propertyPath: m_PresetInfoIsWorld
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 8606804525498774799, guid: aeb16b830e038874f8afa90ebdfd3571, type: 3}
-      propertyPath: _healthableBehaviour
-      value: 
-      objectReference: {fileID: -5704757140962184735}
     m_RemovedComponents:
     - {fileID: 8606804525498774799, guid: aeb16b830e038874f8afa90ebdfd3571, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7747549622051765317, guid: aeb16b830e038874f8afa90ebdfd3571, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8141316747975258136}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: aeb16b830e038874f8afa90ebdfd3571, type: 3}
---- !u!114 &1578478860591935488 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 837800506220684680, guid: aeb16b830e038874f8afa90ebdfd3571, type: 3}
-  m_PrefabInstance: {fileID: 2181876603760842120}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 141109fb25f0083469e71ce8cb3e75c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &4980465734304470014 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6582501257382954614, guid: aeb16b830e038874f8afa90ebdfd3571, type: 3}
-  m_PrefabInstance: {fileID: 2181876603760842120}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 141109fb25f0083469e71ce8cb3e75c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!224 &5772547161873587092 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5646282725557833244, guid: aeb16b830e038874f8afa90ebdfd3571, type: 3}
   m_PrefabInstance: {fileID: 2181876603760842120}
   m_PrefabAsset: {fileID: 0}
---- !u!225 &7082924407922405737 stripped
-CanvasGroup:
-  m_CorrespondingSourceObject: {fileID: 8938535916982379745, guid: aeb16b830e038874f8afa90ebdfd3571, type: 3}
-  m_PrefabInstance: {fileID: 2181876603760842120}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &8485703514868017613 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7747549622051765317, guid: aeb16b830e038874f8afa90ebdfd3571, type: 3}
-  m_PrefabInstance: {fileID: 2181876603760842120}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8141316747975258136
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8485703514868017613}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 043d248b661166941bf9f76f9b939b9a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _healthableBehaviour: {fileID: -5704757140962184735}
-  _deltaRemoveDuration: 0.2
-  _showDuration: 0
-  _canvasGroup: {fileID: 7082924407922405737}
-  _healthFill: {fileID: 4980465734304470014}
-  _healthDeltaFill: {fileID: 1578478860591935488}

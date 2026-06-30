@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using Assets.Game.Scripts.Core.Base;
+﻿using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
@@ -45,16 +44,21 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_levelEnvironment.OrbitCamera.Init(_gameData.InputReader);
 			_gameData.InputReader.Enable();
 
-			EnemySpawnData[] spawnData = _levelEnvironment.EnemySpawnData;
-			IReadOnlyDictionary<EnemyType, EnemyConfig> enemyConfigs = _gameData.GameConfig.EnemyConfigs;
+			//EnemySpawnData[] spawnData = _levelEnvironment.EnemySpawnData;
+			//IReadOnlyDictionary<EnemyType, EnemyConfig> enemyConfigs = _gameData.GameConfig.EnemyConfigs;
 
-			EnemyBuilder enemyBuilder = new(_tank);
+			//EnemyBuilder enemyBuilder = new(_tank);
 
-			foreach (EnemySpawnData data in spawnData)
+			//foreach (EnemySpawnData data in spawnData)
+			//{
+			//	EnemyConfig enemyConfig = enemyConfigs[data.EnemyType];
+
+			//	Enemy enemy = enemyBuilder.Build(enemyConfig, data);
+			//}
+
+			foreach (NewEnemy newEnemy in _levelEnvironment.NewEnemy)
 			{
-				EnemyConfig enemyConfig = enemyConfigs[data.EnemyType];
-
-				Enemy enemy = enemyBuilder.Build(enemyConfig, data);
+				newEnemy.Init(_tank);
 			}
 
 			CreateUi();

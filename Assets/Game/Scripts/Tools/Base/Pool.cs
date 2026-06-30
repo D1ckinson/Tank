@@ -2,10 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace Assets.Scripts.Tools.Base
 {
-	public class Pool<T>
+	public class Pool<T> : IDisposable
 		where T : Component
 	{
 		private readonly Transform _parent;
@@ -90,8 +91,13 @@ namespace Assets.Scripts.Tools.Base
 					continue;
 				}
 
-				UnityEngine.Object.Destroy(item.gameObject);
+				Object.Destroy(item.gameObject);
 			}
+		}
+
+		public void Dispose()
+		{
+			DestroyAll();
 		}
 	}
 }
