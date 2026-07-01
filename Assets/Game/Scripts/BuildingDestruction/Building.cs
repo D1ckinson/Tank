@@ -1,5 +1,5 @@
-﻿using UnityEngine;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 namespace Assets.Game.Scripts.BuildingDestruction
 {
@@ -17,11 +17,11 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			// 1. Добавляем BuildingNode на все блоки
 			foreach (MeshFilter filter in filters)
 			{
-				if (filter.TryGetComponent<BuildingFoundation>(out _))
+				if (filter.TryGetComponent<BuildingFoundation>(out _)
+					|| filter.TryGetComponent<Renderer>(out _) == false)
+				{
 					continue;
-
-				if (filter.TryGetComponent<Renderer>(out _) == false)
-					continue;
+				}
 
 				if (filter.TryGetComponent(out BuildingNode node) == false)
 				{
@@ -36,9 +36,11 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			foreach (MeshFilter filter in filters)
 			{
 				if (filter.TryGetComponent<Renderer>(out _) == false)
+				{
 					continue;
+				}
 
-				if (filter.TryGetComponent<MeshCollider>(out MeshCollider existing))
+				if (filter.TryGetComponent(out MeshCollider existing))
 				{
 					existing.convex = true;
 					existing.isTrigger = false;
@@ -55,7 +57,9 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			foreach (MeshFilter filter in filters)
 			{
 				if (filter.TryGetComponent<Renderer>(out _) == false)
+				{
 					continue;
+				}
 
 				if (filter.TryGetComponent<Rigidbody>(out _) == false)
 				{
@@ -69,10 +73,13 @@ namespace Assets.Game.Scripts.BuildingDestruction
 
 			// 4. Собираем все коллайдеры для быстрого доступа
 			Dictionary<GameObject, Collider> colliderMap = new();
+
 			foreach (MeshFilter filter in filters)
 			{
 				if (filter.TryGetComponent<Renderer>(out _) == false)
+				{
 					continue;
+				}
 
 				if (filter.TryGetComponent(out Collider col))
 				{
@@ -82,15 +89,15 @@ namespace Assets.Game.Scripts.BuildingDestruction
 
 			// 5. Находим фундамент
 			Collider foundationCollider = null;
+
 			foreach (MeshFilter filter in filters)
 			{
-				if (filter.TryGetComponent<BuildingFoundation>(out _))
+				if (filter.TryGetComponent<BuildingFoundation>(out _)
+					&& colliderMap.TryGetValue(filter.gameObject, out foundationCollider))
 				{
-					if (colliderMap.TryGetValue(filter.gameObject, out foundationCollider))
-					{
-						Debug.Log($"✅ Найден фундамент: {filter.gameObject.name}");
-						break;
-					}
+					Debug.Log($"✅ Найден фундамент: {filter.gameObject.name}");
+
+					break;
 				}
 			}
 
@@ -103,11 +110,16 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			for (int i = 0; i < nodesToBake.Count; i++)
 			{
 				BuildingNode currentNode = nodesToBake[i];
-				if (currentNode == null) continue;
+
+				if (currentNode == null)
+				{
+					continue;
+				}
 
 				if (colliderMap.TryGetValue(currentNode.gameObject, out Collider currentCollider) == false)
 				{
 					Debug.LogWarning($"У ноды {currentNode.name} нет Collider!");
+
 					continue;
 				}
 
@@ -115,6 +127,7 @@ namespace Assets.Game.Scripts.BuildingDestruction
 				if (foundationCollider != null)
 				{
 					bool isGrounded = AreCollidersTouching(currentCollider, foundationCollider, _contactThreshold);
+
 					if (isGrounded)
 					{
 						currentNode.SetGrounded(true);
@@ -126,10 +139,16 @@ namespace Assets.Game.Scripts.BuildingDestruction
 				for (int j = i + 1; j < nodesToBake.Count; j++)
 				{
 					BuildingNode otherNode = nodesToBake[j];
-					if (otherNode == null) continue;
+
+					if (otherNode == null)
+					{
+						continue;
+					}
 
 					if (colliderMap.TryGetValue(otherNode.gameObject, out Collider otherCollider) == false)
+					{
 						continue;
+					}
 
 					if (AreCollidersTouching(currentCollider, otherCollider, _contactThreshold))
 					{
@@ -141,9 +160,13 @@ namespace Assets.Game.Scripts.BuildingDestruction
 
 			// 7. Проверяем результат
 			int groundedCount = 0;
+
 			foreach (BuildingNode node in nodesToBake)
 			{
-				if (node.IsGrounded) groundedCount++;
+				if (node.IsGrounded)
+				{
+					groundedCount++;
+				}
 			}
 
 			Debug.Log($"[Building] Граф построен! Нод: {nodesToBake.Count}, заземлено: {groundedCount}");
@@ -153,7 +176,10 @@ namespace Assets.Game.Scripts.BuildingDestruction
 
 		private bool AreCollidersTouching(Collider colliderA, Collider colliderB, float threshold)
 		{
-			if (colliderA == null || colliderB == null) return false;
+			if (colliderA == null || colliderB == null)
+			{
+				return false;
+			}
 
 			Vector3 centerB = colliderB.bounds.center;
 
@@ -168,11 +194,15 @@ namespace Assets.Game.Scripts.BuildingDestruction
 		private void CheckOrphans(List<BuildingNode> nodes)
 		{
 			int orphanCount = 0;
+
 			foreach (BuildingNode node in nodes)
 			{
-				if (node == null || node.IsDestroyed) continue;
+				if (node == null || node.IsDestroyed)
+				{
+					continue;
+				}
 
-				if (node.Neighbors.Count == 0 && !node.IsGrounded)
+				if (node.Neighbors.Count == 0 && node.IsGrounded == false)
 				{
 					Debug.LogWarning($"⚠️ Сирота: {node.name} (нет соседей и не заземлен)");
 					orphanCount++;
@@ -189,12 +219,17 @@ namespace Assets.Game.Scripts.BuildingDestruction
 		public void ClearAllNodes()
 		{
 			BuildingNode[] nodes = GetComponentsInChildren<BuildingNode>(true);
+
 			foreach (BuildingNode node in nodes)
 			{
 				if (Application.isPlaying)
+				{
 					Destroy(node);
+				}
 				else
+				{
 					DestroyImmediate(node);
+				}
 			}
 
 			Debug.Log($"Удалено {nodes.Length} компонентов BuildingNode");
@@ -209,23 +244,35 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			foreach (MeshFilter filter in filters)
 			{
 				if (filter.TryGetComponent<Renderer>(out _) == false)
+				{
 					continue;
+				}
 
-				if (filter.TryGetComponent<MeshCollider>(out MeshCollider collider))
+				if (filter.TryGetComponent(out MeshCollider collider))
 				{
 					if (Application.isPlaying)
+					{
 						Destroy(collider);
+					}
 					else
+					{
 						DestroyImmediate(collider);
+					}
+
 					removedCount++;
 				}
 
-				if (filter.TryGetComponent<Rigidbody>(out Rigidbody rb))
+				if (filter.TryGetComponent(out Rigidbody rb))
 				{
 					if (Application.isPlaying)
+					{
 						Destroy(rb);
+					}
 					else
+					{
 						DestroyImmediate(rb);
+					}
+
 					removedCount++;
 				}
 			}

@@ -97,7 +97,7 @@ namespace Assets.Scripts.Tools.Base
 
 		public void Dispose()
 		{
-			DestroyAll();
+			_parent.DestroyGameObject();
 		}
 	}
 }

@@ -28,7 +28,7 @@ namespace Assets.Game.Scripts.Enemies
 		private void Move()
 		{
 			bool hasArrived = transform.position.Approximately(_movePoint);
-			_animator.SetBool(AnimatorParam.IsWalked.ToString(), hasArrived == false);
+			Animator.SetBool(AnimatorParam.IsWalked.ToString(), hasArrived == false);
 
 			if (hasArrived)
 			{

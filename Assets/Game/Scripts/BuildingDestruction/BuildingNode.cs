@@ -10,14 +10,11 @@ namespace Assets.Game.Scripts.BuildingDestruction
 		[SerializeField] private List<BuildingNode> _neighbors = new();
 		[SerializeField] private bool _isGrounded = false;
 
-		private bool _isDestroyed = false;
-		private bool _isSubscribed = false;
-
 		public event Action<BuildingNode> OnNodeDestroyed;
 
-		public bool IsDestroyed => _isDestroyed;
-		public bool IsGrounded => _isGrounded;
-		public List<BuildingNode> Neighbors => _neighbors;
+		public bool IsDestroyed { get; private set; } = false;
+		public bool IsGrounded { get; private set; } = false;
+		public IReadOnlyList<BuildingNode> Neighbors => _neighbors;
 
 		private void Start()
 		{
@@ -40,8 +37,9 @@ namespace Assets.Game.Scripts.BuildingDestruction
 		public void Initialize()
 		{
 			_neighbors.Clear();
-			_isDestroyed = false;
-			_isSubscribed = false;
+
+			IsDestroyed = false;
+			IsGrounded = false;
 			_isGrounded = false;
 		}
 
@@ -65,8 +63,10 @@ namespace Assets.Game.Scripts.BuildingDestruction
 
 		private void DestroyBlock()
 		{
-			if (_isDestroyed)
+			if (IsDestroyed)
+			{
 				return;
+			}
 
 			TriggerCollapse();
 		}
@@ -74,10 +74,14 @@ namespace Assets.Game.Scripts.BuildingDestruction
 		private bool HasPathToGround()
 		{
 			if (_isGrounded)
+			{
 				return true;
+			}
 
 			if (_neighbors.Count == 0)
+			{
 				return false;
+			}
 
 			Queue<BuildingNode> queue = new();
 			HashSet<BuildingNode> visited = new();
@@ -90,10 +94,14 @@ namespace Assets.Game.Scripts.BuildingDestruction
 				BuildingNode current = queue.Dequeue();
 
 				if (current == null || current.IsDestroyed)
+				{
 					continue;
+				}
 
 				if (current._isGrounded)
+				{
 					return true;
+				}
 
 				foreach (BuildingNode neighbor in current._neighbors)
 				{
@@ -110,10 +118,12 @@ namespace Assets.Game.Scripts.BuildingDestruction
 
 		private void TriggerCollapse()
 		{
-			if (_isDestroyed)
+			if (IsDestroyed)
+			{
 				return;
+			}
 
-			_isDestroyed = true;
+			IsDestroyed = true;
 
 			List<BuildingNode> neighborsCopy = new(_neighbors);
 
@@ -156,8 +166,10 @@ namespace Assets.Game.Scripts.BuildingDestruction
 
 		private void SubscribeToNeighbors()
 		{
-			if (_isSubscribed)
+			if (IsGrounded)
+			{
 				return;
+			}
 
 			foreach (BuildingNode neighbor in _neighbors)
 			{
@@ -167,7 +179,7 @@ namespace Assets.Game.Scripts.BuildingDestruction
 				}
 			}
 
-			_isSubscribed = true;
+			IsGrounded = true;
 		}
 
 		private void OnNeighborDestroyed(BuildingNode destroyedNode)

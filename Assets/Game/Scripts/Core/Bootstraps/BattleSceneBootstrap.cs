@@ -20,11 +20,13 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private HudWindow _hudWindow;
 		private AimWindow _aimWindow;
 		private BattleMenu _battleMenu;
+		private VictoryWindow _victoryWindow;
 
 		private IconContainer[] _bulletIcons;
 		private IconContainer[] _chargeIcons;
 
 		private bool _isFireCanceled;
+		private int _killCount;
 
 		private void Awake()
 		{
@@ -44,21 +46,10 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_levelEnvironment.OrbitCamera.Init(_gameData.InputReader);
 			_gameData.InputReader.Enable();
 
-			//EnemySpawnData[] spawnData = _levelEnvironment.EnemySpawnData;
-			//IReadOnlyDictionary<EnemyType, EnemyConfig> enemyConfigs = _gameData.GameConfig.EnemyConfigs;
-
-			//EnemyBuilder enemyBuilder = new(_tank);
-
-			//foreach (EnemySpawnData data in spawnData)
-			//{
-			//	EnemyConfig enemyConfig = enemyConfigs[data.EnemyType];
-
-			//	Enemy enemy = enemyBuilder.Build(enemyConfig, data);
-			//}
-
-			foreach (NewEnemy newEnemy in _levelEnvironment.NewEnemy)
+			foreach (Enemy enemy in _levelEnvironment.Enemies)
 			{
-				newEnemy.Init(_tank);
+				enemy.Init(_tank);
+				enemy.Died += IncreaseEnemyCounter;
 			}
 
 			CreateUi();
@@ -86,6 +77,19 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				_battleMenu.RestartButton.Unsubscribe(OpenRestartWindow);
 				_battleMenu.SettingButton.Unsubscribe(OpenSettingsWindow);
 			}
+
+			if (_victoryWindow != null)
+			{
+				_victoryWindow.ContinueButton.Unsubscribe(LoadMenu);
+			}
+
+			foreach (Enemy enemy in _levelEnvironment.Enemies)
+			{
+				if (enemy != null)
+				{
+					enemy.Died -= IncreaseEnemyCounter;
+				}
+			}
 		}
 
 		private void CreateUi()
@@ -98,6 +102,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_hudWindow = uiConfig.Get<HudWindow>().Instantiate(battleCanvas.HudContainer);
 			_aimWindow = uiConfig.Get<AimWindow>().Instantiate(battleCanvas.AimContainer);
 			_battleMenu = uiConfig.Get<BattleMenu>().Instantiate(battleCanvas.BattleMenuContainer);
+			_victoryWindow = uiConfig.Get<VictoryWindow>().Instantiate(battleCanvas.VictoryWindowContainer);
 
 			SetMenuWindowView(_menuWindow, uiConfig.Get<LevelView>(), _gameData);
 
@@ -139,8 +144,12 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			_aimWindow.Disable();
 			_battleMenu.Disable();
+			_victoryWindow.Disable();
 			_hudWindow.HealthBar.Disable();
 			_hudWindow.KillCountView.Disable();
+
+			_hudWindow.EnemiesCountText.SetText(_levelEnvironment.Enemies.Length);
+			_hudWindow.KillCountText.SetText(_killCount);
 		}
 
 		private IconContainer[] CreateIconGroup(int count, Icon icon, Transform parent)
@@ -171,6 +180,40 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			_isFireCanceled = true;
 			ZoomOut();
+		}
+
+		private void IncreaseEnemyCounter(Enemy enemy)
+		{
+			enemy.Died -= IncreaseEnemyCounter;
+
+			_killCount++;
+			_hudWindow.KillCountText.SetText(_killCount);
+
+			if (_killCount == _levelEnvironment.Enemies.Length)
+			{
+				ShowVictoryWindow();
+			}
+		}
+
+		private void ShowVictoryWindow()
+		{
+			_victoryWindow.EarnedMoneyText.SetText(1000);//
+			_victoryWindow.MoneyCountText.SetText(_gameData.SaveService.Money);
+			_victoryWindow.LevelNumberText.SetText(_gameData.SaveService.GameLevel);
+			_victoryWindow.ContinueButton.Subscribe(LoadMenu);
+
+			_gameData.InputReader.Disable();
+
+			ZoomOut();
+
+			_hudWindow.Disable();
+			_battleMenu.Disable();
+			_victoryWindow.Enable();
+		}
+
+		private void LoadMenu()
+		{
+			SceneName.Menu.Load();
 		}
 
 		private void Fire()

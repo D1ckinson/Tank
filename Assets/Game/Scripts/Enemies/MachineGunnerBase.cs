@@ -5,30 +5,33 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Enemies
 {
-	public abstract class MachineGunnerBase : NewEnemy
+	public abstract class MachineGunnerBase : Enemy
 	{
-		[field: SerializeField] public Animator _animator;
-		[field: SerializeField] public Transform _shootPoint;
-		[field: SerializeField] public Rotator _rotator;
-		[field: SerializeField] public Bullet _bullet;
-		[field: SerializeField][field: Min(0.1f)] protected float _deathDelay = 1f;
+		[SerializeField] private Bullet _bullet;
+		[SerializeField] private Transform _shootPoint;
+		[SerializeField] private Rotator _rotator;
+		[SerializeField][Min(0.1f)] private float _deathDelay = 1f;
 
-		[field: SerializeField][field: Min(DelayRandomValue * 2)] public float ShootDelay { get; private set; } = 0.2f;
-		[field: SerializeField][field: Min(DelayRandomValue * 2)] public float BurstDelay { get; private set; } = 1f;
-		[field: SerializeField][field: Min(1)] public int ShootCount { get; private set; } = 4;
-		[field: SerializeField][field: Min(1)] public int BurstCount { get; private set; } = 2;
+		[SerializeField][Min(DelayRandomValue * 2)] private float _shootDelay = 0.2f;
+		[SerializeField][Min(DelayRandomValue * 2)] private float _burstDelay = 3f;
+		[SerializeField][Min(1)] private int _shootCount = 4;
+		[SerializeField][Min(1)] private int _burstCount = 2;
 
-		public float NextTimeShoot { get; private set; }
-		public float NextTimeBurst { get; private set; }
-		public int CurrentShootCount { get; private set; }
-		public int CurrentBurstCount { get; private set; }
+		private Pool<Bullet> _bulletsPool;
 
-		protected Pool<Bullet> _bulletsPool;
-		protected bool _isShooting;
+		private float _nextTimeShoot;
+		private float _nextTimeBurst;
+		private int _currentShootCount;
+		private int _currentBurstCount;
+		private bool _isShooting;
+
+		[field: SerializeField] public Animator Animator { get; private set; }
 
 		private void Awake()
 		{
 			_bulletsPool = new(_bullet.Instantiate);
+			Destroyed += Cleanup;
+
 			OnAwake();
 		}
 
@@ -48,38 +51,40 @@ namespace Assets.Game.Scripts.Enemies
 				return;
 			}
 
-			if (CurrentBurstCount >= BurstCount)
+			if (_currentBurstCount >= _burstCount)
 			{
-				CurrentBurstCount = 0;
-				CurrentShootCount = 0;
-				NextTimeBurst = 0f;
+				_currentBurstCount = 0;
+				_currentShootCount = 0;
+				_nextTimeBurst = 0f;
 			}
 
 			float time = Time.time;
 
-			if (time < NextTimeBurst || time < NextTimeShoot)
+			if (time < _nextTimeBurst || time < _nextTimeShoot)
 			{
 				return;
 			}
 
 			Shoot();
-			CurrentShootCount++;
+			_currentShootCount++;
 
-			if (CurrentShootCount < ShootCount)
+			if (_currentShootCount < _shootCount)
 			{
-				NextTimeShoot = time + ShootDelay;
+				_nextTimeShoot = time + _shootDelay;
 				return;
 			}
 
-			CurrentBurstCount++;
-			CurrentShootCount = 0;
-			NextTimeBurst = time + BurstDelay;
+			_currentBurstCount++;
+			_currentShootCount = 0;
+			_nextTimeBurst = time + _burstDelay;
 		}
 
 		public sealed override void TakeDamage(float _)
 		{
-			_animator.enabled = false;
+			Animator.enabled = false;
 			_isShooting = false;
+
+			CallDied();
 			Destroy(gameObject, _deathDelay);
 		}
 
@@ -91,17 +96,12 @@ namespace Assets.Game.Scripts.Enemies
 			}
 
 			_isShooting = true;
-			_animator.SetBool(AnimatorParam.IsShooted.ToString(), true);
-		}
-
-		protected sealed override void OnDestroyAction()
-		{
-			_bulletsPool?.Dispose();
+			Animator.SetBool(AnimatorParam.IsShooted.ToString(), true);
 		}
 
 		protected virtual void Shoot()
 		{
-			_animator.SetTrigger(AnimatorParam.Shoot.ToString());
+			Animator.SetTrigger(AnimatorParam.Shoot.ToString());
 
 			Bullet bullet = _bulletsPool.Get(_shootPoint);
 			bullet.Fly(TankPosition.position);
@@ -113,6 +113,12 @@ namespace Assets.Game.Scripts.Enemies
 
 		protected virtual void OnIdle()
 		{
+		}
+
+		private void Cleanup()
+		{
+			_bulletsPool?.Dispose();
+			Destroyed -= Cleanup;
 		}
 	}
 }

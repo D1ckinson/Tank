@@ -10,7 +10,6 @@ namespace Assets.Game.Scripts.StateMachineLogic.EnemyStates
 	[Preserve]
 	public class AttackState : EnemyState, IDisposable
 	{
-		private readonly Enemy _enemy;
 		private readonly Transform _target;
 
 		private readonly int _shootCount;
@@ -25,7 +24,6 @@ namespace Assets.Game.Scripts.StateMachineLogic.EnemyStates
 
 		public AttackState(
 			StateMachine stateMachine,
-			Enemy enemy,
 			Transform target,
 			int shootCount,
 			int burstCount,
@@ -33,7 +31,6 @@ namespace Assets.Game.Scripts.StateMachineLogic.EnemyStates
 			float burstDelay)
 			: base(stateMachine)
 		{
-			_enemy = enemy.ThrowIfNull();
 			_target = target.ThrowIfNull();
 
 			_shootCount = shootCount.ThrowIfZeroOrLess();
@@ -49,17 +46,17 @@ namespace Assets.Game.Scripts.StateMachineLogic.EnemyStates
 			_nextTimeShoot = 0f;
 			_nextTimeBurst = 0f;
 
-			_enemy.HealthChanged += OnHealthChange;
+			//_enemy.HealthChanged += OnHealthChange;
 		}
 
 		public override void Update()
 		{
-			if (_enemy.Rotator.IsFacingTarget(_target) == false)
-			{
-				_enemy.Rotator.RotateTo(_target);
+			//if (_enemy.Rotator.IsFacingTarget(_target) == false)
+			//{
+			//	_enemy.Rotator.RotateTo(_target);
 
-				return;
-			}
+			//	return;
+			//}
 
 			if (_currentBurstCount >= _burstCount)
 			{
@@ -80,7 +77,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.EnemyStates
 				return;
 			}
 
-			_enemy.Shoot();
+			//_enemy.Shoot();
 			_currentShootCount++;
 
 			if (_currentShootCount < _shootCount)
@@ -97,12 +94,12 @@ namespace Assets.Game.Scripts.StateMachineLogic.EnemyStates
 
 		public override void Exit()
 		{
-			_enemy.HealthChanged -= OnHealthChange;
+			//_enemy.HealthChanged -= OnHealthChange;
 		}
 
 		public void Dispose()
 		{
-			_enemy.HealthChanged -= OnHealthChange;
+			//_enemy.HealthChanged -= OnHealthChange;
 		}
 	}
 }
