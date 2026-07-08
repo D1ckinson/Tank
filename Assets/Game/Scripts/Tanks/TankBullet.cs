@@ -4,33 +4,57 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Tanks
 {
-    public class TankBullet : Bullet
-    {
-        private Vector3 _direction;
+	public class TankBullet : Bullet
+	{
+		[SerializeField] private LayerMask _bulletLayer;
 
-        private void Update()
-        {
-            transform.position += FlySpeed * Time.deltaTime * _direction;
-        }
+		private Vector3 _direction;
+		private LayerMask _maskToHit;
 
-        protected override void OnTriggerEnter(Collider _)
-        {
-            Collider[] colliders = Physics.OverlapSphere(transform.position, DamageRadius);
+		private void Awake()
+		{
+			_maskToHit = ~_bulletLayer;
+		}
 
-            foreach (Collider collider in colliders)
-            {
-                if (collider.TryGetComponent(out IDamageable damageable))
-                {
-                    damageable.TakeDamage(Damage);
-                }
-            }
+		private void Update()
+		{
+			if (_direction == Vector3.zero)
+			{
+				return;
+			}
 
-            this.Disable();
-        }
+			float distanceThisFrame = FlySpeed * Time.deltaTime;
 
-        public override void Fly(Vector3 to)
-        {
-            _direction = (to - transform.position).normalized;
-        }
-    }
+			if (Physics.Raycast(transform.position, _direction, out RaycastHit hit, distanceThisFrame, _maskToHit))
+			{
+				transform.position = hit.point;
+				Explode();
+
+				return;
+			}
+
+			transform.position += _direction * distanceThisFrame;
+		}
+
+		private void Explode()
+		{
+			Collider[] colliders = Physics.OverlapSphere(transform.position, DamageRadius);
+
+			foreach (Collider collider in colliders)
+			{
+				if (collider.TryGetComponent(out IDamageable damageable))
+				{
+					damageable.TakeDamage(Damage);
+				}
+			}
+
+			_direction = Vector3.zero;
+			this.Disable();
+		}
+
+		public override void Fly(Vector3 to)
+		{
+			_direction = (to - transform.position).normalized;
+		}
+	}
 }

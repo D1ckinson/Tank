@@ -181,6 +181,7 @@ GameObject:
   - component: {fileID: 9020359448176876023}
   - component: {fileID: 4177030344112816276}
   - component: {fileID: 3862748121530436040}
+  - component: {fileID: 5719540458521181970}
   m_Layer: 0
   m_Name: Ranger
   m_TagString: Untagged
@@ -217,9 +218,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f378d15928ce4342b03b2482cfbc22a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _animator: {fileID: 3862748121530436040}
   _shootPoints:
   - {fileID: 7193112378711610976}
-  _animator: {fileID: 3862748121530436040}
+  _maxShootDistance: 500
+  <MaxHealth>k__BackingField: 100
 --- !u!95 &3862748121530436040
 Animator:
   serializedVersion: 5
@@ -241,6 +244,27 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!65 &5719540458521181970
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2544042459494450154}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.3673222, y: 2.4644675, z: 3.9337656}
+  m_Center: {x: 0.046462417, y: 1.1968579, z: -0.29868662}
 --- !u!1 &2594443887832802848
 GameObject:
   m_ObjectHideFlags: 0

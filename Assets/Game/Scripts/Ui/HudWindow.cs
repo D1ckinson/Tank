@@ -12,5 +12,7 @@ namespace Assets.Game.Scripts.Ui
 		[field: SerializeField] public Slider HealthBar { get; private set; }
 		[field: SerializeField] public Transform DroneIconGroup { get; private set; }
 		[field: SerializeField] public AimButton AimButton { get; private set; }
+		[field: SerializeField] public Transform ReloadView { get; private set; }
+		[field: SerializeField] public SlicedFilledImage ReloadFilling { get; private set; }
 	}
 }

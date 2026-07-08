@@ -11,5 +11,6 @@ namespace Assets.Game.Scripts.Ui
 		[field: SerializeField] public Transform AimContainer { get; private set; }
 		[field: SerializeField] public Transform BattleMenuContainer { get; private set; }
 		[field: SerializeField] public Transform VictoryWindowContainer { get; private set; }
+		[field: SerializeField] public Transform LoseWindowContainer { get; private set; }
 	}
 }

@@ -71,6 +71,7 @@ namespace Assets.Game.Scripts.Enemies
 			if (_currentShootCount < _shootCount)
 			{
 				_nextTimeShoot = time + _shootDelay;
+
 				return;
 			}
 
@@ -86,6 +87,11 @@ namespace Assets.Game.Scripts.Enemies
 
 			CallDied();
 			Destroy(gameObject, _deathDelay);
+		}
+
+		public sealed override void StopShooting()
+		{
+			_isShooting = false;
 		}
 
 		protected sealed override void OnTankFire()

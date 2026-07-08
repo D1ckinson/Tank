@@ -1,9 +1,7 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
-using Assets.Game.Scripts.Enemies;
 using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.Tanks;
 using AYellowpaper.SerializedCollections;
@@ -34,6 +32,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		[field: SerializeField] public int TankPrice { get; private set; } = 1000;
 		[field: SerializeField] public int TanksForLevelUp { get; private set; } = 17;
 		[field: SerializeField] public Biome[] BiomeOrder { get; private set; }
+		[field: SerializeField][field: Min(0.1f)] public float ReviveAdTime { get; private set; } = 7f;
 
 		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment => _menuEnvironment;
 		public IReadOnlyDictionary<Biome, Material> Skyboxes => _skyboxes;

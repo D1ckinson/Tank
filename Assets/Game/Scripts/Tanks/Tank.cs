@@ -1,99 +1,160 @@
 ﻿using System;
 using Animations;
+using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Tanks
 {
-    public class Tank : MonoBehaviour
-    {
-        [SerializeField] private Animator _animator;
-        [SerializeField] private Transform[] _shootPoints;
-        [SerializeField][Min(0.1f)] private float _maxShootDistance = 500f;
+	public class Tank : MonoBehaviour, IDamageable
+	{
+		[SerializeField] private Animator _animator;
+		[SerializeField] private Transform[] _shootPoints;
+		[SerializeField][Min(0.1f)] private float _maxShootDistance = 500f;
 
-        private TankConfig _config;
-        private Camera _camera;
-        private Pool<Bullet> _bulletPool;
-        private Pool<Bullet> _specialBulletPool;
+		private TankConfig _config;
+		private Camera _camera;
+		private Pool<Bullet> _bulletPool;
+		private Pool<Bullet> _specialBulletPool;
+		private bool _isInvincible;
+		private float _fireTime;
 
-        //public event Action<float> StartReload;
-        public event Action Fired;
+		public event Action<float> StartReload;
+		public event Action Fired;
+		public event Action Revived;
 
-        public int ChargesCount { get; private set; }
-        public int AmmoCount { get; private set; }
-        public bool IsSpecialShootReady => ChargesCount >= ShootsToCharge;
-        public int MaxAmmoCount => _config != null ? _config.AmmoCount : 1;
-        public int ShootsToCharge => _config != null ? _config.ShootsToCharge : 1;
+		/// <summary>
+		/// Occurs when the enemy's health changes.
+		/// <para>First parameter (<see cref="float"/>) - Current health value.</para>
+		/// <para>Second parameter (<see cref="float"/>) - Maximum health value.</para>
+		/// </summary>
+		public event Action<float, float> HealthChanged;
 
-        private void Start()
-        {
-            _camera = Camera.main;
-        }
+		[field: SerializeField][field: Min(0.1f)] public float MaxHealth { get; private set; } = 100f;
 
-        private void OnDestroy()
-        {
-            //StartReload = null;
-            Fired = null;
-        }
+		public float Health { get; private set; }
+		public int ChargesCount { get; private set; }
+		public int AmmoCount { get; private set; }
+		public bool IsSpecialShootReady => ChargesCount >= ShootsToCharge;
+		public int MaxAmmoCount => _config != null ? _config.AmmoCount : 1;
+		public int ShootsToCharge => _config != null ? _config.ShootsToCharge : 1;
 
-        public void Init(TankConfig config)
-        {
-            _config = config.ThrowIfNull();
+		private void Awake()
+		{
+			Health = MaxHealth;
+		}
 
-            _bulletPool = new(_config.Bullet.Instantiate);
-            _specialBulletPool = new(_config.SpecialBullet.Instantiate);
+		private void Start()
+		{
+			_camera = Camera.main;
+		}
 
-            ChargesCount = ShootsToCharge;
-            AmmoCount = MaxAmmoCount;
-        }
+		private void OnDestroy()
+		{
+			StartReload = null;
+			Fired = null;
+			Revived = null;
+			HealthChanged = null;
+		}
 
-        public void Shoot()
-        {
-            AmmoCount--;
-            ChargesCount++;
+		public void Init(TankConfig config)
+		{
+			_config = config.ThrowIfNull();
 
-            ExecuteShoot(_config.ShootCount, _bulletPool);
-        }
+			_bulletPool = new(_config.Bullet.Instantiate);
+			_specialBulletPool = new(_config.SpecialBullet.Instantiate);
 
-        public void SpecialShoot()
-        {
-            AmmoCount--;
-            ChargesCount = 0;
+			ChargesCount = ShootsToCharge;
+			AmmoCount = MaxAmmoCount;
+		}
 
-            ExecuteShoot(_config.SpecialShootCount, _specialBulletPool);
-        }
+		public void Shoot()
+		{
+			ChargesCount++;
+			ExecuteShoot(_config.ShootCount, _bulletPool);
+		}
 
-        public void Aim()
-        {
-            _animator.SetBool(AnimatorParam.IsAiming.ToString(), true);
-        }
+		public void SpecialShoot()
+		{
+			ChargesCount = 0;
+			ExecuteShoot(_config.SpecialShootCount, _specialBulletPool);
+		}
 
-        public void CancelAim()
-        {
-            _animator.SetBool(AnimatorParam.IsAiming.ToString(), false);
-        }
+		public void Aim()
+		{
+			_animator.SetBool(AnimatorParam.IsAiming.ToString(), true);
+			_isInvincible = false;
+		}
 
-        private void ExecuteShoot(int count, Pool<Bullet> bulletsPool)
-        {
-            Fired?.Invoke();
+		public void CancelAim()
+		{
+			_animator.SetBool(AnimatorParam.IsAiming.ToString(), false);
+			_isInvincible = true;
+		}
 
-            for (int i = 0; i < count; i++)
-            {
-                Transform bulletPoint = _shootPoints.GetCyclic(i);
-                Bullet bullet = bulletsPool.Get(bulletPoint);
+		public void TakeDamage(float damage)
+		{
+			if (_isInvincible)
+			{
+				return;
+			}
 
-                SendBullet(bullet);
-            }
-        }
+			damage.ThrowIfNegative();
 
-        private void SendBullet(Bullet bullet)
-        {
-            Ray cameraRay = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-            Vector3 targetPoint = Physics.Raycast(cameraRay, out RaycastHit cameraHit, _maxShootDistance)
-                ? cameraHit.point
-                : cameraRay.GetPoint(_maxShootDistance);
+			float resultHealth = (Health - damage).ClampMin(0f);
+			Health = resultHealth;
 
-            bullet.Fly(targetPoint);
-        }
-    }
+			HealthChanged?.Invoke(Health, MaxHealth);
+		}
+
+		public void Revive()
+		{
+			Health = MaxHealth;
+			HealthChanged?.Invoke(Health, MaxHealth);
+			Revived?.Invoke();
+		}
+
+		private void ExecuteShoot(int count, Pool<Bullet> bulletsPool)
+		{
+			if (_fireTime > Time.time)
+			{
+				return;
+			}
+
+			Fired?.Invoke();
+
+			for (int i = 0; i < count; i++)
+			{
+				Transform bulletPoint = _shootPoints.GetCyclic(i);
+				Bullet bullet = bulletsPool.Get(bulletPoint);
+
+				SendBullet(bullet);
+			}
+
+			AmmoCount--;
+
+			if (AmmoCount <= 0)
+			{
+				Reload();
+			}
+		}
+
+		private void Reload()
+		{
+			float reloadTime = _config.ReloadTime;
+
+			_fireTime = Time.time + reloadTime;
+			StartReload?.Invoke(reloadTime);
+		}
+
+		private void SendBullet(Bullet bullet)
+		{
+			Ray cameraRay = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+			Vector3 targetPoint = Physics.Raycast(cameraRay, out RaycastHit cameraHit, _maxShootDistance)
+				? cameraHit.point
+				: cameraRay.GetPoint(_maxShootDistance);
+
+			bullet.Fly(targetPoint);
+		}
+	}
 }

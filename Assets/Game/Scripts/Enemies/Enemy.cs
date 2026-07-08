@@ -23,6 +23,7 @@ namespace Assets.Game.Scripts.Enemies
 			if (_tank != null)
 			{
 				_tank.Fired -= OnTankFire;
+				_tank.Revived -= OnTankFire;
 			}
 
 			Destroyed?.Invoke();
@@ -35,9 +36,12 @@ namespace Assets.Game.Scripts.Enemies
 		{
 			_tank = tank.ThrowIfNull();
 			_tank.Fired += OnTankFire;
+			_tank.Revived += OnTankFire;
 		}
 
 		public abstract void TakeDamage(float damage);
+
+		public abstract void StopShooting();
 
 		protected void CallDied()
 		{

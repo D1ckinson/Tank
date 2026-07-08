@@ -1,4 +1,5 @@
-﻿using Assets.Game.Scripts.Core.Base;
+﻿using System.Runtime.CompilerServices;
+using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
@@ -6,6 +7,7 @@ using Assets.Game.Scripts.Enemies;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
+using DG.Tweening;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Core.Bootstraps
@@ -21,6 +23,10 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private AimWindow _aimWindow;
 		private BattleMenu _battleMenu;
 		private VictoryWindow _victoryWindow;
+		private LoseWindow _loseWindow;
+
+		private Tween _adTween;
+		private Tween _reloadTween;
 
 		private IconContainer[] _bulletIcons;
 		private IconContainer[] _chargeIcons;
@@ -42,11 +48,15 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			_tank = _gameData.TankFactory.Create(saveService.TankLevel);
 			_tank.SetPositionAndRotation(_levelEnvironment.PlayerPoint);
+			_tank.HealthChanged += OnTankDamage;
+			_tank.StartReload += ViewReload;
 
 			_levelEnvironment.OrbitCamera.Init(_gameData.InputReader);
 			_gameData.InputReader.Enable();
 
-			foreach (Enemy enemy in _levelEnvironment.Enemies)
+			Enemy[] enemies = _levelEnvironment.Enemies;
+
+			foreach (Enemy enemy in enemies)
 			{
 				enemy.Init(_tank);
 				enemy.Died += IncreaseEnemyCounter;
@@ -58,6 +68,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private void OnDestroy()
 		{
 			_gameData.InputReader.Disable();
+
+			_adTween?.Kill();
+			_reloadTween?.Kill();
 
 			if (_hudWindow != null)
 			{
@@ -83,6 +96,17 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				_victoryWindow.ContinueButton.Unsubscribe(LoadMenu);
 			}
 
+			if (_loseWindow != null)
+			{
+				_loseWindow.ReturnButton.Unsubscribe(LoadMenu);
+				_loseWindow.ContinueForAdButton.Unsubscribe(ShowReviveAd);
+			}
+
+			if (_tank != null)
+			{
+				_tank.HealthChanged -= OnTankDamage;
+			}
+
 			foreach (Enemy enemy in _levelEnvironment.Enemies)
 			{
 				if (enemy != null)
@@ -103,6 +127,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_aimWindow = uiConfig.Get<AimWindow>().Instantiate(battleCanvas.AimContainer);
 			_battleMenu = uiConfig.Get<BattleMenu>().Instantiate(battleCanvas.BattleMenuContainer);
 			_victoryWindow = uiConfig.Get<VictoryWindow>().Instantiate(battleCanvas.VictoryWindowContainer);
+			_loseWindow = uiConfig.Get<LoseWindow>().Instantiate(battleCanvas.LoseWindowContainer);
 
 			SetMenuWindowView(_menuWindow, uiConfig.Get<LevelView>(), _gameData);
 
@@ -144,12 +169,15 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			_aimWindow.Disable();
 			_battleMenu.Disable();
+			_loseWindow.Disable();
 			_victoryWindow.Disable();
 			_hudWindow.HealthBar.Disable();
 			_hudWindow.KillCountView.Disable();
+			_hudWindow.ReloadView.Disable();
 
 			_hudWindow.EnemiesCountText.SetText(_levelEnvironment.Enemies.Length);
 			_hudWindow.KillCountText.SetText(_killCount);
+			_hudWindow.HealthBar.value = 1f;
 		}
 
 		private IconContainer[] CreateIconGroup(int count, Icon icon, Transform parent)
@@ -277,6 +305,86 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_battleMenu.Enable();
 
 			_tank.CancelAim();
+		}
+
+		private void OnTankDamage(float health, float maxHealth)
+		{
+			_hudWindow.HealthBar.value = health / maxHealth;
+
+			if (health <= 0f)
+			{
+				OnTankDeath();
+			}
+		}
+
+		private void OnTankDeath()
+		{
+			ZoomOut();
+			_gameData.InputReader.Disable();
+
+			_hudWindow.Disable();
+			_battleMenu.Disable();
+			_loseWindow.Enable();
+
+			_levelEnvironment.Enemies.ForEach(enemy => enemy.StopShooting());
+
+			_loseWindow.MoneyCountText.SetText(1000);//
+			_loseWindow.AdTimerOutline.fillAmount = 1f;
+
+			_adTween?.Kill();
+			float reviveAdTime = _gameData.GameConfig.ReviveAdTime;
+
+			_adTween = _loseWindow.AdTimerOutline
+				.DOFillAmount(0f, reviveAdTime)
+				.OnUpdate(() => _loseWindow.TimerText.SetText(Mathf.CeilToInt(reviveAdTime - _adTween.Elapsed())));
+
+			_loseWindow.ReturnButton.Subscribe(LoadMenu);
+			_loseWindow.ContinueForAdButton.Subscribe(ShowReviveAd);
+		}
+
+		private void ShowReviveAd()
+		{
+			YG.YG2.RewardedAdvShow(nameof(Revive), Revive);
+		}
+
+		private void Revive()
+		{
+			_tank.Revive();
+			_gameData.InputReader.Enable();
+			_adTween?.Kill();
+
+			_hudWindow.Enable();
+			_battleMenu.Enable();
+			_loseWindow.Disable();
+		}
+
+		private void ViewReload(float time)
+		{
+			time.ThrowIfNegative();
+
+			ZoomOut();
+
+			_hudWindow.AimButton.Disable();
+			_hudWindow.ReloadView.Enable();
+
+			SlicedFilledImage reloadFilling = _hudWindow.ReloadFilling;
+
+			reloadFilling.fillAmount = 0f;
+			_reloadTween?.Kill();
+
+			_reloadTween = DOTween.To(
+					() => reloadFilling.fillAmount,
+					value => reloadFilling.fillAmount = value,
+					1f,
+					time)
+				.OnComplete(OnComplete);
+
+			[MethodImpl(MethodImplOptions.AggressiveInlining)]
+			void OnComplete()
+			{
+				_hudWindow.AimButton.Enable();
+				_hudWindow.ReloadView.Disable();
+			}
 		}
 	}
 }
