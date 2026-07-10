@@ -1,5 +1,5 @@
 ﻿using Animations;
-using Assets.Game.Scripts.Tanks;
+using Assets.Game.Scripts.Bullets;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -10,6 +10,7 @@ namespace Assets.Game.Scripts.Enemies
 		[SerializeField] private Bullet _bullet;
 		[SerializeField] private Transform _shootPoint;
 		[SerializeField] private Rotator _rotator;
+		[SerializeField] private ParticleSystem _shootEffect;
 		[SerializeField][Min(0.1f)] private float _deathDelay = 1f;
 
 		[SerializeField][Min(DelayRandomValue * 2)] private float _shootDelay = 0.2f;
@@ -108,6 +109,7 @@ namespace Assets.Game.Scripts.Enemies
 		protected virtual void Shoot()
 		{
 			Animator.SetTrigger(AnimatorParam.Shoot.ToString());
+			PlayShootEffect();
 
 			Bullet bullet = _bulletsPool.Get(_shootPoint);
 			bullet.Fly(TankPosition.position);
@@ -125,6 +127,11 @@ namespace Assets.Game.Scripts.Enemies
 		{
 			_bulletsPool?.Dispose();
 			Destroyed -= Cleanup;
+		}
+
+		private void PlayShootEffect()
+		{
+			_shootEffect.Play();
 		}
 	}
 }

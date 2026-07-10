@@ -1,8 +1,10 @@
 using System;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
-using UnityEngine;
 
 namespace Assets.Game.Scripts.MergeLogic
 {
@@ -15,6 +17,7 @@ namespace Assets.Game.Scripts.MergeLogic
 		private Plane _plane;
 		private Vector3 _offset = new(0f, 2f, 0f);
 		private Collider _collider;
+		private bool _isDragging;
 
 		public event Action OnDragStart;
 		public event Action OnDragEnd;
@@ -52,6 +55,12 @@ namespace Assets.Game.Scripts.MergeLogic
 
 		private void OnMouseDown()
 		{
+			if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+			{
+				return;
+			}
+
+			_isDragging = true;
 			_plane = new(Vector3.up, transform.position);
 			_collider.enabled = false;
 			OnDragStart?.Invoke();
@@ -59,6 +68,11 @@ namespace Assets.Game.Scripts.MergeLogic
 
 		private void OnMouseDrag()
 		{
+			if (_isDragging == false)
+			{
+				return;
+			}
+
 			Ray ray = _mainCamera.ScreenPointToRay(Input.mousePosition);
 
 			if (_plane.Raycast(ray, out float distance))
@@ -71,6 +85,12 @@ namespace Assets.Game.Scripts.MergeLogic
 
 		private void OnMouseUp()
 		{
+			if (_isDragging == false)
+			{
+				return;
+			}
+
+			_isDragging = false;
 			_collider.enabled = true;
 			OnDragEnd?.Invoke();
 		}

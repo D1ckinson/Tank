@@ -6,6 +6,7 @@ using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.Tanks;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
+using UnityEngine.Audio;
 
 #if UNITY_EDITOR
 using Assets.Scripts.Tools.Base;
@@ -29,6 +30,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		[field: SerializeField] public TankConfig[] TankConfigs { get; private set; }
 		[field: SerializeField] public Tank[] Tanks { get; private set; }
 		[field: SerializeField] public MergeItem MergeItem { get; private set; }
+		[field: SerializeField] public AudioMixer AudioMixer { get; private set; }
 		[field: SerializeField] public int TankPrice { get; private set; } = 1000;
 		[field: SerializeField] public int TanksForLevelUp { get; private set; } = 17;
 		[field: SerializeField] public Biome[] BiomeOrder { get; private set; }

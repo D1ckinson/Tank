@@ -4,6 +4,7 @@ using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.Tanks;
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace Assets.Game.Scripts.Core.Interfaces
 {
@@ -12,6 +13,7 @@ namespace Assets.Game.Scripts.Core.Interfaces
 		public MergePanel MergePanel { get; }
 		public Tank[] Tanks { get; }
 		public MergeItem MergeItem { get; }
+		public AudioMixer AudioMixer { get; }
 		public int TankPrice { get; }
 		public int TanksForLevelUp { get; }
 		public float ReviveAdTime { get; }

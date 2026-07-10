@@ -24,6 +24,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private BattleMenu _battleMenu;
 		private VictoryWindow _victoryWindow;
 		private LoseWindow _loseWindow;
+		private SettingsWindow _settingsWindow;
 
 		private Tween _adTween;
 		private Tween _reloadTween;
@@ -87,8 +88,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			if (_battleMenu != null)
 			{
+				_battleMenu.SettingButton.Unsubscribe(OpenSettings);
 				_battleMenu.RestartButton.Unsubscribe(OpenRestartWindow);
-				_battleMenu.SettingButton.Unsubscribe(OpenSettingsWindow);
 			}
 
 			if (_victoryWindow != null)
@@ -105,6 +106,17 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			if (_tank != null)
 			{
 				_tank.HealthChanged -= OnTankDamage;
+			}
+
+			if (_settingsWindow != null)
+			{
+				_settingsWindow.ExitButton.Unsubscribe(CloseSettings);
+				_settingsWindow.MuteToggle.Unsubscribe(ToggleAudio);
+			}
+
+			if (_menuWindow != null)
+			{
+				_menuWindow.SettingsButton.Unsubscribe(OpenSettings);
 			}
 
 			foreach (Enemy enemy in _levelEnvironment.Enemies)
@@ -128,6 +140,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_battleMenu = uiConfig.Get<BattleMenu>().Instantiate(battleCanvas.BattleMenuContainer);
 			_victoryWindow = uiConfig.Get<VictoryWindow>().Instantiate(battleCanvas.VictoryWindowContainer);
 			_loseWindow = uiConfig.Get<LoseWindow>().Instantiate(battleCanvas.LoseWindowContainer);
+			_settingsWindow = uiConfig.Get<SettingsWindow>().Instantiate(battleCanvas.SettingsContainer);
 
 			SetMenuWindowView(_menuWindow, uiConfig.Get<LevelView>(), _gameData);
 
@@ -164,13 +177,19 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_bulletIcons = CreateIconGroup(_tank.MaxAmmoCount, Icon.Bullet, _aimWindow.BulletsIconsGroup);
 			_chargeIcons = CreateIconGroup(_tank.ShootsToCharge, Icon.Charge, _aimWindow.ChargeIconsGroup);
 
+			_battleMenu.SettingButton.Subscribe(OpenSettings);
 			_battleMenu.RestartButton.Subscribe(OpenRestartWindow);
-			_battleMenu.SettingButton.Subscribe(OpenSettingsWindow);
+
+			_settingsWindow.MuteToggle.Subscribe(ToggleAudio);
+			_settingsWindow.ExitButton.Subscribe(CloseSettings);
+			_menuWindow.SettingsButton.Subscribe(OpenSettings);
 
 			_aimWindow.Disable();
 			_battleMenu.Disable();
 			_loseWindow.Disable();
 			_victoryWindow.Disable();
+			_settingsWindow.Disable();
+
 			_hudWindow.HealthBar.Disable();
 			_hudWindow.KillCountView.Disable();
 			_hudWindow.ReloadView.Disable();
@@ -196,8 +215,24 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			return iconContainers;
 		}
 
-		private void OpenSettingsWindow()
+		private void OpenSettings()
 		{
+			_settingsWindow.Enable();
+			_gameData.InputReader.Disable();
+
+			_battleMenu.RestartButton.Disable();
+			_battleMenu.SettingButton.Disable();
+			_menuWindow.SettingsButton.Disable();
+		}
+
+		private void CloseSettings()
+		{
+			_settingsWindow.Disable();
+			_gameData.InputReader.Enable();
+
+			_battleMenu.RestartButton.Enable();
+			_battleMenu.SettingButton.Enable();
+			_menuWindow.SettingsButton.Enable();
 		}
 
 		private void OpenRestartWindow()
@@ -385,6 +420,16 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				_hudWindow.AimButton.Enable();
 				_hudWindow.ReloadView.Disable();
 			}
+		}
+
+		private void ToggleAudio(bool isOn)
+		{
+			const float MaxAudio = 80f;
+			const float MinAudio = 0f;
+
+			float value = isOn ? MaxAudio : MinAudio;
+
+			_gameData.AudioMixer.SetFloat(GameDataHolder.GameData.VolumeId, value);
 		}
 	}
 }

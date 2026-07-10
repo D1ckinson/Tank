@@ -35,6 +35,7 @@ namespace Assets.Game.Scripts.Enemies
 		public void Init(Tank tank)
 		{
 			_tank = tank.ThrowIfNull();
+
 			_tank.Fired += OnTankFire;
 			_tank.Revived += OnTankFire;
 		}

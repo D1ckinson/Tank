@@ -12,8 +12,10 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 	public class MenuSceneBootstrap : MenuBootstrap
 	{
 		private GameDataHolder.GameData _gameData;
-		private MenuWindow _menuWindow;
 		private MergePanel _mergePanel;
+
+		private MenuWindow _menuWindow;
+		private SettingsWindow _settingsWindow;
 
 		private void Awake()
 		{
@@ -63,6 +65,12 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			{
 				_menuWindow.BuyTankButton.Button.Unsubscribe(BuyTank);
 				_menuWindow.FightButton.Unsubscribe(LoadBattleScene);
+				_menuWindow.SettingsButton.Subscribe(OpenSettings);
+			}
+
+			if (_settingsWindow != null)
+			{
+				_settingsWindow.ExitButton.Subscribe(CloseSettings);
 			}
 
 			if (_mergePanel != null)
@@ -80,13 +88,21 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			IGameConfig gameConfig = _gameData.GameConfig;
 
 			MenuCanvas menuCanvas = uiConfig.Get<MenuCanvas>().Instantiate();
+
 			_menuWindow = uiConfig.Get<MenuWindow>().Instantiate(menuCanvas.MenuContainer);
+			_settingsWindow = uiConfig.Get<SettingsWindow>().Instantiate(menuCanvas.SettingsContainer);
+
 			SetMenuWindowView(_menuWindow, uiConfig.Get<LevelView>(), _gameData);
 
 			_menuWindow.FightButton.Subscribe(LoadBattleScene);
 			_menuWindow.BuyTankButton.Button.Subscribe(BuyTank);
+			_menuWindow.SettingsButton.Subscribe(OpenSettings);
+
+			_settingsWindow.ExitButton.Subscribe(CloseSettings);
+			_settingsWindow.MuteToggle.Subscribe(ToggleAudio);
 
 			UpdateBuyButtonView();
+			_settingsWindow.Disable();
 		}
 
 		private void LoadBattleScene()
@@ -170,6 +186,34 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			buyTankButton.LevelProgressBar.value = _gameData.LevelProgressNormalized;
 
 			_menuWindow.MoneyCountText.SetText(saveService.Money);
+		}
+
+		private void CloseSettings()
+		{
+			_settingsWindow.Disable();
+
+			_menuWindow.FightButton.Enable();
+			_menuWindow.BuyTankButton.Enable();
+			_menuWindow.SettingsButton.Enable();
+		}
+
+		private void OpenSettings()
+		{
+			_settingsWindow.Enable();
+
+			_menuWindow.FightButton.Disable();
+			_menuWindow.BuyTankButton.Disable();
+			_menuWindow.SettingsButton.Disable();
+		}
+
+		private void ToggleAudio(bool isOn)
+		{
+			const float MaxAudio = 80f;
+			const float MinAudio = 0f;
+
+			float value = isOn ? MaxAudio : MinAudio;
+
+			_gameData.AudioMixer.SetFloat(GameDataHolder.GameData.VolumeId, value);
 		}
 	}
 }

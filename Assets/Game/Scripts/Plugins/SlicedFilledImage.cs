@@ -9,6 +9,11 @@ using Sprites = UnityEngine.Sprites;
 
 #if UNITY_EDITOR
 #endif
+#pragma warning disable IDE0090
+#pragma warning disable IDE0054
+#pragma warning disable IDE1006
+#pragma warning disable IDE0018
+#pragma warning disable IDE0044
 
 // Credit: https://bitbucket.org/Unity-Technologies/ui/src/2018.4/UnityEngine.UI/UI/Core/Image.cs
 [RequireComponent(typeof(CanvasRenderer))]
@@ -43,7 +48,6 @@ public class SlicedFilledImage : MaskableGraphic, ISerializationCallbackReceiver
 	private static readonly Vector2[] s_SlicedVertices = new Vector2[4];
 	private static readonly Vector2[] s_SlicedUVs = new Vector2[4];
 
-#pragma warning disable 1692
 #pragma warning disable IDE1006 // Suppress 'Naming rule violation' warnings
 #pragma warning disable 0649
 	[SerializeField]
@@ -186,8 +190,6 @@ public class SlicedFilledImage : MaskableGraphic, ISerializationCallbackReceiver
 	}
 
 	public float alphaHitTestMinimumThreshold { get; set; }
-#pragma warning restore IDE1006
-#pragma warning restore 1692
 
 	protected SlicedFilledImage()
 	{

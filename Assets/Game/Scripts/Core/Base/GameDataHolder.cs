@@ -8,6 +8,7 @@ using Assets.Game.Scripts.Inputs;
 using Assets.Game.Scripts.Tanks;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace Assets.Game.Scripts.Core.Base
 {
@@ -27,6 +28,8 @@ namespace Assets.Game.Scripts.Core.Base
 
 		public class GameData : IMenuWindowViewData
 		{
+			public const string VolumeId = "Volume";
+
 			public readonly IGameConfig GameConfig;
 			public readonly IUiConfig UiConfig;
 			public readonly ISaveService SaveService;
@@ -42,6 +45,7 @@ namespace Assets.Game.Scripts.Core.Base
 			public int CurrentLevelIndexInBiome => GetCurrentLevelIndexInBiome();
 			public Biome CurrentBiome => GetCurrentBiome();
 			public Biome NextBiome => GetNextBiome();
+			public AudioMixer AudioMixer => GameConfig.AudioMixer;
 			public ILevelConfig[] CurrentBiomeConfigs => _biomeLevels[GetCurrentBiome()];
 			public ILevelConfig CurrentLevelConfigs => CurrentBiomeConfigs[CurrentLevelIndexInBiome];
 			//private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;

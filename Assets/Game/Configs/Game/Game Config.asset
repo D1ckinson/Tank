@@ -77,8 +77,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ea2af941961efc74e9f6dcfa3742d261, type: 2}
   - {fileID: 11400000, guid: 06dc1ff0bc526c442941c68e5e7b712a, type: 2}
   - {fileID: 11400000, guid: 5a2400b266ccb0e4db8b1de6a3c34303, type: 2}
-  _enemyConfigs:
-  - {fileID: 11400000, guid: 1a0eb9fcc6064644aaa69432c404f71e, type: 2}
   <MergePanel>k__BackingField: {fileID: 1304101394511491795, guid: 31320687e6ef73e4689792225f1899d9, type: 3}
   <TankConfigs>k__BackingField:
   - {fileID: 11400000, guid: 5091eeff84364fc409f4b25cd9ec9f6f, type: 2}
@@ -92,6 +90,8 @@ MonoBehaviour:
   - {fileID: 5519750725509876529, guid: de6a33d499d07db40bf3b6e029bf10b6, type: 3}
   - {fileID: 4372647554790369704, guid: 4b7ca2b18becc7040aa3c035822b59ac, type: 3}
   <MergeItem>k__BackingField: {fileID: 6070556825159037575, guid: c4c4598410520954ea0e5cdddb7ca094, type: 3}
+  <AudioMixer>k__BackingField: {fileID: 24100000, guid: 27a7e8258ea045b408a494045b2e87b4, type: 2}
   <TankPrice>k__BackingField: 1000
   <TanksForLevelUp>k__BackingField: 18
   <BiomeOrder>k__BackingField: 010000000300000002000000
+  <ReviveAdTime>k__BackingField: 7

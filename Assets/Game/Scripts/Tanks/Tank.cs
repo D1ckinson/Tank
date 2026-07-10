@@ -1,5 +1,6 @@
 ﻿using System;
 using Animations;
+using Assets.Game.Scripts.Bullets;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
