@@ -18,12 +18,13 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private LevelEnvironment _levelEnvironment;
 		private Tank _tank;
 
-		private MenuWindow _menuWindow;
 		private HudWindow _hudWindow;
 		private AimWindow _aimWindow;
+		private MenuWindow _menuWindow;
 		private BattleMenu _battleMenu;
-		private VictoryWindow _victoryWindow;
 		private LoseWindow _loseWindow;
+		private VictoryWindow _victoryWindow;
+		private RestartWindow _restartWindow;
 		private SettingsWindow _settingsWindow;
 
 		private Tween _adTween;
@@ -119,6 +120,13 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				_menuWindow.SettingsButton.Unsubscribe(OpenSettings);
 			}
 
+			if (_restartWindow != null)
+			{
+				_restartWindow.YesButton.Unsubscribe(RestartLevel);
+				_restartWindow.NoButton.Unsubscribe(CloseRestartWindow);
+				_restartWindow.ExitButton.Unsubscribe(CloseRestartWindow);
+			}
+
 			foreach (Enemy enemy in _levelEnvironment.Enemies)
 			{
 				if (enemy != null)
@@ -134,13 +142,14 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			BattleCanvas battleCanvas = uiConfig.Get<BattleCanvas>().Instantiate();
 
-			_menuWindow = uiConfig.Get<MenuWindow>().Instantiate(battleCanvas.MenuContainer);
 			_hudWindow = uiConfig.Get<HudWindow>().Instantiate(battleCanvas.HudContainer);
-			_aimWindow = uiConfig.Get<AimWindow>().Instantiate(battleCanvas.AimContainer);
-			_battleMenu = uiConfig.Get<BattleMenu>().Instantiate(battleCanvas.BattleMenuContainer);
-			_victoryWindow = uiConfig.Get<VictoryWindow>().Instantiate(battleCanvas.VictoryWindowContainer);
-			_loseWindow = uiConfig.Get<LoseWindow>().Instantiate(battleCanvas.LoseWindowContainer);
-			_settingsWindow = uiConfig.Get<SettingsWindow>().Instantiate(battleCanvas.SettingsContainer);
+			_menuWindow = uiConfig.Get<MenuWindow>().Instantiate(battleCanvas.MenuContainer);
+			_aimWindow = uiConfig.Get<AimWindow>().Instantiate(battleCanvas.AimContainer, false);
+			_battleMenu = uiConfig.Get<BattleMenu>().Instantiate(battleCanvas.BattleMenuContainer, false);
+			_loseWindow = uiConfig.Get<LoseWindow>().Instantiate(battleCanvas.LoseWindowContainer, false);
+			_settingsWindow = uiConfig.Get<SettingsWindow>().Instantiate(battleCanvas.SettingsContainer, false);
+			_restartWindow = uiConfig.Get<RestartWindow>().Instantiate(battleCanvas.RestartWindowContainer, false);
+			_victoryWindow = uiConfig.Get<VictoryWindow>().Instantiate(battleCanvas.VictoryWindowContainer, false);
 
 			SetMenuWindowView(_menuWindow, uiConfig.Get<LevelView>(), _gameData);
 
@@ -180,15 +189,13 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_battleMenu.SettingButton.Subscribe(OpenSettings);
 			_battleMenu.RestartButton.Subscribe(OpenRestartWindow);
 
+			_restartWindow.YesButton.Subscribe(RestartLevel);
+			_restartWindow.NoButton.Subscribe(CloseRestartWindow);
+			_restartWindow.ExitButton.Subscribe(CloseRestartWindow);
+
 			_settingsWindow.MuteToggle.Subscribe(ToggleAudio);
 			_settingsWindow.ExitButton.Subscribe(CloseSettings);
 			_menuWindow.SettingsButton.Subscribe(OpenSettings);
-
-			_aimWindow.Disable();
-			_battleMenu.Disable();
-			_loseWindow.Disable();
-			_victoryWindow.Disable();
-			_settingsWindow.Disable();
 
 			_hudWindow.HealthBar.Disable();
 			_hudWindow.KillCountView.Disable();
@@ -217,7 +224,38 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void OpenSettings()
 		{
+			Time.timeScale = 0f;
+
 			_settingsWindow.Enable();
+			LockInput();
+		}
+
+		private void CloseSettings()
+		{
+			Time.timeScale = 1f;
+
+			_settingsWindow.Disable();
+			UnlockInput();
+		}
+
+		private void OpenRestartWindow()
+		{
+			Time.timeScale = 0f;
+
+			_restartWindow.Enable();
+			LockInput();
+		}
+
+		private void CloseRestartWindow()
+		{
+			Time.timeScale = 1f;
+
+			_restartWindow.Disable();
+			UnlockInput();
+		}
+
+		private void LockInput()
+		{
 			_gameData.InputReader.Disable();
 
 			_battleMenu.RestartButton.Disable();
@@ -225,9 +263,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_menuWindow.SettingsButton.Disable();
 		}
 
-		private void CloseSettings()
+		private void UnlockInput()
 		{
-			_settingsWindow.Disable();
 			_gameData.InputReader.Enable();
 
 			_battleMenu.RestartButton.Enable();
@@ -235,8 +272,10 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_menuWindow.SettingsButton.Enable();
 		}
 
-		private void OpenRestartWindow()
+		private void RestartLevel()
 		{
+			Time.timeScale = 1f;
+			SceneName.Battle.Load();
 		}
 
 		private void CancelFire()
