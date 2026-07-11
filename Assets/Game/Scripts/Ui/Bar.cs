@@ -16,13 +16,20 @@ namespace Assets.Game.Scripts.Ui
 		[SerializeField][Min(0.1f)] private float _enableTime = 0.5f;
 		[SerializeField] private bool _isLookingAtCamera = true;
 
-		//private Enemy _enemy;
 		private Camera _camera;
 		private Tween _fillTween;
 
 		private void Awake()
 		{
 			this.Disable();
+
+			_filling.fillAmount = 1f;
+			_indicator.fillAmount = _filling.fillAmount;
+		}
+
+		private void Start()
+		{
+			_camera = Camera.main;
 		}
 
 		private void LateUpdate()
@@ -39,26 +46,13 @@ namespace Assets.Game.Scripts.Ui
 		private void OnDestroy()
 		{
 			_fillTween?.Kill();
-
-			//if (_enemy != null)
-			//{
-			//	_enemy.HealthChanged -= FillBar;
-			//}
 		}
 
-		//public void Ini(Enemy enemy)
-		//{
-		//	_enemy = enemy.ThrowIfNull();
-		//	_camera = Camera.main;
-
-		//	_enemy.HealthChanged += FillBar;
-
-		//	_filling.fillAmount = 1f;
-		//	_indicator.fillAmount = _filling.fillAmount;
-		//}
-
-		private void FillBar(float current, float max)
+		public void FillBar(float current, float max)
 		{
+			current.ThrowIfNegative();
+			max.ThrowIfNegative();
+
 			if (current <= 0f)
 			{
 				this.Disable();

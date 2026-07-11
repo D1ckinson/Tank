@@ -1,39 +1,25 @@
-﻿using Animations;
-using Assets.Game.Scripts.Bullets;
-using Assets.Scripts.Tools.Base;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Assets.Game.Scripts.Enemies
 {
 	public abstract class MachineGunnerBase : Enemy
 	{
-		[SerializeField] private Bullet _bullet;
-		[SerializeField] private Transform _shootPoint;
 		[SerializeField] private Rotator _rotator;
-		[SerializeField] private ParticleSystem _shootEffect;
-		[SerializeField][Min(0.1f)] private float _deathDelay = 1f;
-
-		[SerializeField][Min(DelayRandomValue * 2)] private float _shootDelay = 0.2f;
-		[SerializeField][Min(DelayRandomValue * 2)] private float _burstDelay = 3f;
-		[SerializeField][Min(1)] private int _shootCount = 4;
-		[SerializeField][Min(1)] private int _burstCount = 2;
-
-		private Pool<Bullet> _bulletsPool;
-
-		private float _nextTimeShoot;
-		private float _nextTimeBurst;
-		private int _currentShootCount;
-		private int _currentBurstCount;
-		private bool _isShooting;
+		[SerializeField] private Shooter _shooter;
+		[SerializeField] private Health _health;
 
 		[field: SerializeField] public Animator Animator { get; private set; }
 
+		private bool _isShooting;
+
 		private void Awake()
 		{
-			_bulletsPool = new(_bullet.Instantiate);
-			Destroyed += Cleanup;
-
 			OnAwake();
+		}
+
+		private void Start()
+		{
+			_health.Died += OnDied;
 		}
 
 		private void Update()
@@ -45,74 +31,33 @@ namespace Assets.Game.Scripts.Enemies
 				return;
 			}
 
-			_rotator.RotateTo(TankPosition, transform.DirectionTo(_shootPoint));
+			_rotator.RotateTo(TankPosition);
 
-			if (_rotator.IsFacingTarget(TankPosition, transform.DirectionTo(_shootPoint)) == false)
+			if (_rotator.IsFacingTarget(TankPosition))
 			{
-				return;
+				_shooter.StartShooting();
 			}
-
-			if (_currentBurstCount >= _burstCount)
+			else
 			{
-				_currentBurstCount = 0;
-				_currentShootCount = 0;
-				_nextTimeBurst = 0f;
+				_shooter.StopShooting();
 			}
-
-			float time = Time.time;
-
-			if (time < _nextTimeBurst || time < _nextTimeShoot)
-			{
-				return;
-			}
-
-			Shoot();
-			_currentShootCount++;
-
-			if (_currentShootCount < _shootCount)
-			{
-				_nextTimeShoot = time + _shootDelay;
-
-				return;
-			}
-
-			_currentBurstCount++;
-			_currentShootCount = 0;
-			_nextTimeBurst = time + _burstDelay;
-		}
-
-		public sealed override void TakeDamage(float _)
-		{
-			Animator.enabled = false;
-			_isShooting = false;
-
-			CallDied();
-			Destroy(gameObject, _deathDelay);
 		}
 
 		public sealed override void StopShooting()
 		{
+			_shooter.StopShooting();
 			_isShooting = false;
+		}
+
+		protected void TakeDamage(float damage)
+		{
+			_health.TakeDamage(damage);
 		}
 
 		protected sealed override void OnTankFire()
 		{
-			if (_isShooting)
-			{
-				return;
-			}
-
+			_shooter.SetTarget(TankPosition);
 			_isShooting = true;
-			Animator.SetBool(AnimatorParam.IsShooted.ToString(), true);
-		}
-
-		protected virtual void Shoot()
-		{
-			Animator.SetTrigger(AnimatorParam.Shoot.ToString());
-			PlayShootEffect();
-
-			Bullet bullet = _bulletsPool.Get(_shootPoint);
-			bullet.Fly(TankPosition.position);
 		}
 
 		protected virtual void OnAwake()
@@ -123,15 +68,11 @@ namespace Assets.Game.Scripts.Enemies
 		{
 		}
 
-		private void Cleanup()
+		private void OnDied()
 		{
-			_bulletsPool?.Dispose();
-			Destroyed -= Cleanup;
-		}
-
-		private void PlayShootEffect()
-		{
-			_shootEffect.Play();
+			Animator.enabled = false;
+			_shooter.StopShooting();
+			CallDied();
 		}
 	}
 }

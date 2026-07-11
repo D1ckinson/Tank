@@ -1,12 +1,11 @@
 ﻿using System;
-using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Tanks;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Enemies
 {
-	public abstract class Enemy : MonoBehaviour, IDamageable
+	public abstract class Enemy : MonoBehaviour
 	{
 		public const float DelayRandomValue = 0.1f;
 
@@ -39,8 +38,6 @@ namespace Assets.Game.Scripts.Enemies
 			_tank.Fired += OnTankFire;
 			_tank.Revived += OnTankFire;
 		}
-
-		public abstract void TakeDamage(float damage);
 
 		public abstract void StopShooting();
 

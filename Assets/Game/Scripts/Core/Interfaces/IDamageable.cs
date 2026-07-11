@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Assets.Game.Scripts.Core.Interfaces
+﻿namespace Assets.Game.Scripts.Core.Interfaces
 {
 	public interface IDamageable
 	{

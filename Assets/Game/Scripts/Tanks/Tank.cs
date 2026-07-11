@@ -145,6 +145,8 @@ namespace Assets.Game.Scripts.Tanks
 			float reloadTime = _config.ReloadTime;
 
 			_fireTime = Time.time + reloadTime;
+			AmmoCount = MaxAmmoCount;
+
 			StartReload?.Invoke(reloadTime);
 		}
 

@@ -42,7 +42,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3232716617254278474}
   - component: {fileID: 228416583426831063}
+  - component: {fileID: 496557319696155736}
   - component: {fileID: 5818925373232758520}
+  - component: {fileID: -2743360260077603562}
   - component: {fileID: 9076924983185086577}
   - component: {fileID: 3886911883097476702}
   - component: {fileID: 6928049097911847991}
@@ -82,16 +84,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66df04d5a10ad4e43ad5251668860d91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rotator: {fileID: 5818925373232758520}
+  _shooter: {fileID: 496557319696155736}
+  _health: {fileID: -2743360260077603562}
+  <Animator>k__BackingField: {fileID: 1632674083492839356}
+--- !u!114 &496557319696155736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4138023367297425149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 445992230f1f0cd4198c3f7af4381439, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   _bullet: {fileID: 5511895486600807403, guid: 0cfbf5b5ef2933344abadfc3b5923845, type: 3}
   _shootPoint: {fileID: 3991455467061476280}
-  _rotator: {fileID: 5818925373232758520}
   _shootEffect: {fileID: 267801265710518708}
-  _deathDelay: 1
-  _shootDelay: 7
-  _burstDelay: 7
+  _animator: {fileID: 1632674083492839356}
+  _shootDelay: 4
+  _burstDelay: 4
   _shootCount: 2
   _burstCount: 2
-  <Animator>k__BackingField: {fileID: 1632674083492839356}
 --- !u!114 &5818925373232758520
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -106,6 +122,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rotationSpeed: 180
   _angleThreshold: 5
+  _forward: {fileID: 3991455467061476280}
+--- !u!114 &-2743360260077603562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4138023367297425149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f54cd663f86954fbcf1ad5ae2a0a61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bar: {fileID: 0}
+  _deathEffect: {fileID: 0}
+  _maxHealth: 1
+  _deathDelay: 1
 --- !u!54 &9076924983185086577
 Rigidbody:
   m_ObjectHideFlags: 0

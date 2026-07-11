@@ -1,0 +1,60 @@
+﻿using System;
+using Assets.Game.Scripts.Core.Interfaces;
+using Assets.Game.Scripts.Ui;
+using Assets.Scripts.Tools.Base;
+using UnityEngine;
+
+namespace Assets.Game.Scripts.Enemies
+{
+	public class Health : MonoBehaviour, IDamageable
+	{
+		[SerializeField] private Bar _bar;
+		[SerializeField] private ParticleSystem _deathEffect;
+		[SerializeField][Min(1f)] private float _maxHealth = 1f;
+		[SerializeField][Min(0.1f)] private float _deathDelay = 1f;
+
+		private float _currentHealth;
+
+		public event Action Died;
+
+		private void Awake()
+		{
+			_currentHealth = _maxHealth;
+
+			if (_bar != null)
+			{
+				_bar.FillBar(_currentHealth, _maxHealth);
+			}
+		}
+
+		private void OnDestroy()
+		{
+			Died = null;
+		}
+
+		public void TakeDamage(float damage)
+		{
+			damage.ThrowIfNegative();
+
+			_currentHealth = (_currentHealth - damage).ClampMin(0f);
+
+			if (_bar != null)
+			{
+				_bar.FillBar(_currentHealth, _maxHealth);
+			}
+
+			if (_currentHealth > 0f)
+			{
+				return;
+			}
+
+			if (_deathEffect != null)
+			{
+				_deathEffect.Play();
+			}
+
+			Died?.Invoke();
+			Destroy(gameObject, _deathDelay);
+		}
+	}
+}

@@ -15,7 +15,7 @@ namespace Assets.Game.Scripts.Enemies
 
 		private void Die(BuildingNode _)
 		{
-			TakeDamage(0f);
+			TakeDamage(float.MaxValue);
 		}
 
 		private void Cleanup()

@@ -1,0 +1,106 @@
+﻿using Animations;
+using Assets.Game.Scripts.Bullets;
+using Assets.Scripts.Tools.Base;
+using UnityEngine;
+
+namespace Assets.Game.Scripts.Enemies
+{
+	public class Shooter : MonoBehaviour
+	{
+		[SerializeField] private Bullet _bullet;
+		[SerializeField] private Transform _shootPoint;
+		[SerializeField] private ParticleSystem _shootEffect;
+		[SerializeField] private Animator _animator;
+
+		[SerializeField][Min(0.1f)] private float _shootDelay = 0.2f;
+		[SerializeField][Min(0.1f)] private float _burstDelay = 3f;
+		[SerializeField][Min(1)] private int _shootCount = 4;
+		[SerializeField][Min(1)] private int _burstCount = 2;
+
+		private Pool<Bullet> _bulletsPool;
+		private bool _isShooting;
+		private float _nextTimeShoot;
+		private float _nextTimeBurst;
+		private int _currentShootCount;
+		private int _currentBurstCount;
+
+		private Transform _target;
+
+		private void Awake()
+		{
+			_bulletsPool = new(_bullet.Instantiate);
+		}
+
+		private void Update()
+		{
+			if (_isShooting == false || _target == null)
+			{
+				return;
+			}
+
+			if (_currentBurstCount >= _burstCount)
+			{
+				_currentBurstCount = 0;
+				_currentShootCount = 0;
+				_nextTimeBurst = 0f;
+			}
+
+			float time = Time.time;
+
+			if (time < _nextTimeBurst || time < _nextTimeShoot)
+			{
+				return;
+			}
+
+			Shoot();
+			_currentShootCount++;
+
+			if (_currentShootCount < _shootCount)
+			{
+				_nextTimeShoot = time + _shootDelay;
+
+				return;
+			}
+
+			_currentBurstCount++;
+			_currentShootCount = 0;
+			_nextTimeBurst = time + _burstDelay;
+		}
+
+		private void OnDestroy()
+		{
+			_bulletsPool?.Dispose();
+		}
+
+		public void SetTarget(Transform target)
+		{
+			_target = target;
+		}
+
+		public void StartShooting()
+		{
+			_isShooting = true;
+			_animator.SetBool(AnimatorParam.IsShooted.ToString(), true);
+		}
+
+		public void StopShooting()
+		{
+			_isShooting = false;
+			_animator.SetBool(AnimatorParam.IsShooted.ToString(), false);
+		}
+
+		private void Shoot()
+		{
+			_animator.SetTrigger(AnimatorParam.Shoot.ToString());
+			_shootEffect.Play();
+
+			if (_bulletsPool == null || _shootPoint == null || _target == null)
+			{
+				return;
+			}
+
+			Bullet bullet = _bulletsPool.Get(_shootPoint);
+			bullet.Fly(_target.position);
+		}
+	}
+}

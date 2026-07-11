@@ -125,7 +125,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3232716617254278474}
   - component: {fileID: 3169474064893557399}
+  - component: {fileID: 2038507413980987616}
   - component: {fileID: 881415987866527236}
+  - component: {fileID: -2312194075037393783}
   - component: {fileID: 9076924983185086577}
   - component: {fileID: 3886911883097476702}
   - component: {fileID: 3512569797372450869}
@@ -165,17 +167,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbca15c925c436846a645c47a2642baa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _shootEffect: {fileID: 4486780019528408795}
+  _rotator: {fileID: 881415987866527236}
+  _shooter: {fileID: 2038507413980987616}
+  _health: {fileID: -2312194075037393783}
+  <Animator>k__BackingField: {fileID: 1632674083492839356}
+  _buildingNode: {fileID: 0}
+--- !u!114 &2038507413980987616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4138023367297425149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 445992230f1f0cd4198c3f7af4381439, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   _bullet: {fileID: 6660459978370460745, guid: 8deec60ececc913428520b1939f34bf7, type: 3}
   _shootPoint: {fileID: 3991455467061476280}
-  _rotator: {fileID: 881415987866527236}
-  _deathDelay: 1
+  _shootEffect: {fileID: 4486780019528408795}
+  _animator: {fileID: 1632674083492839356}
   _shootDelay: 0.2
   _burstDelay: 3
   _shootCount: 4
   _burstCount: 2
-  <Animator>k__BackingField: {fileID: 1632674083492839356}
-  _buildingNode: {fileID: 0}
 --- !u!114 &881415987866527236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,6 +206,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rotationSpeed: 180
   _angleThreshold: 5
+  _forward: {fileID: 3991455467061476280}
+--- !u!114 &-2312194075037393783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4138023367297425149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f54cd663f86954fbcf1ad5ae2a0a61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bar: {fileID: 0}
+  _deathEffect: {fileID: 0}
+  _maxHealth: 1
+  _deathDelay: 1
 --- !u!54 &9076924983185086577
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -7,22 +7,14 @@ namespace Assets.Game.Scripts.Enemies
 	{
 		[SerializeField] private float _rotationSpeed = 180f;
 		[SerializeField] private float _angleThreshold = 5f;
+		[SerializeField] private Transform _forward;
 
 		private Transform _target;
 		private bool _isRotating;
-		private Vector3 _forwardDirection = Vector3.forward;
 
 		public void RotateTo(Transform target)
 		{
 			_target = target;
-			_forwardDirection = Vector3.forward;
-			_isRotating = true;
-		}
-
-		public void RotateTo(Transform target, Vector3 forwardDirection)
-		{
-			_target = target;
-			_forwardDirection = forwardDirection.normalized;
 			_isRotating = true;
 		}
 
@@ -34,6 +26,7 @@ namespace Assets.Game.Scripts.Enemies
 			}
 
 			Quaternion targetRotation = GetTargetRotation(_target);
+
 			float angle = Quaternion.Angle(transform.rotation, targetRotation);
 
 			if (angle < 0.1f)
@@ -60,50 +53,32 @@ namespace Assets.Game.Scripts.Enemies
 			return angle <= _angleThreshold;
 		}
 
-		public bool IsFacingTarget(Transform target, Vector3 forwardDirection)
-		{
-			target.ThrowIfNull();
-
-			Quaternion targetRotation = GetTargetRotation(target, forwardDirection);
-			float angle = Quaternion.Angle(transform.rotation, targetRotation);
-
-			return angle <= _angleThreshold;
-		}
-
 		private Quaternion GetTargetRotation(Transform target)
 		{
-			Vector3 directionToTarget = (target.position - transform.position).normalized;
+			Vector3 directionToTarget = (target.position - transform.position);
+
 			directionToTarget.y = 0;
+			directionToTarget.Normalize();
 
 			if (directionToTarget.sqrMagnitude < 0.001f)
 			{
 				return transform.rotation;
 			}
 
-			Quaternion fromToRotation = Quaternion.FromToRotation(_forwardDirection, directionToTarget);
-			Quaternion targetRotation = fromToRotation * transform.rotation;
+			Quaternion lookRotation = Quaternion.LookRotation(directionToTarget, Vector3.up);
 
-			Vector3 euler = targetRotation.eulerAngles;
-			euler.x = 0;
-			euler.z = 0;
-
-			return Quaternion.Euler(euler);
-		}
-
-		private Quaternion GetTargetRotation(Transform target, Vector3 forwardDirection)
-		{
-			Vector3 directionToTarget = (target.position - transform.position).normalized;
-			directionToTarget.y = 0;
-
-			if (directionToTarget.sqrMagnitude < 0.001f)
+			if (_forward != null)
 			{
-				return transform.rotation;
+				Vector3 localForwardDirection = _forward.localPosition;
+
+				localForwardDirection.y = 0;
+				localForwardDirection.Normalize();
+
+				Quaternion offsetRotation = Quaternion.FromToRotation(localForwardDirection, Vector3.forward);
+				lookRotation *= offsetRotation;
 			}
 
-			Quaternion fromToRotation = Quaternion.FromToRotation(forwardDirection.normalized, directionToTarget);
-			Quaternion targetRotation = fromToRotation * transform.rotation;
-
-			Vector3 euler = targetRotation.eulerAngles;
+			Vector3 euler = lookRotation.eulerAngles;
 			euler.x = 0;
 			euler.z = 0;
 
