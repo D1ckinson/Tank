@@ -80,18 +80,30 @@ namespace Assets.Game.Scripts.Enemies
 		public void StartShooting()
 		{
 			_isShooting = true;
-			_animator.SetBool(AnimatorParam.IsShooted.ToString(), true);
+
+			if (_animator != null)
+			{
+				_animator.SetBool(AnimatorParam.IsShooted.ToString(), true);
+			}
 		}
 
 		public void StopShooting()
 		{
 			_isShooting = false;
-			_animator.SetBool(AnimatorParam.IsShooted.ToString(), false);
+
+			if (_animator != null)
+			{
+				_animator.SetBool(AnimatorParam.IsShooted.ToString(), false);
+			}
 		}
 
 		private void Shoot()
 		{
-			_animator.SetTrigger(AnimatorParam.Shoot.ToString());
+			if (_animator != null)
+			{
+				_animator.SetTrigger(AnimatorParam.Shoot.ToString());
+			}
+
 			_shootEffect.Play();
 
 			if (_bulletsPool == null || _shootPoint == null || _target == null)
