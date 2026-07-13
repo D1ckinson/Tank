@@ -365,7 +365,7 @@ PrefabInstance:
       addedObject: {fileID: 7379417087152646023}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 411349118769922975, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
-      insertIndex: -1
+      insertIndex: 1
       addedObject: {fileID: 1632674083492839356}
   m_SourcePrefab: {fileID: 100100000, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
 --- !u!1 &1450937159650546508 stripped

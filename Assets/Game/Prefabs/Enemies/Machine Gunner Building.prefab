@@ -168,6 +168,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbca15c925c436846a645c47a2642baa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <MaterialReplacers>k__BackingField:
+  - {fileID: 3298249281035436631}
   _rotator: {fileID: 881415987866527236}
   _shooter: {fileID: 2038507413980987616}
   _health: {fileID: -2312194075037393783}
@@ -222,7 +224,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bar: {fileID: 0}
-  _deathEffect: {fileID: 0}
   _deathReactor: {fileID: 8392619415841111608}
   _maxHealth: 1
   _deathDelay: 1
@@ -966,3 +967,14 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 411349118769963007, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
   m_PrefabInstance: {fileID: 1267662624805425363}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3298249281035436631 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4346563321543987844, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
+  m_PrefabInstance: {fileID: 1267662624805425363}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450937159650546508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b01f208aa0132b419dc5a1a44305509, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -55,7 +55,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f3678baa4b413a438941d3c15b5b941, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <MaterialReplacer>k__BackingField: {fileID: 8605985634674348148}
+  <MaterialReplacers>k__BackingField:
+  - {fileID: 8605985634674348148}
   _shooter: {fileID: 5477596077718850322}
   _mainRotator: {fileID: 8894802753207905783}
   _barrelRotator: {fileID: 103452261087081961}

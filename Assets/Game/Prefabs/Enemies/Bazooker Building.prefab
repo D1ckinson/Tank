@@ -85,6 +85,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbca15c925c436846a645c47a2642baa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <MaterialReplacers>k__BackingField:
+  - {fileID: 3298249281035436631}
   _rotator: {fileID: 4364165689219378456}
   _shooter: {fileID: 8418146291194425407}
   _health: {fileID: 6023982901934680936}
@@ -139,7 +141,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bar: {fileID: 0}
-  _deathEffect: {fileID: 0}
   _deathReactor: {fileID: 2826660886263646237}
   _maxHealth: 1
   _deathDelay: 1
@@ -567,6 +568,22 @@ PrefabInstance:
       propertyPath: _infos.Array.data[2].MaterialInfos.Array.data[1].Material
       value: 
       objectReference: {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
+    - target: {fileID: 4346563321543987844, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
+      propertyPath: _renderersData.Array.data[0].Renderer
+      value: 
+      objectReference: {fileID: 1450937159655759398}
+    - target: {fileID: 4346563321543987844, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
+      propertyPath: _renderersData.Array.data[1].Renderer
+      value: 
+      objectReference: {fileID: 1450937159655759396}
+    - target: {fileID: 4346563321543987844, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
+      propertyPath: _renderersData.Array.data[2].Renderer
+      value: 
+      objectReference: {fileID: 1450937159655759402}
+    - target: {fileID: 4346563321543987844, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
+      propertyPath: _renderersData.Array.data[3].Renderer
+      value: 
+      objectReference: {fileID: 5424174207184415805}
     - target: {fileID: 5972611895160790284, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
       propertyPath: _infos.Array.data[0].MaterialInfos.Array.size
       value: 5
@@ -752,6 +769,37 @@ Transform:
 --- !u!4 &1450937159650709292 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 411349118769963007, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
+  m_PrefabInstance: {fileID: 1267662624805425363}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &1450937159655759396 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 411349118756261623, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
+  m_PrefabInstance: {fileID: 1267662624805425363}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &1450937159655759398 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 411349118756261621, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
+  m_PrefabInstance: {fileID: 1267662624805425363}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &1450937159655759402 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 411349118756261625, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
+  m_PrefabInstance: {fileID: 1267662624805425363}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3298249281035436631 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4346563321543987844, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
+  m_PrefabInstance: {fileID: 1267662624805425363}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450937159650546508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b01f208aa0132b419dc5a1a44305509, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!23 &5424174207184415805 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6544062049851358446, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
   m_PrefabInstance: {fileID: 1267662624805425363}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8352092512819231727

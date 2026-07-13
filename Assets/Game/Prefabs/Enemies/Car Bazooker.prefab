@@ -416,6 +416,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3196610463309455353}
+  - component: {fileID: 8127339615811892785}
   m_Layer: 0
   m_Name: Jeep
   m_TagString: Untagged
@@ -444,6 +445,29 @@ Transform:
   - {fileID: 7948248571815377030}
   m_Father: {fileID: 4330216748063556487}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8127339615811892785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2816848645489100099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b01f208aa0132b419dc5a1a44305509, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _renderersData:
+  - Renderer: {fileID: 3006233461390804745}
+    Replacements:
+    - MaterialIndex: 0
+      Type: 1
+    - MaterialIndex: 1
+      Type: 0
+    - MaterialIndex: 2
+      Type: 0
+    - MaterialIndex: 3
+      Type: 0
 --- !u!1 &3656148261941506998
 GameObject:
   m_ObjectHideFlags: 0
@@ -499,6 +523,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4ca3566333b4914a8bb871200803e2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <MaterialReplacers>k__BackingField:
+  - {fileID: 4042442439245598083}
+  - {fileID: 6579541622053617859}
+  - {fileID: 8127339615811892785}
   _rotator: {fileID: 7268531631638939136}
   _shooter: {fileID: 5371771816241181874}
   _health: {fileID: 1148470296897304597}
@@ -1672,6 +1700,17 @@ Rigidbody:
   m_CorrespondingSourceObject: {fileID: 3915892547706787766, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
   m_PrefabInstance: {fileID: 309547384502591239}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4042442439245598083 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4346563321543987844, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
+  m_PrefabInstance: {fileID: 309547384502591239}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b01f208aa0132b419dc5a1a44305509, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!54 &4989142128613283443 stripped
 Rigidbody:
   m_CorrespondingSourceObject: {fileID: 4717315970912471412, guid: 6810331dcd1ab874297599b0bb26ff31, type: 3}
@@ -2345,6 +2384,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3232716617254278474, guid: 24196c4a6311b9942abb58a53f81d93e, type: 3}
   m_PrefabInstance: {fileID: 8541786985464414868}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6579541622053617859 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3298249281035436631, guid: 24196c4a6311b9942abb58a53f81d93e, type: 3}
+  m_PrefabInstance: {fileID: 8541786985464414868}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b01f208aa0132b419dc5a1a44305509, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!95 &6927356928494075176 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 1632674083492839356, guid: 24196c4a6311b9942abb58a53f81d93e, type: 3}

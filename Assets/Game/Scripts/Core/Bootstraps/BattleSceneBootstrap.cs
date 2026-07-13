@@ -65,9 +65,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				enemy.Init(_tank);
 				enemy.Died += IncreaseEnemyCounter;
 
-				if (enemy.MaterialReplacer != null)
+				MaterialReplacer[] materialReplacers = enemy.MaterialReplacers;
+
+				if (materialReplacers != null && materialReplacers.Length > 0)
 				{
-					enemy.MaterialReplacer.ApplyMaterials(enemyMainMaterial, enemyAdditionalMaterial);
+					materialReplacers.ForEach(replacer => replacer.ApplyMaterials(enemyMainMaterial, enemyAdditionalMaterial));
 				}
 			}
 

@@ -1241,6 +1241,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 411349118769963007}
+  - component: {fileID: 4346563321543987844}
   m_Layer: 0
   m_Name: Character Enemy
   m_TagString: Untagged
@@ -1268,6 +1269,51 @@ Transform:
   - {fileID: 411349118769962985}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4346563321543987844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411349118769922975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b01f208aa0132b419dc5a1a44305509, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _renderersData:
+  - Renderer: {fileID: 411349118756261621}
+    Replacements:
+    - MaterialIndex: 0
+      Type: 1
+    - MaterialIndex: 1
+      Type: 2
+    - MaterialIndex: 2
+      Type: 2
+    - MaterialIndex: 3
+      Type: 2
+  - Renderer: {fileID: 411349118756261623}
+    Replacements:
+    - MaterialIndex: 0
+      Type: 1
+    - MaterialIndex: 1
+      Type: 1
+    - MaterialIndex: 2
+      Type: 1
+    - MaterialIndex: 3
+      Type: 1
+    - MaterialIndex: 4
+      Type: 1
+  - Renderer: {fileID: 411349118756261625}
+    Replacements:
+    - MaterialIndex: 0
+      Type: 2
+    - MaterialIndex: 1
+      Type: 2
+  - Renderer: {fileID: 6544062049851358446}
+    Replacements:
+    - MaterialIndex: 0
+      Type: 2
 --- !u!1 &411349118769922993
 GameObject:
   m_ObjectHideFlags: 0
