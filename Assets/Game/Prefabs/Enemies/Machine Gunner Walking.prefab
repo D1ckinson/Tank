@@ -128,6 +128,7 @@ GameObject:
   - component: {fileID: 1785571474674588859}
   - component: {fileID: 6148370756261940904}
   - component: {fileID: 255980187090470637}
+  - component: {fileID: 9163657620375157915}
   - component: {fileID: 9076924983185086577}
   - component: {fileID: 3886911883097476702}
   - component: {fileID: 1078710531705503847}
@@ -224,8 +225,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _bar: {fileID: 0}
   _deathEffect: {fileID: 0}
+  _deathReactor: {fileID: 9163657620375157915}
   _maxHealth: 1
   _deathDelay: 1
+--- !u!114 &9163657620375157915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4138023367297425149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11370499f2392a041b2c86198003f983, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rigidbodiesToActivate:
+  - {fileID: 7026685171338427835}
+  _rigidbodiesToLaunch:
+  - {fileID: 9076924983185086577}
+  _renderersToDarken: []
+  _deathEffect: {fileID: 0}
+  _launchForce: 5
+  _darknessFactor: 0.5
 --- !u!54 &9076924983185086577
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -532,7 +554,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.91, y: 0.72, z: 0.31}
   m_Center: {x: 0.24, y: 0.2, z: 0.11}

@@ -9,7 +9,8 @@ namespace Assets.Game.Scripts.Enemies
 	public class Health : MonoBehaviour, IDamageable
 	{
 		[SerializeField] private Bar _bar;
-		[SerializeField] private ParticleSystem _deathEffect;
+		[SerializeField] private DeathReactor _deathReactor;
+
 		[SerializeField][Min(1f)] private float _maxHealth = 1f;
 		[SerializeField][Min(0.1f)] private float _deathDelay = 1f;
 
@@ -48,12 +49,13 @@ namespace Assets.Game.Scripts.Enemies
 				return;
 			}
 
-			if (_deathEffect != null)
+			Died?.Invoke();
+
+			if (_deathReactor != null)
 			{
-				_deathEffect.Play();
+				_deathReactor.React();
 			}
 
-			Died?.Invoke();
 			Destroy(gameObject, _deathDelay);
 		}
 	}

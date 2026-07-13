@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5477596077718850322}
   - component: {fileID: 5188990976757035373}
   - component: {fileID: 8894802753207905783}
+  - component: {fileID: 4820518362619017795}
   - component: {fileID: 331916137512879115}
   - component: {fileID: 2018741236011736606}
   - component: {fileID: 6887964861491917469}
@@ -95,7 +96,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bar: {fileID: 7144363162052690081}
-  _deathEffect: {fileID: 950520450131984607}
+  _deathReactor: {fileID: 4820518362619017795}
   _maxHealth: 10
   _deathDelay: 1
 --- !u!114 &8894802753207905783
@@ -113,6 +114,29 @@ MonoBehaviour:
   _rotationSpeed: 90
   _angleThreshold: 5
   _forward: {fileID: 0}
+--- !u!114 &4820518362619017795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146128696800333351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11370499f2392a041b2c86198003f983, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rigidbodiesToActivate:
+  - {fileID: 1794233925421633149}
+  - {fileID: 2478712605882068146}
+  _rigidbodiesToLaunch:
+  - {fileID: 1794233925421633149}
+  _renderersToDarken:
+  - {fileID: 6926532637794231631}
+  - {fileID: 328885646211713662}
+  _deathEffect: {fileID: 950520450131984607}
+  _launchForce: 5
+  _darknessFactor: 0.5
 --- !u!65 &331916137512879115
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -723,7 +747,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8372887211058736005}
   serializedVersion: 4
-  m_Mass: 35
+  m_Mass: 5
   m_Drag: 1
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
