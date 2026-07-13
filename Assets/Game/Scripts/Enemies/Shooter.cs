@@ -10,6 +10,7 @@ namespace Assets.Game.Scripts.Enemies
 		[SerializeField] private Bullet _bullet;
 		[SerializeField] private Transform _shootPoint;
 		[SerializeField] private ParticleSystem _shootEffect;
+		[SerializeField] private Rotator _rotator;
 		[SerializeField] private Animator _animator;
 
 		[SerializeField][Min(0.1f)] private float _shootDelay = 0.2f;
@@ -18,13 +19,14 @@ namespace Assets.Game.Scripts.Enemies
 		[SerializeField][Min(1)] private int _burstCount = 2;
 
 		private Pool<Bullet> _bulletsPool;
-		private bool _isShooting;
 		private float _nextTimeShoot;
 		private float _nextTimeBurst;
 		private int _currentShootCount;
 		private int _currentBurstCount;
 
 		private Transform _target;
+
+		public bool IsShooting { get; private set; }
 
 		private void Awake()
 		{
@@ -33,8 +35,15 @@ namespace Assets.Game.Scripts.Enemies
 
 		private void Update()
 		{
-			if (_isShooting == false || _target == null)
+			if (IsShooting == false || _target == null)
 			{
+				return;
+			}
+
+			if (_rotator.IsFacingTarget(_target) == false)
+			{
+				_rotator.RotateTo(_target);
+
 				return;
 			}
 
@@ -79,7 +88,7 @@ namespace Assets.Game.Scripts.Enemies
 
 		public void StartShooting()
 		{
-			_isShooting = true;
+			IsShooting = true;
 
 			if (_animator != null)
 			{
@@ -89,7 +98,7 @@ namespace Assets.Game.Scripts.Enemies
 
 		public void StopShooting()
 		{
-			_isShooting = false;
+			IsShooting = false;
 
 			if (_animator != null)
 			{

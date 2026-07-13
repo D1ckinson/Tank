@@ -10,8 +10,6 @@ namespace Assets.Game.Scripts.Enemies
 
 		[field: SerializeField] public Animator Animator { get; private set; }
 
-		private bool _isShooting;
-
 		private void Awake()
 		{
 			OnAwake();
@@ -24,29 +22,15 @@ namespace Assets.Game.Scripts.Enemies
 
 		private void Update()
 		{
-			if (_isShooting == false)
+			if (_shooter.IsShooting == false)
 			{
 				OnIdle();
-
-				return;
-			}
-
-			_rotator.RotateTo(TankPosition);
-
-			if (_rotator.IsFacingTarget(TankPosition))
-			{
-				_shooter.StartShooting();
-			}
-			else
-			{
-				_shooter.StopShooting();
 			}
 		}
 
 		public sealed override void StopShooting()
 		{
 			_shooter.StopShooting();
-			_isShooting = false;
 		}
 
 		protected void TakeDamage(float damage)
@@ -57,7 +41,7 @@ namespace Assets.Game.Scripts.Enemies
 		protected sealed override void OnTankFire()
 		{
 			_shooter.SetTarget(TankPosition);
-			_isShooting = true;
+			_shooter.StartShooting();
 		}
 
 		protected virtual void OnAwake()

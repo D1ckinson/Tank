@@ -19,7 +19,6 @@ namespace Assets.Game.Scripts.Enemies
 		private float _nextTimeMove;
 		private float _sqrStopDistance;
 
-		private bool _isShooting;
 		private bool _isMoving = true;
 
 		private void Awake()
@@ -43,37 +42,19 @@ namespace Assets.Game.Scripts.Enemies
 			if (_isMoving)
 			{
 				Move();
-
-				return;
-			}
-
-			if (_isShooting == false)
-			{
-				return;
-			}
-
-			_barrelRotator.RotateTo(TankPosition);
-
-			if (_barrelRotator.IsFacingTarget(TankPosition))
-			{
-				_shooter.StartShooting();
-			}
-			else
-			{
-				_shooter.StopShooting();
 			}
 		}
 
 		public override void StopShooting()
 		{
-			_isShooting = false;
+			_shooter.StopShooting();
 		}
 
 		protected override void OnTankFire()
 		{
 			_shooter.SetTarget(TankPosition);
+			_shooter.StartShooting();
 
-			_isShooting = true;
 			_isMoving = false;
 		}
 
@@ -112,7 +93,8 @@ namespace Assets.Game.Scripts.Enemies
 
 		private void OnDie()
 		{
-			_isShooting = false;
+			_shooter.StopShooting();
+			CallDied();
 		}
 	}
 }

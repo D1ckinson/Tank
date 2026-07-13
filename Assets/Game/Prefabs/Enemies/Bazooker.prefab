@@ -103,6 +103,7 @@ MonoBehaviour:
   _bullet: {fileID: 5511895486600807403, guid: 0cfbf5b5ef2933344abadfc3b5923845, type: 3}
   _shootPoint: {fileID: 3991455467061476280}
   _shootEffect: {fileID: 267801265710518708}
+  _rotator: {fileID: 5818925373232758520}
   _animator: {fileID: 1632674083492839356}
   _shootDelay: 4
   _burstDelay: 4
