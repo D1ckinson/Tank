@@ -36,6 +36,20 @@ MonoBehaviour:
       Value: {fileID: 21300000, guid: 50552e87619e40746a3c75905587cf4f, type: 3}
     - Key: 3
       Value: {fileID: 21300000, guid: 49f04b64d7c1f1246a5a1722be57f98a, type: 3}
+  _enemyMaterials:
+    _serializedList:
+    - Key: 1
+      Value:
+      - {fileID: 2100000, guid: 15caf34f90b885b49b5dd24c8ab94434, type: 2}
+      - {fileID: 2100000, guid: 4943d175787dd4249bc1fc84ff85daab, type: 2}
+    - Key: 2
+      Value:
+      - {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
+      - {fileID: 2100000, guid: b941861938cf23f42af9fef51ddfa9e6, type: 2}
+    - Key: 3
+      Value:
+      - {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
+      - {fileID: 2100000, guid: baad19ee10c55d5468ccb5c4733be7a6, type: 2}
   _levelParameterIcons:
     _serializedList:
     - Key: 1

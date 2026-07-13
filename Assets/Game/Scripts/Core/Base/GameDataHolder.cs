@@ -54,6 +54,7 @@ namespace Assets.Game.Scripts.Core.Base
 			public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => GameConfig.LevelParameterIcons;
 			public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => GameConfig.LevelStatusIcons;
 			public IReadOnlyDictionary<Biome, Sprite> BiomeIcons => GameConfig.BiomeIcons;
+			public Material[] EnemyMaterials => GameConfig.EnemyMaterials[CurrentBiome].ToArray();
 
 			public GameData(IGameConfig gameConfig, IUiConfig uiConfig)
 			{

@@ -23,5 +23,6 @@ namespace Assets.Game.Scripts.Core.Interfaces
 		public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons { get; }
 		public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons { get; }
 		public IReadOnlyDictionary<Icon, Sprite> Icons { get; }
+		public IReadOnlyDictionary<Biome, Material[]> EnemyMaterials { get; }
 	}
 }

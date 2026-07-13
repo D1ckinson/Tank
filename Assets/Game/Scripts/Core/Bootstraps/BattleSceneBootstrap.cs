@@ -57,11 +57,18 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_gameData.InputReader.Enable();
 
 			Enemy[] enemies = _levelEnvironment.Enemies;
+			Material enemyMainMaterial = _gameData.EnemyMaterials[0];
+			Material enemyAdditionalMaterial = _gameData.EnemyMaterials[1];
 
 			foreach (Enemy enemy in enemies)
 			{
 				enemy.Init(_tank);
 				enemy.Died += IncreaseEnemyCounter;
+
+				if (enemy.MaterialReplacer != null)
+				{
+					enemy.MaterialReplacer.ApplyMaterials(enemyMainMaterial, enemyAdditionalMaterial);
+				}
 			}
 
 			CreateUi();

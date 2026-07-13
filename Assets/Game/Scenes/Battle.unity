@@ -230,6 +230,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b323f859c0b23746a0208fb9ca23918, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  asd: {fileID: 2100000, guid: 4d366e93d4e86454ea6879d0456415f7, type: 2}
+  asd1: {fileID: 2100000, guid: b941861938cf23f42af9fef51ddfa9e6, type: 2}
 --- !u!4 &559532757
 Transform:
   m_ObjectHideFlags: 0

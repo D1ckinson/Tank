@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5188990976757035373}
   - component: {fileID: 8894802753207905783}
   - component: {fileID: 4820518362619017795}
+  - component: {fileID: 8605985634674348148}
   - component: {fileID: 331916137512879115}
   - component: {fileID: 2018741236011736606}
   - component: {fileID: 6887964861491917469}
@@ -54,6 +55,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f3678baa4b413a438941d3c15b5b941, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <MaterialReplacer>k__BackingField: {fileID: 8605985634674348148}
   _shooter: {fileID: 5477596077718850322}
   _mainRotator: {fileID: 8894802753207905783}
   _barrelRotator: {fileID: 103452261087081961}
@@ -137,6 +139,43 @@ MonoBehaviour:
   _deathEffect: {fileID: 950520450131984607}
   _launchForce: 5
   _darknessFactor: 0.5
+--- !u!114 &8605985634674348148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146128696800333351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b01f208aa0132b419dc5a1a44305509, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _renderersData:
+  - Renderer: {fileID: 6926532637794231631}
+    Replacements:
+    - MaterialIndex: 0
+      Type: 1
+  - Renderer: {fileID: 124982103826008955}
+    Replacements:
+    - MaterialIndex: 0
+      Type: 0
+    - MaterialIndex: 1
+      Type: 1
+    - MaterialIndex: 2
+      Type: 0
+    - MaterialIndex: 3
+      Type: 0
+    - MaterialIndex: 4
+      Type: 0
+    - MaterialIndex: 5
+      Type: 0
+  - Renderer: {fileID: 328885646211713662}
+    Replacements:
+    - MaterialIndex: 0
+      Type: 1
+    - MaterialIndex: 1
+      Type: 0
 --- !u!65 &331916137512879115
 BoxCollider:
   m_ObjectHideFlags: 0

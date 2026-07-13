@@ -11,6 +11,8 @@ namespace Assets.Game.Scripts.Enemies
 
 		private Tank _tank;
 
+		[field: SerializeField] public MaterialReplacer MaterialReplacer { get; private set; }
+
 		public Transform TankPosition => _tank == null ? transform : _tank.transform;
 
 		public event Action<Enemy> Died;
