@@ -1,0 +1,79 @@
+﻿using System;
+using Assets.Scripts.Tools.Base;
+using UnityEngine;
+
+namespace Assets.Game.Scripts.Movements
+{
+	public abstract class Movement : MonoBehaviour
+	{
+		[Header("Base Settings")]
+		[SerializeField] private float _stopDistance = 0.5f;
+		[SerializeField] private bool _isMovingFromStart = true;
+
+		public event Action StartedMoving;
+		public event Action StoppedMoving;
+		public event Action ArrivedAtTarget;
+
+		[field: SerializeField] public float MoveSpeed { get; private set; } = 3f;
+
+		public bool IsMoving { get; private set; }
+		public Vector3 MoveDirection { get; private set; }
+		public bool HasArrived { get; private set; }
+		public float SqrStopDistance { get; private set; }
+
+		private void Awake()
+		{
+			SqrStopDistance = _stopDistance.Sqr();
+
+			OnAwake();
+
+			if (_isMovingFromStart)
+			{
+				StartMoving();
+			}
+		}
+
+		public void StartMoving()
+		{
+			if (IsMoving)
+			{
+				return;
+			}
+
+			IsMoving = true;
+			HasArrived = false;
+			StartedMoving?.Invoke();
+		}
+
+		public void StopMoving()
+		{
+			if (IsMoving == false)
+			{
+				return;
+			}
+
+			IsMoving = false;
+			StoppedMoving?.Invoke();
+		}
+
+		protected void OnArrived()
+		{
+			HasArrived = true;
+			ArrivedAtTarget?.Invoke();
+		}
+
+		protected void SetMoveDirection(Vector3 direction)
+		{
+			MoveDirection = direction;
+		}
+
+		protected void SetHasArrived(bool hasArrived)
+		{
+			HasArrived = hasArrived;
+		}
+
+		protected virtual void OnAwake()
+		{
+		}
+	}
+}

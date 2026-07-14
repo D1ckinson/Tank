@@ -55,7 +55,7 @@ namespace Assets.Game.Scripts.Enemies
 
 		private Quaternion GetTargetRotation(Transform target)
 		{
-			Vector3 directionToTarget = (target.position - transform.position);
+			Vector3 directionToTarget = transform.DirectionTo(target);
 
 			directionToTarget.y = 0;
 			directionToTarget.Normalize();

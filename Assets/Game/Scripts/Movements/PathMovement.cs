@@ -1,0 +1,69 @@
+﻿using Assets.Game.Scripts.Enemies;
+using Assets.Scripts.Tools.Base;
+using UnityEngine;
+
+namespace Assets.Game.Scripts.Movements
+{
+	public class PathMovement : Movement
+	{
+		[Header("Path Settings")]
+		[SerializeField] private bool _rotateFullToMove = false;
+		[SerializeField] private Transform[] _pathPoints;
+		[SerializeField] private Rotator _rotator;
+		[SerializeField][Min(0f)] private float _stopDelay = 2f;
+
+		private int _currentIndex = -1;
+		private float _stopTimer;
+		private Transform _target;
+
+		private void Update()
+		{
+			if (IsMoving == false ||
+				_stopTimer > 0f ||
+				_pathPoints == null ||
+				_pathPoints.Length == 0)
+			{
+				_stopTimer -= Time.deltaTime;
+
+				return;
+			}
+
+			if (transform.SqrDistanceTo(_target) <= SqrStopDistance)
+			{
+				transform.SetPosition(_target);
+				MoveToNextPoint();
+				_stopTimer = _stopDelay;
+
+				return;
+			}
+
+			if (_rotateFullToMove && _rotator.IsFacingTarget(_target) == false)
+			{
+				return;
+			}
+
+			transform.position += MoveSpeed * Time.deltaTime * MoveDirection;
+		}
+
+		protected override void OnAwake()
+		{
+			if (_pathPoints == null || _pathPoints.Length == 0)
+			{
+				return;
+			}
+
+			MoveToNextPoint();
+		}
+
+		private void MoveToNextPoint()
+		{
+			_currentIndex++;
+			_target = _pathPoints.GetCyclic(_currentIndex);
+
+			Vector3 direction = transform.DirectionTo(_target);
+
+			SetMoveDirection(direction.normalized);
+			_rotator.RotateTo(_target);
+		}
+	}
+}
