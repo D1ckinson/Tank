@@ -1,4 +1,5 @@
-﻿using Animations;
+﻿using System;
+using Animations;
 using Assets.Game.Scripts.Bullets;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
@@ -26,6 +27,8 @@ namespace Assets.Game.Scripts.Enemies
 
 		private Transform _target;
 
+		public event Action<Shooter> BurstEnd;
+
 		public bool IsShooting { get; private set; }
 
 		private void Awake()
@@ -40,7 +43,7 @@ namespace Assets.Game.Scripts.Enemies
 				return;
 			}
 
-			if (_rotator.IsFacingTarget(_target) == false)
+			if (_rotator != null && _rotator.IsFacingTarget(_target) == false)
 			{
 				_rotator.RotateTo(_target);
 
@@ -74,11 +77,13 @@ namespace Assets.Game.Scripts.Enemies
 			_currentBurstCount++;
 			_currentShootCount = 0;
 			_nextTimeBurst = time + _burstDelay;
+			BurstEnd?.Invoke(this);
 		}
 
 		private void OnDestroy()
 		{
 			_bulletsPool?.Dispose();
+			BurstEnd = null;
 		}
 
 		public void SetTarget(Transform target)

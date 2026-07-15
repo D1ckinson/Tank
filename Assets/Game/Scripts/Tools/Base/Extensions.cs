@@ -77,7 +77,10 @@ namespace Assets.Scripts.Tools.Base
 		{
 			foreach (T item in collection)
 			{
-				action?.Invoke(item);
+				if (item != null)
+				{
+					action?.Invoke(item);
+				}
 			}
 		}
 

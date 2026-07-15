@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Movements
 {
-	public abstract class SplineMovement : Movement
+	public class SplineMovement : Movement
 	{
 		[field: Header("Spline Settings")]
 		[field: SerializeField] public Spline Spline { get; private set; }
@@ -94,7 +94,7 @@ namespace Assets.Game.Scripts.Movements
 		{
 		}
 
-		protected override void OnAwake()
+		protected override void OnStart()
 		{
 			NodeLastIndex = Spline.nodes.Count - 1;
 			ApplySplinePosition();

@@ -45,7 +45,7 @@ namespace Assets.Game.Scripts.Movements
 			transform.position += MoveSpeed * Time.deltaTime * MoveDirection;
 		}
 
-		protected override void OnAwake()
+		protected override void OnStart()
 		{
 			if (_pathPoints == null || _pathPoints.Length == 0)
 			{

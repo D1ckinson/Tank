@@ -1151,15 +1151,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 2143177770}
+    m_TransformParent: {fileID: 1246613901}
     m_Modifications:
     - target: {fileID: 5734879020999951373, guid: a88f340caf4d3cc4bb4e25da24ec4941, type: 3}
       propertyPath: m_Name
       value: Helicopter
       objectReference: {fileID: 0}
+    - target: {fileID: 6304365853876099437, guid: a88f340caf4d3cc4bb4e25da24ec4941, type: 3}
+      propertyPath: <Spline>k__BackingField
+      value: 
+      objectReference: {fileID: 406446930}
     - target: {fileID: 6340495737804767196, guid: a88f340caf4d3cc4bb4e25da24ec4941, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.67287445
+      value: -25.27
       objectReference: {fileID: 0}
     - target: {fileID: 6340495737804767196, guid: a88f340caf4d3cc4bb4e25da24ec4941, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1167,7 +1171,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6340495737804767196, guid: a88f340caf4d3cc4bb4e25da24ec4941, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 22.081017
+      value: 20.91
       objectReference: {fileID: 0}
     - target: {fileID: 6340495737804767196, guid: a88f340caf4d3cc4bb4e25da24ec4941, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2344,6 +2348,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2143177770}
     m_Modifications:
+    - target: {fileID: 3472693979825992450, guid: 15f2faf5b2768dd4f8c2dcd6d3899f32, type: 3}
+      propertyPath: <Spline>k__BackingField
+      value: 
+      objectReference: {fileID: 406446930}
     - target: {fileID: 3656148261941506998, guid: 15f2faf5b2768dd4f8c2dcd6d3899f32, type: 3}
       propertyPath: m_Name
       value: Car Machine Gunner
@@ -2474,7 +2482,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 2143177770}
+    m_TransformParent: {fileID: 1246613901}
     m_Modifications:
     - target: {fileID: 146128696800333351, guid: f6aafd4599fb0e845b467fb9aed10680, type: 3}
       propertyPath: m_Name
@@ -2482,7 +2490,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4962206940843564159, guid: f6aafd4599fb0e845b467fb9aed10680, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.1
+      value: -9.099998
       objectReference: {fileID: 0}
     - target: {fileID: 4962206940843564159, guid: f6aafd4599fb0e845b467fb9aed10680, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3202,18 +3210,19 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 851777916}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ebe3cc8e78a17f647b0449dc45f390e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _stopDistance: 0.5
   _isMovingFromStart: 1
+  _animator: {fileID: 0}
   <MoveSpeed>k__BackingField: 1
-  _spline: {fileID: 406446930}
-  _nodeStopTime: 1
-  _minSpeed: 0.1
-  _slowdownRange: 0.3
+  <Spline>k__BackingField: {fileID: 406446930}
+  <NodeStopTime>k__BackingField: 1
+  <MinSpeed>k__BackingField: 1
+  <SlowdownRange>k__BackingField: 0.3
   _hoverAmplitude: 0.3
   _hoverFrequency: 1.5
   _arrivalWobble: 0.2
@@ -3234,11 +3243,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _stopDistance: 0.5
   _isMovingFromStart: 1
+  _animator: {fileID: 0}
   <MoveSpeed>k__BackingField: 1
-  _spline: {fileID: 406446930}
-  _nodeStopTime: 1
-  _minSpeed: 0.1
-  _slowdownRange: 0.4
+  <Spline>k__BackingField: {fileID: 406446930}
+  <NodeStopTime>k__BackingField: 1
+  <MinSpeed>k__BackingField: 1
+  <SlowdownRange>k__BackingField: 0.3
   _rotationSpeed: 180
 --- !u!1 &858172275
 GameObject:
@@ -4802,6 +4812,8 @@ Transform:
   - {fileID: 1299345066}
   - {fileID: 406964574}
   - {fileID: 2039560649}
+  - {fileID: 2060102794}
+  - {fileID: 1785863490}
   m_Father: {fileID: 2143177770}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1259849133
@@ -5938,6 +5950,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7925736753524014619, guid: d19153d633c4ae342bec0a756e399a52, type: 3}
+      propertyPath: <Spline>k__BackingField
+      value: 
+      objectReference: {fileID: 406446930}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7725,8 +7741,6 @@ Transform:
   - {fileID: 1764729283}
   - {fileID: 810635174}
   - {fileID: 1211460698}
-  - {fileID: 2060102794}
-  - {fileID: 1785863490}
   - {fileID: 1246613901}
   - {fileID: 147937701}
   m_Father: {fileID: 0}
@@ -7744,6 +7758,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _neighbors: []
+  _destroyDelay: 5
   _isGrounded: 0
 --- !u!1 &2145764015
 GameObject:

@@ -8,6 +8,7 @@ namespace Assets.Game.Scripts.BuildingDestruction
 	public class BuildingNode : MonoBehaviour, IDamageable
 	{
 		[SerializeField] private List<BuildingNode> _neighbors = new();
+		[SerializeField][Min(0.1f)] private float _destroyDelay = 5f;
 		[SerializeField] private bool _isGrounded = false;
 
 		public event Action<BuildingNode> OnNodeDestroyed;
@@ -161,7 +162,7 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			}
 
 			transform.SetParent(null);
-			Destroy(gameObject, 5f);
+			Destroy(gameObject, _destroyDelay);
 		}
 
 		private void SubscribeToNeighbors()

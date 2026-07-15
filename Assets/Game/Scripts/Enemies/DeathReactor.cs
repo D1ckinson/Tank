@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Assets.Game.Scripts.Movements;
+using UnityEngine;
 
 namespace Assets.Game.Scripts.Enemies
 {
@@ -8,6 +9,7 @@ namespace Assets.Game.Scripts.Enemies
 		[SerializeField] private Rigidbody[] _rigidbodiesToLaunch;
 		[SerializeField] private Renderer[] _renderersToDarken;
 		[SerializeField] private ParticleSystem _deathEffect;
+		[SerializeField] private Movement _movement;
 
 		[SerializeField][Min(0f)] private float _launchForce = 5f;
 		[SerializeField][Range(0f, 1f)] private float _darknessFactor = 0.5f;
@@ -58,6 +60,11 @@ namespace Assets.Game.Scripts.Enemies
 			if (_deathEffect != null)
 			{
 				_deathEffect.Play();
+			}
+
+			if (_movement != null)
+			{
+				_movement.StopMoving();
 			}
 		}
 	}

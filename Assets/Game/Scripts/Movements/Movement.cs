@@ -1,4 +1,5 @@
 ﻿using System;
+using Animations;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -9,6 +10,7 @@ namespace Assets.Game.Scripts.Movements
 		[Header("Base Settings")]
 		[SerializeField] private float _stopDistance = 0.5f;
 		[SerializeField] private bool _isMovingFromStart = true;
+		[SerializeField] private Animator _animator;
 
 		public event Action StartedMoving;
 		public event Action StoppedMoving;
@@ -21,11 +23,11 @@ namespace Assets.Game.Scripts.Movements
 		public bool HasArrived { get; private set; }
 		public float SqrStopDistance { get; private set; }
 
-		private void Awake()
+		private void Start()
 		{
 			SqrStopDistance = _stopDistance.Sqr();
 
-			OnAwake();
+			OnStart();
 
 			if (_isMovingFromStart)
 			{
@@ -43,6 +45,11 @@ namespace Assets.Game.Scripts.Movements
 			IsMoving = true;
 			HasArrived = false;
 			StartedMoving?.Invoke();
+
+			if (_animator != null)
+			{
+				_animator.SetBool(AnimatorParam.IsWalked.ToString(), true);
+			}
 		}
 
 		public void StopMoving()
@@ -54,12 +61,22 @@ namespace Assets.Game.Scripts.Movements
 
 			IsMoving = false;
 			StoppedMoving?.Invoke();
+
+			if (_animator != null)
+			{
+				_animator.SetBool(AnimatorParam.IsWalked.ToString(), false);
+			}
 		}
 
 		protected void OnArrived()
 		{
 			HasArrived = true;
 			ArrivedAtTarget?.Invoke();
+
+			if (_animator != null)
+			{
+				_animator.SetBool(AnimatorParam.IsWalked.ToString(), false);
+			}
 		}
 
 		protected void SetMoveDirection(Vector3 direction)
@@ -70,9 +87,14 @@ namespace Assets.Game.Scripts.Movements
 		protected void SetHasArrived(bool hasArrived)
 		{
 			HasArrived = hasArrived;
+
+			if (_animator != null)
+			{
+				_animator.SetBool(AnimatorParam.IsWalked.ToString(), HasArrived);
+			}
 		}
 
-		protected virtual void OnAwake()
+		protected virtual void OnStart()
 		{
 		}
 	}

@@ -27,9 +27,9 @@ namespace Assets.Game.Scripts.Movements
 			}
 		}
 
-		protected override void OnAwake()
+		protected override void OnStart()
 		{
-			base.OnAwake();
+			base.OnStart();
 
 			_wobbleOffsetX = Random.Range(0f, Mathf.PI * 2f);
 			_wobbleOffsetZ = Random.Range(0f, Mathf.PI * 2f);

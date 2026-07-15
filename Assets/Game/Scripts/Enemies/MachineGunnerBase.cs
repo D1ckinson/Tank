@@ -38,7 +38,7 @@ namespace Assets.Game.Scripts.Enemies
 			_health.TakeDamage(damage);
 		}
 
-		protected sealed override void OnTankFire()
+		protected override void OnTankFire()
 		{
 			_shooter.SetTarget(TankPosition);
 			_shooter.StartShooting();

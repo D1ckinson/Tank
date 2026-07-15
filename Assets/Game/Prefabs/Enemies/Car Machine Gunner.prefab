@@ -481,6 +481,7 @@ GameObject:
   - component: {fileID: 6037859668128216321}
   - component: {fileID: 4235623440314771166}
   - component: {fileID: 4330063373567864655}
+  - component: {fileID: 3472693979825992450}
   - component: {fileID: 4395205693717205227}
   - component: {fileID: 6900238832428000257}
   - component: {fileID: 3026841493665488041}
@@ -531,6 +532,7 @@ MonoBehaviour:
   _shooter: {fileID: 6037859668128216321}
   _health: {fileID: 4235623440314771166}
   <Animator>k__BackingField: {fileID: 3456204791740278915}
+  _movement: {fileID: 3472693979825992450}
 --- !u!114 &6037859668128216321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -610,8 +612,29 @@ MonoBehaviour:
   _renderersToDarken:
   - {fileID: 3006233461390804745}
   _deathEffect: {fileID: 6587384309871824852}
+  _movement: {fileID: 3472693979825992450}
   _launchForce: 5
   _darknessFactor: 0.5
+--- !u!114 &3472693979825992450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3656148261941506998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da25b369c0161d14b90df0793c46f2e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _stopDistance: 0.5
+  _isMovingFromStart: 1
+  _animator: {fileID: 0}
+  <MoveSpeed>k__BackingField: 1
+  <Spline>k__BackingField: {fileID: 0}
+  <NodeStopTime>k__BackingField: 0
+  <MinSpeed>k__BackingField: 1
+  <SlowdownRange>k__BackingField: 0
 --- !u!54 &4395205693717205227
 Rigidbody:
   m_ObjectHideFlags: 0

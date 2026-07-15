@@ -57,7 +57,7 @@ namespace Assets.Game.Scripts.Movements
 			}
 		}
 
-		protected override void OnAwake()
+		protected override void OnStart()
 		{
 			_origin = transform.position;
 

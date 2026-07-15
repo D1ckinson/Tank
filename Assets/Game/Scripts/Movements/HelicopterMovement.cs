@@ -1,4 +1,5 @@
-﻿using SplineMesh;
+﻿using System;
+using SplineMesh;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Movements
@@ -7,6 +8,13 @@ namespace Assets.Game.Scripts.Movements
 	{
 		[Header("Helicopter Specific")]
 		[SerializeField] private float _rotationSpeed = 180f;
+
+		public event Action StoppedAtNode;
+
+		private void OnDestroy()
+		{
+			StoppedAtNode = null;
+		}
 
 		protected override void ApplySplinePosition()
 		{
@@ -28,6 +36,11 @@ namespace Assets.Game.Scripts.Movements
 				targetRotation,
 				_rotationSpeed * Time.deltaTime
 			);
+		}
+
+		protected override void OnStoppedAtNode()
+		{
+			StoppedAtNode?.Invoke();
 		}
 	}
 }
