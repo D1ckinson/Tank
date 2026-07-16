@@ -373,7 +373,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _rotateDirection: {x: 1, y: 0, z: 0}
-  _rotationSpeed: 90
+  _rotationSpeed: 800
 --- !u!1 &5734879020999951373
 GameObject:
   m_ObjectHideFlags: 0
@@ -431,7 +431,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <MaterialReplacers>k__BackingField:
-  - {fileID: 0}
+  - {fileID: 6815333361193798897}
   _movement: {fileID: 6304365853876099437}
   _shooters:
   - {fileID: 169582976323185246}
@@ -514,11 +514,11 @@ MonoBehaviour:
   _stopDistance: 0.5
   _isMovingFromStart: 1
   _animator: {fileID: 0}
-  <MoveSpeed>k__BackingField: 3
+  <MoveSpeed>k__BackingField: 1.2
   <Spline>k__BackingField: {fileID: 0}
   <NodeStopTime>k__BackingField: 1
-  <MinSpeed>k__BackingField: 0.1
-  <SlowdownRange>k__BackingField: 0.3
+  <MinSpeed>k__BackingField: 0.6
+  <SlowdownRange>k__BackingField: 0.15
   _rotationSpeed: 180
 --- !u!114 &2772564498394873971
 MonoBehaviour:
@@ -1189,7 +1189,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _rotateDirection: {x: 0, y: 0, z: 1}
-  _rotationSpeed: 90
+  _rotationSpeed: 800
 --- !u!1 &8177949120344297666
 GameObject:
   m_ObjectHideFlags: 0

@@ -2823,55 +2823,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6799072005243571994, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8630633081949569257}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
 --- !u!4 &3758851049903010442 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4380270527718431856, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
   m_PrefabInstance: {fileID: 640575246739943162}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &6248991032270070240 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6799072005243571994, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
-  m_PrefabInstance: {fileID: 640575246739943162}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8630633081949569257
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6248991032270070240}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49c52f001c69b2341aacaafcbdf8b164, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  materialSets:
-  - setNumber: 1
-    brickMaterial: {fileID: 2100000, guid: 9550dce821d9e6b45b772f7c068452ea, type: 2}
-    wallMaterial: {fileID: 2100000, guid: c4177183fbd1309438ebcc82df5027a1, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 89aa5c9eba3878f4487131de516857e1, type: 2}
-  - setNumber: 2
-    brickMaterial: {fileID: 2100000, guid: 63b0d7876989f844eabddda5b4ae7919, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 2b99708d6ea183b489de244d009bc29d, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 3c143d2ad7cf1654785e691ef639acf4, type: 2}
-  - setNumber: 3
-    brickMaterial: {fileID: 2100000, guid: 14a7dee96841ec2409565bb6cb256376, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a0aa33b91aeac304cb1b573ce1ade77b, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 91875f02b746d4a4e82c6065e5817554, type: 2}
-  - setNumber: 4
-    brickMaterial: {fileID: 2100000, guid: 7facac3eb36c20a4187b8d7431125443, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a7a582397bddd5a4792138dc8ff687f7, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 22e35d563e5a8a0438be04fa2cf5c7ac, type: 2}
-  - setNumber: 5
-    brickMaterial: {fileID: 2100000, guid: 12e2ec7b89219d846893b368632f5947, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 3abe11e73a17c5641b20ef83ca35de2f, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: d0e3ea8ce11e1c145a3328549bb45791, type: 2}
-  targetSetNumber: 4
 --- !u!1001 &686090852026912279
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3890,55 +3848,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6799072005243571994, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 427172115956736865}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
 --- !u!4 &2536320064333336636 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4380270527718431856, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
   m_PrefabInstance: {fileID: 2304446076730330188}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &4728830772357972822 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6799072005243571994, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
-  m_PrefabInstance: {fileID: 2304446076730330188}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &427172115956736865
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4728830772357972822}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49c52f001c69b2341aacaafcbdf8b164, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  materialSets:
-  - setNumber: 1
-    brickMaterial: {fileID: 2100000, guid: 9550dce821d9e6b45b772f7c068452ea, type: 2}
-    wallMaterial: {fileID: 2100000, guid: c4177183fbd1309438ebcc82df5027a1, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 89aa5c9eba3878f4487131de516857e1, type: 2}
-  - setNumber: 2
-    brickMaterial: {fileID: 2100000, guid: 63b0d7876989f844eabddda5b4ae7919, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 2b99708d6ea183b489de244d009bc29d, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 3c143d2ad7cf1654785e691ef639acf4, type: 2}
-  - setNumber: 3
-    brickMaterial: {fileID: 2100000, guid: 14a7dee96841ec2409565bb6cb256376, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a0aa33b91aeac304cb1b573ce1ade77b, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 91875f02b746d4a4e82c6065e5817554, type: 2}
-  - setNumber: 4
-    brickMaterial: {fileID: 2100000, guid: 7facac3eb36c20a4187b8d7431125443, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a7a582397bddd5a4792138dc8ff687f7, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 22e35d563e5a8a0438be04fa2cf5c7ac, type: 2}
-  - setNumber: 5
-    brickMaterial: {fileID: 2100000, guid: 12e2ec7b89219d846893b368632f5947, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 3abe11e73a17c5641b20ef83ca35de2f, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: d0e3ea8ce11e1c145a3328549bb45791, type: 2}
-  targetSetNumber: 3
 --- !u!1001 &2368883740489067614
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4468,50 +4384,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7253250748923332277, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3635381926884720055}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
---- !u!1 &4889936031602850867 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7253250748923332277, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
-  m_PrefabInstance: {fileID: 2842954206891702918}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &3635381926884720055
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4889936031602850867}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49c52f001c69b2341aacaafcbdf8b164, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  materialSets:
-  - setNumber: 1
-    brickMaterial: {fileID: 2100000, guid: 9550dce821d9e6b45b772f7c068452ea, type: 2}
-    wallMaterial: {fileID: 2100000, guid: c4177183fbd1309438ebcc82df5027a1, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 89aa5c9eba3878f4487131de516857e1, type: 2}
-  - setNumber: 2
-    brickMaterial: {fileID: 2100000, guid: 63b0d7876989f844eabddda5b4ae7919, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 2b99708d6ea183b489de244d009bc29d, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 3c143d2ad7cf1654785e691ef639acf4, type: 2}
-  - setNumber: 3
-    brickMaterial: {fileID: 2100000, guid: 14a7dee96841ec2409565bb6cb256376, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a0aa33b91aeac304cb1b573ce1ade77b, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 91875f02b746d4a4e82c6065e5817554, type: 2}
-  - setNumber: 4
-    brickMaterial: {fileID: 2100000, guid: 7facac3eb36c20a4187b8d7431125443, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a7a582397bddd5a4792138dc8ff687f7, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 22e35d563e5a8a0438be04fa2cf5c7ac, type: 2}
-  - setNumber: 5
-    brickMaterial: {fileID: 2100000, guid: 12e2ec7b89219d846893b368632f5947, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 3abe11e73a17c5641b20ef83ca35de2f, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: d0e3ea8ce11e1c145a3328549bb45791, type: 2}
-  targetSetNumber: 2
 --- !u!4 &5447205399156528454 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7848771099233611712, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
@@ -5654,50 +5528,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7253250748923332277, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 618076310183962975}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
---- !u!1 &2488333824896262879 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7253250748923332277, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
-  m_PrefabInstance: {fileID: 5053301901939876970}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &618076310183962975
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2488333824896262879}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49c52f001c69b2341aacaafcbdf8b164, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  materialSets:
-  - setNumber: 1
-    brickMaterial: {fileID: 2100000, guid: 9550dce821d9e6b45b772f7c068452ea, type: 2}
-    wallMaterial: {fileID: 2100000, guid: c4177183fbd1309438ebcc82df5027a1, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 89aa5c9eba3878f4487131de516857e1, type: 2}
-  - setNumber: 2
-    brickMaterial: {fileID: 2100000, guid: 63b0d7876989f844eabddda5b4ae7919, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 2b99708d6ea183b489de244d009bc29d, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 3c143d2ad7cf1654785e691ef639acf4, type: 2}
-  - setNumber: 3
-    brickMaterial: {fileID: 2100000, guid: 14a7dee96841ec2409565bb6cb256376, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a0aa33b91aeac304cb1b573ce1ade77b, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 91875f02b746d4a4e82c6065e5817554, type: 2}
-  - setNumber: 4
-    brickMaterial: {fileID: 2100000, guid: 7facac3eb36c20a4187b8d7431125443, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a7a582397bddd5a4792138dc8ff687f7, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 22e35d563e5a8a0438be04fa2cf5c7ac, type: 2}
-  - setNumber: 5
-    brickMaterial: {fileID: 2100000, guid: 12e2ec7b89219d846893b368632f5947, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 3abe11e73a17c5641b20ef83ca35de2f, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: d0e3ea8ce11e1c145a3328549bb45791, type: 2}
-  targetSetNumber: 3
 --- !u!4 &3083981632630508458 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7848771099233611712, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
@@ -6537,55 +6369,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7253250748923332277, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4897569546123963391}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
 --- !u!4 &3862634968578922017 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7848771099233611712, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
   m_PrefabInstance: {fileID: 6446544095112198625}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &4458001314489876308 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7253250748923332277, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
-  m_PrefabInstance: {fileID: 6446544095112198625}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4897569546123963391
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4458001314489876308}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49c52f001c69b2341aacaafcbdf8b164, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  materialSets:
-  - setNumber: 1
-    brickMaterial: {fileID: 2100000, guid: 9550dce821d9e6b45b772f7c068452ea, type: 2}
-    wallMaterial: {fileID: 2100000, guid: c4177183fbd1309438ebcc82df5027a1, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 89aa5c9eba3878f4487131de516857e1, type: 2}
-  - setNumber: 2
-    brickMaterial: {fileID: 2100000, guid: 63b0d7876989f844eabddda5b4ae7919, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 2b99708d6ea183b489de244d009bc29d, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 3c143d2ad7cf1654785e691ef639acf4, type: 2}
-  - setNumber: 3
-    brickMaterial: {fileID: 2100000, guid: 14a7dee96841ec2409565bb6cb256376, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a0aa33b91aeac304cb1b573ce1ade77b, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 91875f02b746d4a4e82c6065e5817554, type: 2}
-  - setNumber: 4
-    brickMaterial: {fileID: 2100000, guid: 7facac3eb36c20a4187b8d7431125443, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a7a582397bddd5a4792138dc8ff687f7, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 22e35d563e5a8a0438be04fa2cf5c7ac, type: 2}
-  - setNumber: 5
-    brickMaterial: {fileID: 2100000, guid: 12e2ec7b89219d846893b368632f5947, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 3abe11e73a17c5641b20ef83ca35de2f, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: d0e3ea8ce11e1c145a3328549bb45791, type: 2}
-  targetSetNumber: 5
 --- !u!1001 &6485140630207047773
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6711,50 +6501,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6799072005243571994, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 650605654452426231}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
---- !u!1 &182001049316195093 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6799072005243571994, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
-  m_PrefabInstance: {fileID: 6691714672353473551}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &650605654452426231
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182001049316195093}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49c52f001c69b2341aacaafcbdf8b164, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  materialSets:
-  - setNumber: 1
-    brickMaterial: {fileID: 2100000, guid: 9550dce821d9e6b45b772f7c068452ea, type: 2}
-    wallMaterial: {fileID: 2100000, guid: c4177183fbd1309438ebcc82df5027a1, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 89aa5c9eba3878f4487131de516857e1, type: 2}
-  - setNumber: 2
-    brickMaterial: {fileID: 2100000, guid: 63b0d7876989f844eabddda5b4ae7919, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 2b99708d6ea183b489de244d009bc29d, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 3c143d2ad7cf1654785e691ef639acf4, type: 2}
-  - setNumber: 3
-    brickMaterial: {fileID: 2100000, guid: 14a7dee96841ec2409565bb6cb256376, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a0aa33b91aeac304cb1b573ce1ade77b, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 91875f02b746d4a4e82c6065e5817554, type: 2}
-  - setNumber: 4
-    brickMaterial: {fileID: 2100000, guid: 7facac3eb36c20a4187b8d7431125443, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a7a582397bddd5a4792138dc8ff687f7, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 22e35d563e5a8a0438be04fa2cf5c7ac, type: 2}
-  - setNumber: 5
-    brickMaterial: {fileID: 2100000, guid: 12e2ec7b89219d846893b368632f5947, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 3abe11e73a17c5641b20ef83ca35de2f, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: d0e3ea8ce11e1c145a3328549bb45791, type: 2}
-  targetSetNumber: 3
 --- !u!4 &6923272722153793663 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4380270527718431856, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
@@ -8114,50 +7862,8 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 1367861374349061376, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6799072005243571994, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6679919377490087440}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
---- !u!1 &2588554018041760498 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6799072005243571994, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}
-  m_PrefabInstance: {fileID: 9058783792442017256}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &6679919377490087440
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2588554018041760498}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49c52f001c69b2341aacaafcbdf8b164, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  materialSets:
-  - setNumber: 1
-    brickMaterial: {fileID: 2100000, guid: 9550dce821d9e6b45b772f7c068452ea, type: 2}
-    wallMaterial: {fileID: 2100000, guid: c4177183fbd1309438ebcc82df5027a1, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 89aa5c9eba3878f4487131de516857e1, type: 2}
-  - setNumber: 2
-    brickMaterial: {fileID: 2100000, guid: 63b0d7876989f844eabddda5b4ae7919, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 2b99708d6ea183b489de244d009bc29d, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 3c143d2ad7cf1654785e691ef639acf4, type: 2}
-  - setNumber: 3
-    brickMaterial: {fileID: 2100000, guid: 14a7dee96841ec2409565bb6cb256376, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a0aa33b91aeac304cb1b573ce1ade77b, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 91875f02b746d4a4e82c6065e5817554, type: 2}
-  - setNumber: 4
-    brickMaterial: {fileID: 2100000, guid: 7facac3eb36c20a4187b8d7431125443, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a7a582397bddd5a4792138dc8ff687f7, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 22e35d563e5a8a0438be04fa2cf5c7ac, type: 2}
-  - setNumber: 5
-    brickMaterial: {fileID: 2100000, guid: 12e2ec7b89219d846893b368632f5947, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 3abe11e73a17c5641b20ef83ca35de2f, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: d0e3ea8ce11e1c145a3328549bb45791, type: 2}
-  targetSetNumber: 4
 --- !u!114 &3618296347929638458 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5729008113288410066, guid: c21fffbb49a66f54781fd99d5d437314, type: 3}

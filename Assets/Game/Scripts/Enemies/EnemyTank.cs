@@ -24,8 +24,6 @@ namespace Assets.Game.Scripts.Enemies
 		{
 			_shooter.SetTarget(TankPosition);
 			_shooter.StartShooting();
-
-			_movement.StopMoving();
 		}
 
 		private void OnDie()

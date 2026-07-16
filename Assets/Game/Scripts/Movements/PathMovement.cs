@@ -58,7 +58,15 @@ namespace Assets.Game.Scripts.Movements
 		private void MoveToNextPoint()
 		{
 			_currentIndex++;
-			_target = _pathPoints.GetCyclic(_currentIndex);
+
+			if (_currentIndex > _pathPoints.GetLastIndex())
+			{
+				StopMoving();
+
+				return;
+			}
+
+			_target = _pathPoints[_currentIndex];
 
 			Vector3 direction = transform.DirectionTo(_target);
 			direction.y = 0;

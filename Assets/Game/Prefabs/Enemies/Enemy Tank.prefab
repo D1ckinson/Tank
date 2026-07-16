@@ -153,11 +153,11 @@ MonoBehaviour:
   _stopDistance: 0.5
   _isMovingFromStart: 1
   _animator: {fileID: 0}
-  <MoveSpeed>k__BackingField: 1
+  <MoveSpeed>k__BackingField: 1.4
   _rotateFullToMove: 1
   _pathPoints: []
   _rotator: {fileID: 8894802753207905783}
-  _stopDelay: 3
+  _stopDelay: 0
 --- !u!114 &8605985634674348148
 MonoBehaviour:
   m_ObjectHideFlags: 0
