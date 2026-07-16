@@ -17,5 +17,9 @@ namespace Assets.Game.Scripts.Core.SaveLogic
 		public void SaveTankLevel(int level);
 
 		public void SpendMoney(int amount);
+
+		public void AddMoney(int amount);
+
+		public void CompleteGameLevel();
 	}
 }

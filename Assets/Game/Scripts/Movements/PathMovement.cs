@@ -61,6 +61,7 @@ namespace Assets.Game.Scripts.Movements
 			_target = _pathPoints.GetCyclic(_currentIndex);
 
 			Vector3 direction = transform.DirectionTo(_target);
+			direction.y = 0;
 
 			SetMoveDirection(direction.normalized);
 			_rotator.RotateTo(_target);

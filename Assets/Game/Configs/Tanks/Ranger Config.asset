@@ -15,8 +15,8 @@ MonoBehaviour:
   <Tank>k__BackingField: {fileID: 4177030344112816276, guid: 7003a0c28ed131a478b0f72c7c26bd39, type: 3}
   <Bullet>k__BackingField: {fileID: 6437081044197953604, guid: a60b898d5c7db1d48acccbc0a8de8164, type: 3}
   <SpecialBullet>k__BackingField: {fileID: 6437081044197953604, guid: df34c88c92f73e940b503a5255acd7e1, type: 3}
-  <ShootCount>k__BackingField: 4
-  <SpecialShootCount>k__BackingField: 3
+  <ShootCount>k__BackingField: 1
+  <SpecialShootCount>k__BackingField: 1
   <AmmoCount>k__BackingField: 4
   <ShootsToCharge>k__BackingField: 3
   <ReloadTime>k__BackingField: 2

@@ -8,5 +8,6 @@ namespace Assets.Game.Scripts.Core.Interfaces
 	{
 		public IReadOnlyDictionary<Biome, Material> Skyboxes { get; }
 		public ILevelConfig[] LevelConfigs { get; }
+		public IReadOnlyDictionary<Biome, Color> FogColors { get; }
 	}
 }

@@ -50,12 +50,20 @@ MonoBehaviour:
       Value:
       - {fileID: 2100000, guid: ee10d07641f3ffa4da67902c7f549f8f, type: 2}
       - {fileID: 2100000, guid: baad19ee10c55d5468ccb5c4733be7a6, type: 2}
+  _fogColors:
+    _serializedList:
+    - Key: 1
+      Value: {r: 0, g: 0.70980394, b: 0.99215686, a: 1}
+    - Key: 2
+      Value: {r: 0, g: 0.70980394, b: 0.99215686, a: 1}
+    - Key: 3
+      Value: {r: 0, g: 0.70980394, b: 0.99215686, a: 1}
   _levelParameterIcons:
     _serializedList:
     - Key: 1
       Value: {fileID: 21300000, guid: 537ff88fb82d78b4692b3864ba0c5b38, type: 3}
     - Key: 2
-      Value: {fileID: 21300000, guid: d7f1ab0b07091474ba4ce7516f10b2b8, type: 3}
+      Value: {fileID: 21300000, guid: 086fdb9410746f24c817484274e049cf, type: 3}
     - Key: 3
       Value: {fileID: 21300000, guid: 6404a415004721444ab1ae4a0613770e, type: 3}
   _levelStatusIcons:

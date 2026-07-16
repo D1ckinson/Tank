@@ -9,6 +9,7 @@ namespace Assets.Game.Scripts.Core.Base
 	public class LevelSetter : ILevelSetter
 	{
 		private readonly IReadOnlyDictionary<Biome, Material> _skyboxes;
+		private readonly IReadOnlyDictionary<Biome, Color> _fogColors;
 		private readonly ILevelConfig[] _levelConfigs;
 
 		public LevelSetter(ILevelSetterData levelSetterData)
@@ -16,6 +17,7 @@ namespace Assets.Game.Scripts.Core.Base
 			levelSetterData.ThrowIfNull();
 
 			_skyboxes = levelSetterData.Skyboxes;
+			_fogColors = levelSetterData.FogColors;
 			_levelConfigs = levelSetterData.LevelConfigs;
 		}
 
@@ -31,6 +33,8 @@ namespace Assets.Game.Scripts.Core.Base
 		private void SetSkybox(Biome biome)
 		{
 			RenderSettings.skybox = _skyboxes[biome];
+			RenderSettings.fogColor = _fogColors[biome];
+
 			DynamicGI.UpdateEnvironment();
 		}
 	}

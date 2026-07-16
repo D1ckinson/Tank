@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5188990976757035373}
   - component: {fileID: 8894802753207905783}
   - component: {fileID: 4820518362619017795}
+  - component: {fileID: 7514944822260162177}
   - component: {fileID: 8605985634674348148}
   - component: {fileID: 331916137512879115}
   - component: {fileID: 2018741236011736606}
@@ -58,13 +59,9 @@ MonoBehaviour:
   <MaterialReplacers>k__BackingField:
   - {fileID: 8605985634674348148}
   _shooter: {fileID: 5477596077718850322}
-  _mainRotator: {fileID: 8894802753207905783}
   _barrelRotator: {fileID: 103452261087081961}
   _health: {fileID: 5188990976757035373}
-  _movePoints: []
-  _moveSpeed: 3
-  _moveDelay: 8
-  _stopDistance: 1
+  _movement: {fileID: 7514944822260162177}
 --- !u!114 &5477596077718850322
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138,8 +135,29 @@ MonoBehaviour:
   - {fileID: 6926532637794231631}
   - {fileID: 328885646211713662}
   _deathEffect: {fileID: 950520450131984607}
+  _movement: {fileID: 0}
   _launchForce: 5
   _darknessFactor: 0.5
+--- !u!114 &7514944822260162177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146128696800333351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75c8c7fde35f30d4a94b0bb99276ab56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _stopDistance: 0.5
+  _isMovingFromStart: 1
+  _animator: {fileID: 0}
+  <MoveSpeed>k__BackingField: 1
+  _rotateFullToMove: 1
+  _pathPoints: []
+  _rotator: {fileID: 8894802753207905783}
+  _stopDelay: 3
 --- !u!114 &8605985634674348148
 MonoBehaviour:
   m_ObjectHideFlags: 0

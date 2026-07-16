@@ -9,6 +9,7 @@ using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
 using DG.Tweening;
 using UnityEngine;
+using YG;
 
 namespace Assets.Game.Scripts.Core.Bootstraps
 {
@@ -17,6 +18,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private GameDataHolder.GameData _gameData;
 		private LevelEnvironment _levelEnvironment;
 		private Tank _tank;
+		private LevelParameter _levelParameter;
 
 		private HudWindow _hudWindow;
 		private AimWindow _aimWindow;
@@ -104,7 +106,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			if (_victoryWindow != null)
 			{
+				_victoryWindow.AdRewardButton.Unsubscribe(Reward);
 				_victoryWindow.ContinueButton.Unsubscribe(LoadMenu);
+				_victoryWindow.SpeedometerContinueButton.Unsubscribe(LoadMenu);
 			}
 
 			if (_loseWindow != null)
@@ -166,19 +170,17 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_menuWindow.FightButton.Disable();
 			_menuWindow.CustomizationMenuButton.Disable();
 
-			ILevelConfig levelConfig = _gameData.CurrentLevelConfigs;
+			_levelParameter = _gameData.CurrentLevelConfigs.LevelParameter;
 
-			switch (levelConfig.LevelParameter)
+			switch (_levelParameter)
 			{
-				case LevelParameter.None:
-					break;
 				case LevelParameter.Drone:
 					_hudWindow.HealthBar.Disable();
 					break;
+
+				case LevelParameter.None:
 				case LevelParameter.Speedometer:
-					break;
 				case LevelParameter.Boss:
-					break;
 				default:
 					break;
 			}
@@ -308,10 +310,26 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void ShowVictoryWindow()
 		{
-			_victoryWindow.EarnedMoneyText.SetText(1000);//
+			int money = 1000;//
+
+			_gameData.SaveService.AddMoney(money);
+			_gameData.SaveService.CompleteGameLevel();
+
+			_victoryWindow.EarnedMoneyText.SetText(money);
+			_victoryWindow.EarnedMoneySpeedometerText.SetText(money);
 			_victoryWindow.MoneyCountText.SetText(_gameData.SaveService.Money);
 			_victoryWindow.LevelNumberText.SetText(_gameData.SaveService.GameLevel);
+
+			if (_levelParameter == LevelParameter.Speedometer)
+			{
+				_victoryWindow.ContinueButton.Disable();
+				_victoryWindow.RewardSpeedometer.Enable();
+				_victoryWindow.RewardSpeedometer.Spin(money);
+			}
+
+			_victoryWindow.AdRewardButton.Subscribe(Reward);
 			_victoryWindow.ContinueButton.Subscribe(LoadMenu);
+			_victoryWindow.SpeedometerContinueButton.Subscribe(LoadMenu);
 
 			_gameData.InputReader.Disable();
 
@@ -322,8 +340,21 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_victoryWindow.Enable();
 		}
 
+		private void Reward()
+		{
+			int money = _victoryWindow.RewardSpeedometer.Stop();
+			YG2.RewardedAdvShow(nameof(AddRewardMoney), AddRewardMoney);
+
+			void AddRewardMoney()
+			{
+				_gameData.SaveService.AddMoney(money);
+				LoadMenu();
+			}
+		}
+
 		private void LoadMenu()
 		{
+			YG2.InterstitialAdvShow();
 			SceneName.Menu.Load();
 		}
 
@@ -427,7 +458,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void ShowReviveAd()
 		{
-			YG.YG2.RewardedAdvShow(nameof(Revive), Revive);
+			YG2.RewardedAdvShow(nameof(Revive), Revive);
 		}
 
 		private void Revive()

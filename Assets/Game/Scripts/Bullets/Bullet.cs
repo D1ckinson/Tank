@@ -9,6 +9,9 @@ namespace Assets.Game.Scripts.Bullets
 		[SerializeField] private LayerMask _bulletLayer;
 		[SerializeField] private Transform _model;
 		[SerializeField] private ParticleSystem _effect;
+		[SerializeField][Min(2f)] private float _lifeTime = 3f;
+
+		private Coroutine _waitEffectRoutine;
 		private Coroutine _disableRoutine;
 
 		[field: SerializeField][field: Min(0.1f)] public float FlySpeed { get; private set; } = 5f;
@@ -29,6 +32,16 @@ namespace Assets.Game.Scripts.Bullets
 			MaskToHit = ~_bulletLayer;
 		}
 
+		private void OnEnable()
+		{
+			if (_disableRoutine != null)
+			{
+				StopCoroutine(_disableRoutine);
+			}
+
+			_disableRoutine = StartCoroutine(DisableRoutine());
+		}
+
 		public abstract void Fly(Vector3 to);
 
 		protected void ShowHitEffect()
@@ -36,12 +49,12 @@ namespace Assets.Game.Scripts.Bullets
 			_model.Disable();
 			_effect.Play();
 
-			if (_disableRoutine != null)
+			if (_waitEffectRoutine != null)
 			{
-				StopCoroutine(_disableRoutine);
+				StopCoroutine(_waitEffectRoutine);
 			}
 
-			_disableRoutine = StartCoroutine(WaitEffectEnd());
+			_waitEffectRoutine = StartCoroutine(WaitEffectEnd());
 		}
 
 		private IEnumerator WaitEffectEnd()
@@ -50,6 +63,14 @@ namespace Assets.Game.Scripts.Bullets
 			{
 				yield return null;
 			}
+
+			this.Disable();
+			_model.Enable();
+		}
+
+		private IEnumerator DisableRoutine()
+		{
+			yield return new WaitForSeconds(_lifeTime);
 
 			this.Disable();
 			_model.Enable();

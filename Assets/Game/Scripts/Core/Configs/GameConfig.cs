@@ -22,6 +22,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		[SerializeField] private SerializedDictionary<Biome, Material> _skyboxes;
 		[SerializeField] private SerializedDictionary<Biome, Sprite> _biomeIcons;
 		[SerializeField] private SerializedDictionary<Biome, Material[]> _enemyMaterials;
+		[SerializeField] private SerializedDictionary<Biome, Color> _fogColors;
 		[SerializeField] private SerializedDictionary<LevelParameter, Sprite> _levelParameterIcons;
 		[SerializeField] private SerializedDictionary<LevelStatus, Sprite> _levelStatusIcons;
 		[SerializeField] private SerializedDictionary<Icon, Sprite> _icons;
@@ -39,6 +40,7 @@ namespace Assets.Game.Scripts.Core.Configs
 
 		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment => _menuEnvironment;
 		public IReadOnlyDictionary<Biome, Material> Skyboxes => _skyboxes;
+		public IReadOnlyDictionary<Biome, Color> FogColors => _fogColors;
 		public IReadOnlyDictionary<Biome, Sprite> BiomeIcons => _biomeIcons;
 		public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => _levelParameterIcons;
 		public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => _levelStatusIcons;

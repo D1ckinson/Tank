@@ -1,5 +1,4 @@
 ﻿using Assets.Game.Scripts.Core.Interfaces;
-using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Bullets

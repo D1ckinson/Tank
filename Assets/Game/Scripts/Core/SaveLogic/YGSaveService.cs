@@ -48,12 +48,27 @@ namespace Assets.Game.Scripts.Core.SaveLogic
 
 			YG2.SaveProgress();
 		}
+		public void AddMoney(int amount)
+		{
+			amount.ThrowIfNegative();
+
+			_saves.Money += amount;
+
+			YG2.SaveProgress();
+		}
 
 		public void SpendMoney(int amount)
 		{
 			amount.ThrowIfNegative().ThrowIfMoreThan(Money);
 
 			_saves.Money -= amount;
+
+			YG2.SaveProgress();
+		}
+
+		public void CompleteGameLevel()
+		{
+			_saves.GameLevel++;
 
 			YG2.SaveProgress();
 		}
