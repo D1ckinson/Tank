@@ -6,6 +6,7 @@ using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.Inputs;
 using Assets.Game.Scripts.Tanks;
+using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -26,35 +27,38 @@ namespace Assets.Game.Scripts.Core.Base
 			Data = new(gameConfig, uiConfig);
 		}
 
-		public class GameData : IMenuWindowViewData
+		public class GameData : IUiServiceData
 		{
 			public const string VolumeId = "Volume";
 
 			public readonly IGameConfig GameConfig;
-			public readonly IUiConfig UiConfig;
 			public readonly ISaveService SaveService;
 			public readonly ILevelSetter LevelSetter;
 			public readonly ITankFactory TankFactory;
+			public readonly IUiService UiService;
 			public readonly InputReader InputReader;
 
 			private readonly Dictionary<Biome, ILevelConfig[]> _biomeLevels;
 
+			public int Money => SaveService.Money;
 			public int SpawnLevel => GetSpawnLevel();
-			public float LevelProgressNormalized => GetLevelProgressNormalized();
 			public int TankPrice => GameConfig.TankPrice * (SpawnLevel + 1);
 			public int CurrentLevelIndexInBiome => GetCurrentLevelIndexInBiome();
+			public float LevelProgressNormalized => GetLevelProgressNormalized();
+			public IUiConfig UiConfig { get; private set; }
+			public AudioMixer AudioMixer => GameConfig.AudioMixer;
 			public Biome CurrentBiome => GetCurrentBiome();
 			public Biome NextBiome => GetNextBiome();
-			public AudioMixer AudioMixer => GameConfig.AudioMixer;
 			public ILevelConfig[] CurrentBiomeConfigs => _biomeLevels[GetCurrentBiome()];
 			public ILevelConfig CurrentLevelConfigs => CurrentBiomeConfigs[CurrentLevelIndexInBiome];
-			//private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
-			private int TanksForFirstLevel => 8;
-			public int Money => SaveService.Money;
-			public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => GameConfig.LevelParameterIcons;
-			public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => GameConfig.LevelStatusIcons;
-			public IReadOnlyDictionary<Biome, Sprite> BiomeIcons => GameConfig.BiomeIcons;
 			public Material[] EnemyMaterials => GameConfig.EnemyMaterials[CurrentBiome].ToArray();
+			public IReadOnlyDictionary<Icon, Sprite> Icons => GameConfig.Icons;
+			public IReadOnlyDictionary<Biome, Sprite> BiomeIcons => GameConfig.BiomeIcons;
+			public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => GameConfig.LevelStatusIcons;
+			public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => GameConfig.LevelParameterIcons;
+
+			private int TanksForFirstLevel => 8;
+			//private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
 
 			public GameData(IGameConfig gameConfig, IUiConfig uiConfig)
 			{
@@ -64,6 +68,7 @@ namespace Assets.Game.Scripts.Core.Base
 				SaveService = new YGSaveService();
 				LevelSetter = new LevelSetter(GameConfig);
 				TankFactory = new TankFactory(GameConfig);
+				UiService = new UiService(this);
 
 				InputMap inputMap = new();
 				InputReader = new(inputMap);

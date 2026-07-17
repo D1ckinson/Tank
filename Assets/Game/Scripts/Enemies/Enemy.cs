@@ -9,11 +9,11 @@ namespace Assets.Game.Scripts.Enemies
 	{
 		public const float DelayRandomValue = 0.1f;
 
-		private Tank _tank;
+		private IPlayer _player;
 
 		[field: SerializeField] public MaterialReplacer[] MaterialReplacers { get; private set; }
 
-		public Transform TankPosition => _tank == null ? transform : _tank.transform;
+		public Transform TankPosition => _player == null ? transform : _player.Position;
 
 		public event Action<Enemy> Died;
 
@@ -21,10 +21,10 @@ namespace Assets.Game.Scripts.Enemies
 
 		private void OnDestroy()
 		{
-			if (_tank != null)
+			if (_player != null)
 			{
-				_tank.Fired -= OnTankFire;
-				_tank.Revived -= OnTankFire;
+				_player.Fired -= OnTankFire;
+				_player.Revived -= OnTankFire;
 			}
 
 			Destroyed?.Invoke();
@@ -33,12 +33,12 @@ namespace Assets.Game.Scripts.Enemies
 			Died = null;
 		}
 
-		public void Init(Tank tank)
+		public void Init(IPlayer player)
 		{
-			_tank = tank.ThrowIfNull();
+			_player = player.ThrowIfNull();
 
-			_tank.Fired += OnTankFire;
-			_tank.Revived += OnTankFire;
+			_player.Fired += OnTankFire;
+			_player.Revived += OnTankFire;
 		}
 
 		public abstract void StopShooting();

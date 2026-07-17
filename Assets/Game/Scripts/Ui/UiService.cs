@@ -1,0 +1,321 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using Assets.Game.Scripts.Core.Base;
+using Assets.Game.Scripts.Core.Enums;
+using Assets.Game.Scripts.Core.Interfaces;
+using Assets.Scripts.Tools.Base;
+using DG.Tweening;
+using UnityEngine;
+
+namespace Assets.Game.Scripts.Ui
+{
+	public class UiService : IUiService
+	{
+		private readonly Dictionary<Type, UiElement> _uiElements;
+		private readonly IUiServiceData _data;
+
+		private IconContainer[] _bulletIcons;
+		private IconContainer[] _chargeIcons;
+
+		private Tween _reloadTween;
+		private Tween _adTween;
+
+		public UiService(IUiServiceData data)
+		{
+			_data = data.ThrowIfNull();
+			_uiElements = new();
+		}
+
+		public T GetWindow<T>()
+			where T : UiElement
+		{
+			if (_uiElements.TryGetValue(typeof(T), out UiElement element))
+			{
+				return element as T;
+			}
+
+			return default;
+		}
+
+		public void SetupTankUI(int maxAmmoCount, int shootsToCharge, int enemyCount)
+		{
+			maxAmmoCount.ThrowIfNegative();
+			shootsToCharge.ThrowIfNegative();
+
+			CreateBattleUI();
+
+			AimWindow aimWindow = GetWindow<AimWindow>();
+			HudWindow hudWindow = GetWindow<HudWindow>();
+
+			_bulletIcons = CreateIconGroup(maxAmmoCount, Icon.Bullet, aimWindow.BulletsIconsGroup);
+			_chargeIcons = CreateIconGroup(shootsToCharge, Icon.Charge, aimWindow.ChargeIconsGroup);
+
+			hudWindow.HealthBar.value = 1f;
+			hudWindow.KillCountText.SetText(0);
+			hudWindow.EnemiesCountText.SetText(enemyCount);
+		}
+
+		public void SetupDroneUI()
+		{
+			GetWindow<HudWindow>().HealthBar.Disable();
+		}
+
+		public void UpdateAmmoView(int ammoCount)
+		{
+			if (_bulletIcons == null)
+			{
+				return;
+			}
+
+			_bulletIcons.ForEach(ComponentAction.Disable);
+
+			for (int i = 0; i < ammoCount; i++)
+			{
+				_bulletIcons[i].Enable();
+			}
+		}
+
+		public void UpdateChargeView(int chargesCount)
+		{
+			if (_chargeIcons == null)
+			{
+				return;
+			}
+
+			_chargeIcons.ForEach(container => container.Icon.color = Color.black);
+
+			for (int i = 0; i < chargesCount; i++)
+			{
+				_chargeIcons[i].Icon.color = Color.white;
+			}
+		}
+
+		public void ShowReload(float reloadTime)
+		{
+			HudWindow hudWindow = GetWindow<HudWindow>();
+
+			hudWindow.AimButton.Disable();
+			hudWindow.ReloadView.Enable();
+
+			SlicedFilledImage reloadFilling = hudWindow.ReloadFilling;
+			reloadFilling.fillAmount = 0f;
+
+			_reloadTween?.Kill();
+			_reloadTween = DOTween.To(
+					() => reloadFilling.fillAmount,
+					value => reloadFilling.fillAmount = value,
+					1f,
+					reloadTime)
+				.SetLink(hudWindow.gameObject)
+				.OnComplete(OnComplete);
+
+			[MethodImpl(MethodImplOptions.AggressiveInlining)]
+			void OnComplete()
+			{
+				hudWindow.AimButton.Enable();
+				hudWindow.ReloadView.Disable();
+			}
+		}
+
+		public void ShowLoseWindow(int money, float reviveTime)
+		{
+			ToggleMenuOptions(false);
+			LoseWindow loseWindow = GetWindow<LoseWindow>();
+
+			loseWindow.Enable();
+			loseWindow.MoneyCountText.SetText(money);
+			loseWindow.AdTimerOutline.fillAmount = 1f;
+
+			_adTween?.Kill();
+			_adTween = loseWindow.AdTimerOutline
+				.DOFillAmount(0f, reviveTime)
+				.OnUpdate(() => loseWindow.TimerText.SetText(Mathf.CeilToInt(reviveTime - _adTween.Elapsed())))
+				.SetLink(loseWindow.gameObject);
+		}
+
+		public void ShowVictoryWindow(int earnedMoney, int totalMoney, int level, LevelParameter parameter)
+		{
+			ToggleMenuOptions(false);
+			VictoryWindow victoryWindow = GetWindow<VictoryWindow>();
+
+			victoryWindow.LevelNumberText.SetText(level);
+			victoryWindow.MoneyCountText.SetText(totalMoney);
+			victoryWindow.EarnedMoneyText.SetText(earnedMoney);
+			victoryWindow.EarnedMoneySpeedometerText.SetText(earnedMoney);
+
+			if (parameter == LevelParameter.Speedometer)
+			{
+				victoryWindow.ContinueButton.Disable();
+				victoryWindow.RewardSpeedometer.Enable();
+				victoryWindow.RewardSpeedometer.Spin(earnedMoney);
+			}
+
+			victoryWindow.Enable();
+		}
+
+		public void ToggleMenuButtons(bool isActive)
+		{
+			GetWindow<MenuWindow>().SettingsButton.SetActive(isActive);
+
+			BattleMenu battleMenu = GetWindow<BattleMenu>();
+
+			if (battleMenu != null)
+			{
+				battleMenu.RestartButton.SetActive(isActive);
+				battleMenu.SettingButton.SetActive(isActive);
+			}
+		}
+
+		public void ShowZoomIn()
+		{
+			GetWindow<AimWindow>().Enable();
+			GetWindow<MenuWindow>().Disable();
+			GetWindow<BattleMenu>().Disable();
+
+			HudWindow hudWindow = GetWindow<HudWindow>();
+			hudWindow.HealthBar.Enable();
+			hudWindow.KillCountView.Enable();
+			hudWindow.AimButton.Hide();
+		}
+
+		public void ShowZoomOut()
+		{
+			GetWindow<AimWindow>().Disable();
+			GetWindow<HudWindow>().AimButton.Show();
+			GetWindow<BattleMenu>().Enable();
+		}
+
+		public void ToggleMenuOptions(bool isActive)
+		{
+			HudWindow hudWindow = GetWindow<HudWindow>();
+			BattleMenu battleMenu = GetWindow<BattleMenu>();
+
+			if (hudWindow != null)
+			{
+				hudWindow.SetActive(isActive);
+			}
+
+			if (battleMenu != null)
+			{
+				battleMenu.SetActive(isActive);
+			}
+		}
+
+		public void Cleanup()
+		{
+			_bulletIcons = null;
+			_chargeIcons = null;
+		}
+
+		private T Create<T>(Transform parent = null, bool isActive = true)
+			where T : UiElement
+		{
+			T uiElement;
+
+			if (parent != null)
+			{
+				uiElement = _data.UiConfig.Get<T>().Instantiate(parent, isActive);
+
+			}
+			else
+			{
+				uiElement = _data.UiConfig.Get<T>().Instantiate(isActive);
+			}
+
+			Type type = typeof(T);
+
+			if (_uiElements.TryGetValue(type, out UiElement previous))
+			{
+				previous.DestroyGameObject();
+			}
+
+			_uiElements[type] = uiElement;
+
+			return uiElement;
+		}
+
+		private void CreateBattleUI()
+		{
+			BattleCanvas battleCanvas = Create<BattleCanvas>();
+			HudWindow hudWindow = Create<HudWindow>(battleCanvas.HudContainer);
+			MenuWindow menuWindow = Create<MenuWindow>(battleCanvas.MenuContainer);
+
+			SetMenuWindowView();
+
+			Create<AimWindow>(battleCanvas.AimContainer, false);
+			Create<BattleMenu>(battleCanvas.BattleMenuContainer, false);
+			Create<LoseWindow>(battleCanvas.LoseWindowContainer, false);
+			Create<SettingsWindow>(battleCanvas.SettingsContainer, false);
+			Create<RestartWindow>(battleCanvas.RestartWindowContainer, false);
+			Create<VictoryWindow>(battleCanvas.VictoryWindowContainer, false);
+
+			menuWindow.FightButton.Disable();
+			menuWindow.BuyTankButton.Disable();
+			menuWindow.CustomizationMenuButton.Disable();
+
+			hudWindow.HealthBar.Disable();
+			hudWindow.ReloadView.Disable();
+			hudWindow.KillCountView.Disable();
+		}
+
+		private IconContainer[] CreateIconGroup(int count, Icon icon, Transform parent)
+		{
+			IconContainer[] containers = new IconContainer[count];
+			IconContainer prefab = _data.UiConfig.Get<IconContainer>();
+
+			for (int i = 0; i < count; i++)
+			{
+				IconContainer container = prefab.Instantiate(parent);
+				container.Icon.sprite = _data.Icons[icon];
+				containers[i] = container;
+			}
+
+			return containers;
+		}
+
+		private void SetMenuWindowView()
+		{
+			MenuWindow menuWindow = GetWindow<MenuWindow>();
+			menuWindow.MoneyCountText.SetText(_data.Money);
+			menuWindow.CurrentBiomeIcon.sprite = _data.BiomeIcons[_data.CurrentBiome];
+			menuWindow.NextBiomeIcon.sprite = _data.BiomeIcons[_data.NextBiome];
+
+			int levelIndex = _data.CurrentLevelIndexInBiome;
+			ILevelConfig[] levelConfigs = _data.CurrentBiomeConfigs;
+
+			IReadOnlyDictionary<LevelStatus, Sprite> levelStatusIcons = _data.LevelStatusIcons;
+			IReadOnlyDictionary<LevelParameter, Sprite> levelParameterIcons = _data.LevelParameterIcons;
+			LevelView levelViewPrefab = _data.UiConfig.Get<LevelView>();
+
+			for (int i = 0; i < levelConfigs.Length; i++)
+			{
+				LevelView levelView = levelViewPrefab.Instantiate(menuWindow.LevelProgressGroup);
+				ILevelConfig levelConfig = levelConfigs[i];
+
+				if (levelParameterIcons.TryGetValue(levelConfig.LevelParameter, out Sprite icon))
+				{
+					levelView.AdditionalIcon.sprite = icon;
+					levelView.AdditionalIcon.Enable();
+				}
+
+				LevelStatus levelStatus;
+
+				if (i < levelIndex)
+				{
+					levelStatus = LevelStatus.Done;
+				}
+				else if (i == levelIndex)
+				{
+					levelStatus = LevelStatus.Current;
+				}
+				else
+				{
+					levelStatus = LevelStatus.Locked;
+				}
+
+				levelView.LevelIcon.sprite = levelStatusIcons[levelStatus];
+			}
+		}
+	}
+}

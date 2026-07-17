@@ -1,5 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using Assets.Game.Scripts.Core.Base;
+﻿using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
@@ -7,33 +6,17 @@ using Assets.Game.Scripts.Enemies;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
-using DG.Tweening;
 using UnityEngine;
 using YG;
 
 namespace Assets.Game.Scripts.Core.Bootstraps
 {
-	public class BattleSceneBootstrap : MenuBootstrap
+	public class BattleSceneBootstrap : MonoBehaviour
 	{
 		private GameDataHolder.GameData _gameData;
 		private LevelEnvironment _levelEnvironment;
 		private Tank _tank;
 		private LevelParameter _levelParameter;
-
-		private HudWindow _hudWindow;
-		private AimWindow _aimWindow;
-		private MenuWindow _menuWindow;
-		private BattleMenu _battleMenu;
-		private LoseWindow _loseWindow;
-		private VictoryWindow _victoryWindow;
-		private RestartWindow _restartWindow;
-		private SettingsWindow _settingsWindow;
-
-		private Tween _adTween;
-		private Tween _reloadTween;
-
-		private IconContainer[] _bulletIcons;
-		private IconContainer[] _chargeIcons;
 
 		private bool _isFireCanceled;
 		private int _killCount;
@@ -81,40 +64,48 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private void OnDestroy()
 		{
 			_gameData.InputReader.Disable();
+			IUiService uiService = _gameData.UiService;
 
-			_adTween?.Kill();
-			_reloadTween?.Kill();
+			HudWindow hudWindow = uiService.GetWindow<HudWindow>();
 
-			if (_hudWindow != null)
+			if (hudWindow != null)
 			{
-				AimButton aimButton = _hudWindow.AimButton;
+				AimButton aimButton = hudWindow.AimButton;
 
 				aimButton.PointerDown -= ZoomIn;
 				aimButton.PointerUp -= Fire;
 			}
 
-			if (_aimWindow != null)
+			AimWindow aimWindow = uiService.GetWindow<AimWindow>();
+
+			if (aimWindow != null)
 			{
-				_aimWindow.BackButton.Unsubscribe(CancelFire);
+				aimWindow.BackButton.Unsubscribe(CancelFire);
 			}
 
-			if (_battleMenu != null)
+			BattleMenu battleMenu = uiService.GetWindow<BattleMenu>();
+
+			if (battleMenu != null)
 			{
-				_battleMenu.SettingButton.Unsubscribe(OpenSettings);
-				_battleMenu.RestartButton.Unsubscribe(OpenRestartWindow);
+				battleMenu.SettingButton.Unsubscribe(OpenSettings);
+				battleMenu.RestartButton.Unsubscribe(OpenRestartWindow);
 			}
 
-			if (_victoryWindow != null)
+			VictoryWindow victoryWindow = uiService.GetWindow<VictoryWindow>();
+
+			if (victoryWindow != null)
 			{
-				_victoryWindow.AdRewardButton.Unsubscribe(Reward);
-				_victoryWindow.ContinueButton.Unsubscribe(LoadMenu);
-				_victoryWindow.SpeedometerContinueButton.Unsubscribe(LoadMenu);
+				victoryWindow.AdRewardButton.Unsubscribe(Reward);
+				victoryWindow.ContinueButton.Unsubscribe(LoadMenu);
+				victoryWindow.SpeedometerContinueButton.Unsubscribe(LoadMenu);
 			}
 
-			if (_loseWindow != null)
+			LoseWindow loseWindow = uiService.GetWindow<LoseWindow>();
+
+			if (loseWindow != null)
 			{
-				_loseWindow.ReturnButton.Unsubscribe(LoadMenu);
-				_loseWindow.ContinueForAdButton.Unsubscribe(ShowReviveAd);
+				loseWindow.ReturnButton.Unsubscribe(LoadMenu);
+				loseWindow.ContinueForAdButton.Unsubscribe(ShowReviveAd);
 			}
 
 			if (_tank != null)
@@ -122,22 +113,28 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				_tank.HealthChanged -= OnTankDamage;
 			}
 
-			if (_settingsWindow != null)
+			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
+
+			if (settingsWindow != null)
 			{
-				_settingsWindow.ExitButton.Unsubscribe(CloseSettings);
-				_settingsWindow.MuteToggle.Unsubscribe(ToggleAudio);
+				settingsWindow.ExitButton.Unsubscribe(CloseSettings);
+				settingsWindow.MuteToggle.Unsubscribe(ToggleAudio);
 			}
 
-			if (_menuWindow != null)
+			MenuWindow menuWindow = uiService.GetWindow<MenuWindow>();
+
+			if (menuWindow != null)
 			{
-				_menuWindow.SettingsButton.Unsubscribe(OpenSettings);
+				menuWindow.SettingsButton.Unsubscribe(OpenSettings);
 			}
 
-			if (_restartWindow != null)
+			RestartWindow restartWindow = uiService.GetWindow<RestartWindow>();
+
+			if (restartWindow != null)
 			{
-				_restartWindow.YesButton.Unsubscribe(RestartLevel);
-				_restartWindow.NoButton.Unsubscribe(CloseRestartWindow);
-				_restartWindow.ExitButton.Unsubscribe(CloseRestartWindow);
+				restartWindow.YesButton.Unsubscribe(RestartLevel);
+				restartWindow.NoButton.Unsubscribe(CloseRestartWindow);
+				restartWindow.ExitButton.Unsubscribe(CloseRestartWindow);
 			}
 
 			foreach (Enemy enemy in _levelEnvironment.Enemies)
@@ -151,93 +148,58 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void CreateUi()
 		{
-			IUiConfig uiConfig = _gameData.UiConfig;
-
-			BattleCanvas battleCanvas = uiConfig.Get<BattleCanvas>().Instantiate();
-
-			_hudWindow = uiConfig.Get<HudWindow>().Instantiate(battleCanvas.HudContainer);
-			_menuWindow = uiConfig.Get<MenuWindow>().Instantiate(battleCanvas.MenuContainer);
-			_aimWindow = uiConfig.Get<AimWindow>().Instantiate(battleCanvas.AimContainer, false);
-			_battleMenu = uiConfig.Get<BattleMenu>().Instantiate(battleCanvas.BattleMenuContainer, false);
-			_loseWindow = uiConfig.Get<LoseWindow>().Instantiate(battleCanvas.LoseWindowContainer, false);
-			_settingsWindow = uiConfig.Get<SettingsWindow>().Instantiate(battleCanvas.SettingsContainer, false);
-			_restartWindow = uiConfig.Get<RestartWindow>().Instantiate(battleCanvas.RestartWindowContainer, false);
-			_victoryWindow = uiConfig.Get<VictoryWindow>().Instantiate(battleCanvas.VictoryWindowContainer, false);
-
-			SetMenuWindowView(_menuWindow, uiConfig.Get<LevelView>(), _gameData);
-
-			_menuWindow.BuyTankButton.Disable();
-			_menuWindow.FightButton.Disable();
-			_menuWindow.CustomizationMenuButton.Disable();
-
 			_levelParameter = _gameData.CurrentLevelConfigs.LevelParameter;
+			IUiService uiService = _gameData.UiService;
+			int enemyCount = _levelEnvironment.Enemies.Length;
 
 			switch (_levelParameter)
 			{
 				case LevelParameter.Drone:
-					_hudWindow.HealthBar.Disable();
+					SetupDroneUI(enemyCount);
 					break;
 
-				case LevelParameter.None:
-				case LevelParameter.Speedometer:
-				case LevelParameter.Boss:
 				default:
+					SetupTankUI(enemyCount);
 					break;
 			}
 
-			AimButton aimButton = _hudWindow.AimButton;
+			uiService.GetWindow<AimWindow>().BackButton.Subscribe(CancelFire);
+			uiService.GetWindow<MenuWindow>().SettingsButton.Subscribe(OpenSettings);
 
-			aimButton.PointerDown += ZoomIn;
-			aimButton.PointerUp += Fire;
+			BattleMenu battleMenu = uiService.GetWindow<BattleMenu>();
+			battleMenu.SettingButton.Subscribe(OpenSettings);
+			battleMenu.RestartButton.Subscribe(OpenRestartWindow);
 
-			_aimWindow.BackButton.Subscribe(CancelFire);
+			RestartWindow restartWindow = uiService.GetWindow<RestartWindow>();
+			restartWindow.YesButton.Subscribe(RestartLevel);
+			restartWindow.NoButton.Subscribe(CloseRestartWindow);
+			restartWindow.ExitButton.Subscribe(CloseRestartWindow);
 
-			IconContainer iconContainerPrefab = uiConfig.Get<IconContainer>();
-
-			_bulletIcons = CreateIconGroup(_tank.MaxAmmoCount, Icon.Bullet, _aimWindow.BulletsIconsGroup);
-			_chargeIcons = CreateIconGroup(_tank.ShootsToCharge, Icon.Charge, _aimWindow.ChargeIconsGroup);
-
-			_battleMenu.SettingButton.Subscribe(OpenSettings);
-			_battleMenu.RestartButton.Subscribe(OpenRestartWindow);
-
-			_restartWindow.YesButton.Subscribe(RestartLevel);
-			_restartWindow.NoButton.Subscribe(CloseRestartWindow);
-			_restartWindow.ExitButton.Subscribe(CloseRestartWindow);
-
-			_settingsWindow.MuteToggle.Subscribe(ToggleAudio);
-			_settingsWindow.ExitButton.Subscribe(CloseSettings);
-			_menuWindow.SettingsButton.Subscribe(OpenSettings);
-
-			_hudWindow.HealthBar.Disable();
-			_hudWindow.KillCountView.Disable();
-			_hudWindow.ReloadView.Disable();
-
-			_hudWindow.EnemiesCountText.SetText(_levelEnvironment.Enemies.Length);
-			_hudWindow.KillCountText.SetText(_killCount);
-			_hudWindow.HealthBar.value = 1f;
+			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
+			settingsWindow.MuteToggle.Subscribe(ToggleAudio);
+			settingsWindow.ExitButton.Subscribe(CloseSettings);
 		}
 
-		private IconContainer[] CreateIconGroup(int count, Icon icon, Transform parent)
+		private void SetupTankUI(int enemyCount)
 		{
-			IconContainer[] iconContainers = new IconContainer[count];
-			IconContainer iconContainerPrefab = _gameData.UiConfig.Get<IconContainer>();
+			IUiService uiService = _gameData.UiService;
+			uiService.SetupTankUI(_tank.MaxAmmoCount, _tank.ShootsToCharge, enemyCount);
 
-			for (int i = 0; i < count; i++)
-			{
-				IconContainer iconContainer = iconContainerPrefab.Instantiate(parent);
-				iconContainer.Icon.sprite = _gameData.GameConfig.Icons[icon];
+			AimButton aimButton = uiService.GetWindow<HudWindow>().AimButton;
+			aimButton.PointerDown += ZoomIn;
+			aimButton.PointerUp += Fire;
+		}
 
-				iconContainers[i] = iconContainer;
-			}
-
-			return iconContainers;
+		private void SetupDroneUI(int enemyCount)
+		{
+			_gameData.UiService.SetupDroneUI();
 		}
 
 		private void OpenSettings()
 		{
 			Time.timeScale = 0f;
 
-			_settingsWindow.Enable();
+			_gameData.UiService.GetWindow<SettingsWindow>().Enable();
 			LockInput();
 		}
 
@@ -245,7 +207,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			Time.timeScale = 1f;
 
-			_settingsWindow.Disable();
+			_gameData.UiService.GetWindow<SettingsWindow>().Disable();
 			UnlockInput();
 		}
 
@@ -253,7 +215,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			Time.timeScale = 0f;
 
-			_restartWindow.Enable();
+			_gameData.UiService.GetWindow<RestartWindow>().Enable();
 			LockInput();
 		}
 
@@ -261,26 +223,20 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			Time.timeScale = 1f;
 
-			_restartWindow.Disable();
+			_gameData.UiService.GetWindow<RestartWindow>().Disable();
 			UnlockInput();
 		}
 
 		private void LockInput()
 		{
 			_gameData.InputReader.Disable();
-
-			_battleMenu.RestartButton.Disable();
-			_battleMenu.SettingButton.Disable();
-			_menuWindow.SettingsButton.Disable();
+			_gameData.UiService.ToggleMenuButtons(false);
 		}
 
 		private void UnlockInput()
 		{
 			_gameData.InputReader.Enable();
-
-			_battleMenu.RestartButton.Enable();
-			_battleMenu.SettingButton.Enable();
-			_menuWindow.SettingsButton.Enable();
+			_gameData.UiService.ToggleMenuButtons(true);
 		}
 
 		private void RestartLevel()
@@ -300,7 +256,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			enemy.Died -= IncreaseEnemyCounter;
 
 			_killCount++;
-			_hudWindow.KillCountText.SetText(_killCount);
+			_gameData.UiService.GetWindow<HudWindow>().KillCountText.SetText(_killCount);
 
 			if (_killCount == _levelEnvironment.Enemies.Length)
 			{
@@ -310,39 +266,28 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void ShowVictoryWindow()
 		{
+			ZoomOut();
+			_gameData.InputReader.Disable();
+
 			int money = 1000;//
+			int totalMoney = _gameData.SaveService.Money;
+			int gameLevel = _gameData.SaveService.GameLevel;
+
+			IUiService uiService = _gameData.UiService;
+			uiService.ShowVictoryWindow(money, totalMoney, gameLevel, _levelParameter);
+
+			VictoryWindow victoryWindow = uiService.GetWindow<VictoryWindow>();
+			victoryWindow.AdRewardButton.Subscribe(Reward);
+			victoryWindow.ContinueButton.Subscribe(LoadMenu);
+			victoryWindow.SpeedometerContinueButton.Subscribe(LoadMenu);
 
 			_gameData.SaveService.AddMoney(money);
 			_gameData.SaveService.CompleteGameLevel();
-
-			_victoryWindow.EarnedMoneyText.SetText(money);
-			_victoryWindow.EarnedMoneySpeedometerText.SetText(money);
-			_victoryWindow.MoneyCountText.SetText(_gameData.SaveService.Money);
-			_victoryWindow.LevelNumberText.SetText(_gameData.SaveService.GameLevel);
-
-			if (_levelParameter == LevelParameter.Speedometer)
-			{
-				_victoryWindow.ContinueButton.Disable();
-				_victoryWindow.RewardSpeedometer.Enable();
-				_victoryWindow.RewardSpeedometer.Spin(money);
-			}
-
-			_victoryWindow.AdRewardButton.Subscribe(Reward);
-			_victoryWindow.ContinueButton.Subscribe(LoadMenu);
-			_victoryWindow.SpeedometerContinueButton.Subscribe(LoadMenu);
-
-			_gameData.InputReader.Disable();
-
-			ZoomOut();
-
-			_hudWindow.Disable();
-			_battleMenu.Disable();
-			_victoryWindow.Enable();
 		}
 
 		private void Reward()
 		{
-			int money = _victoryWindow.RewardSpeedometer.Stop();
+			int money = _gameData.UiService.GetWindow<VictoryWindow>().RewardSpeedometer.Stop();
 			YG2.RewardedAdvShow(nameof(AddRewardMoney), AddRewardMoney);
 
 			void AddRewardMoney()
@@ -374,25 +319,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				_tank.Shoot();
 			}
 
-			UpdateAimView();
+			IUiService uiService = _gameData.UiService;
+			uiService.UpdateAmmoView(_tank.AmmoCount);
+			uiService.UpdateChargeView(_tank.ChargesCount);
+
 			ZoomOut();
-		}
-
-		private void UpdateAimView()
-		{
-			_bulletIcons.ForEach(ComponentAction.Disable);
-
-			for (int i = 0; i < _tank.AmmoCount; i++)
-			{
-				_bulletIcons[i].Enable();
-			}
-
-			_chargeIcons.ForEach(container => container.Icon.color = Color.black);
-
-			for (int i = 0; i < _tank.ChargesCount; i++)
-			{
-				_chargeIcons[i].Icon.color = Color.white;
-			}
 		}
 
 		private void ZoomIn()
@@ -400,30 +331,21 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_isFireCanceled = false;
 			_levelEnvironment.OrbitCamera.ZoomIn();
 
-			_aimWindow.Enable();
-			_menuWindow.Disable();
-			_battleMenu.Disable();
-			_hudWindow.HealthBar.Enable();
-			_hudWindow.KillCountView.Enable();
-			_hudWindow.AimButton.Hide();
-
+			_gameData.UiService.ShowZoomIn();
 			_tank.Aim();
 		}
 
 		private void ZoomOut()
 		{
 			_levelEnvironment.OrbitCamera.ZoomOut();
-
-			_aimWindow.Disable();
-			_hudWindow.AimButton.Show();
-			_battleMenu.Enable();
+			_gameData.UiService.ShowZoomOut();
 
 			_tank.CancelAim();
 		}
 
 		private void OnTankDamage(float health, float maxHealth)
 		{
-			_hudWindow.HealthBar.value = health / maxHealth;
+			_gameData.UiService.GetWindow<HudWindow>().HealthBar.value = health / maxHealth;
 
 			if (health <= 0f)
 			{
@@ -436,24 +358,14 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			ZoomOut();
 			_gameData.InputReader.Disable();
 
-			_hudWindow.Disable();
-			_battleMenu.Disable();
-			_loseWindow.Enable();
+			int money = 1000;//
 
+			_gameData.UiService.ShowLoseWindow(money, _gameData.GameConfig.ReviveAdTime);
 			_levelEnvironment.Enemies.ForEach(enemy => enemy.StopShooting());
 
-			_loseWindow.MoneyCountText.SetText(1000);//
-			_loseWindow.AdTimerOutline.fillAmount = 1f;
-
-			_adTween?.Kill();
-			float reviveAdTime = _gameData.GameConfig.ReviveAdTime;
-
-			_adTween = _loseWindow.AdTimerOutline
-				.DOFillAmount(0f, reviveAdTime)
-				.OnUpdate(() => _loseWindow.TimerText.SetText(Mathf.CeilToInt(reviveAdTime - _adTween.Elapsed())));
-
-			_loseWindow.ReturnButton.Subscribe(LoadMenu);
-			_loseWindow.ContinueForAdButton.Subscribe(ShowReviveAd);
+			LoseWindow loseWindow = _gameData.UiService.GetWindow<LoseWindow>();
+			loseWindow.ReturnButton.Subscribe(LoadMenu);
+			loseWindow.ContinueForAdButton.Subscribe(ShowReviveAd);
 		}
 
 		private void ShowReviveAd()
@@ -465,11 +377,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			_tank.Revive();
 			_gameData.InputReader.Enable();
-			_adTween?.Kill();
 
-			_hudWindow.Enable();
-			_battleMenu.Enable();
-			_loseWindow.Disable();
+			_gameData.UiService.ToggleMenuOptions(true);
+			_gameData.UiService.GetWindow<LoseWindow>().Disable();
 		}
 
 		private void ViewReload(float time)
@@ -477,28 +387,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			time.ThrowIfNegative();
 
 			ZoomOut();
-
-			_hudWindow.AimButton.Disable();
-			_hudWindow.ReloadView.Enable();
-
-			SlicedFilledImage reloadFilling = _hudWindow.ReloadFilling;
-
-			reloadFilling.fillAmount = 0f;
-			_reloadTween?.Kill();
-
-			_reloadTween = DOTween.To(
-					() => reloadFilling.fillAmount,
-					value => reloadFilling.fillAmount = value,
-					1f,
-					time)
-				.OnComplete(OnComplete);
-
-			[MethodImpl(MethodImplOptions.AggressiveInlining)]
-			void OnComplete()
-			{
-				_hudWindow.AimButton.Enable();
-				_hudWindow.ReloadView.Disable();
-			}
+			_gameData.UiService.ShowReload(time);
 		}
 
 		private void ToggleAudio(bool isOn)

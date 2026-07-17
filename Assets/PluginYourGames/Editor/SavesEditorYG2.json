@@ -1,6 +1,6 @@
 {
     "MergeGridLevels": [
-        -1,
+        0,
         -1,
         -1,
         -1,
@@ -11,9 +11,9 @@
         -1
     ],
     "TankLevel": 0,
-    "Money": 1007000,
-    "BoughtTanksCount": 0,
-    "GameLevel": 2,
+    "Money": 1013000,
+    "BoughtTanksCount": 1,
+    "GameLevel": 3,
     "intExample": 5,
     "strExample": "Hello!",
     "boolExample": [
@@ -22,5 +22,5 @@
         false,
         false
     ],
-    "idSave": 5
+    "idSave": 16
 }

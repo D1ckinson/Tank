@@ -84,6 +84,63 @@ namespace Assets.Scripts.Tools.Base
 			}
 		}
 
+		public static void For<T>(this IReadOnlyList<T> collection, Action<T> action, int from = -1, int to = -1, int sign = 1)
+		{
+			collection.ThrowIfNull();
+			action.ThrowIfNull();
+
+			int lastIndex = collection.Count - 1;
+
+			if (lastIndex < 0)
+			{
+				return;
+			}
+
+			sign = sign >= 0 ? 1 : -1;
+
+			if (from == -1)
+			{
+				from = sign > 0 ? 0 : lastIndex;
+			}
+
+			if (to == -1)
+			{
+				to = sign > 0 ? lastIndex : 0;
+			}
+
+			from.ThrowIfOutOfRange(0, lastIndex);
+			to.ThrowIfOutOfRange(0, lastIndex);
+
+			if (sign > 0)
+			{
+				to.ThrowIfLessThan(from);
+
+				for (int i = from; i <= to; i++)
+				{
+					T item = collection[i];
+
+					if (item != null)
+					{
+						action.Invoke(item);
+					}
+				}
+			}
+			else
+			{
+				to.ThrowIfMoreThan(from);
+
+				for (int i = from; i >= to; i--)
+				{
+					T item = collection[i];
+
+					if (item != null)
+					{
+						action.Invoke(item);
+					}
+				}
+			}
+		}
+
 		public static void ForEachValues<TKey, TValue>(this Dictionary<TKey, TValue> pairs, Action<TValue> action)
 		{
 			foreach (TValue item in pairs.Values)

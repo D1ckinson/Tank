@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Tanks
 {
-	public class Tank : MonoBehaviour, IDamageable
+	public class Tank : MonoBehaviour, IDamageable, IPlayer
 	{
 		[SerializeField] private Animator _animator;
 		[SerializeField] private Transform[] _shootPoints;
@@ -39,6 +39,7 @@ namespace Assets.Game.Scripts.Tanks
 		public bool IsSpecialShootReady => ChargesCount >= ShootsToCharge;
 		public int MaxAmmoCount => _config != null ? _config.AmmoCount : 1;
 		public int ShootsToCharge => _config != null ? _config.ShootsToCharge : 1;
+		public Transform Position => transform;
 
 		private void Awake()
 		{
