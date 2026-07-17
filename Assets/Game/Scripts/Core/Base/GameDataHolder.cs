@@ -9,7 +9,6 @@ using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
-using UnityEngine.Audio;
 
 namespace Assets.Game.Scripts.Core.Base
 {
@@ -36,6 +35,7 @@ namespace Assets.Game.Scripts.Core.Base
 			public readonly ILevelSetter LevelSetter;
 			public readonly ITankFactory TankFactory;
 			public readonly IUiService UiService;
+			public readonly IAudioService AudioService;
 			public readonly InputReader InputReader;
 
 			private readonly Dictionary<Biome, ILevelConfig[]> _biomeLevels;
@@ -46,7 +46,6 @@ namespace Assets.Game.Scripts.Core.Base
 			public int CurrentLevelIndexInBiome => GetCurrentLevelIndexInBiome();
 			public float LevelProgressNormalized => GetLevelProgressNormalized();
 			public IUiConfig UiConfig { get; private set; }
-			public AudioMixer AudioMixer => GameConfig.AudioMixer;
 			public Biome CurrentBiome => GetCurrentBiome();
 			public Biome NextBiome => GetNextBiome();
 			public ILevelConfig[] CurrentBiomeConfigs => _biomeLevels[GetCurrentBiome()];
@@ -69,6 +68,7 @@ namespace Assets.Game.Scripts.Core.Base
 				LevelSetter = new LevelSetter(GameConfig);
 				TankFactory = new TankFactory(GameConfig);
 				UiService = new UiService(this);
+				AudioService = new AudioService(GameConfig.AudioMixer);
 
 				InputMap inputMap = new();
 				InputReader = new(inputMap);

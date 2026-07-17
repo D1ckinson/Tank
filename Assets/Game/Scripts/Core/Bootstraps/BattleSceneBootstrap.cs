@@ -118,7 +118,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			if (settingsWindow != null)
 			{
 				settingsWindow.ExitButton.Unsubscribe(CloseSettings);
-				settingsWindow.MuteToggle.Unsubscribe(ToggleAudio);
+				settingsWindow.MuteToggle.Unsubscribe(_gameData.AudioService.ToggleAudio);
 			}
 
 			MenuWindow menuWindow = uiService.GetWindow<MenuWindow>();
@@ -176,7 +176,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			restartWindow.ExitButton.Subscribe(CloseRestartWindow);
 
 			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
-			settingsWindow.MuteToggle.Subscribe(ToggleAudio);
+			settingsWindow.MuteToggle.Subscribe(_gameData.AudioService.ToggleAudio);
 			settingsWindow.ExitButton.Subscribe(CloseSettings);
 		}
 
@@ -388,16 +388,6 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			ZoomOut();
 			_gameData.UiService.ShowReload(time);
-		}
-
-		private void ToggleAudio(bool isOn)
-		{
-			const float MaxAudio = 80f;
-			const float MinAudio = 0f;
-
-			float value = isOn ? MaxAudio : MinAudio;
-
-			_gameData.AudioMixer.SetFloat(GameDataHolder.GameData.VolumeId, value);
 		}
 	}
 }

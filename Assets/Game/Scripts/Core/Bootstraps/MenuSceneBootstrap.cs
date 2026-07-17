@@ -67,14 +67,15 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			{
 				menuWindow.BuyTankButton.Button.Unsubscribe(BuyTank);
 				menuWindow.FightButton.Unsubscribe(LoadBattleScene);
-				menuWindow.SettingsButton.Subscribe(OpenSettings);
+				menuWindow.SettingsButton.Unsubscribe(OpenSettings);
 			}
 
 			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
 
 			if (settingsWindow != null)
 			{
-				settingsWindow.ExitButton.Subscribe(CloseSettings);
+				settingsWindow.ExitButton.Unsubscribe(CloseSettings);
+				settingsWindow.MuteToggle.Unsubscribe(_gameData.AudioService.ToggleAudio);
 			}
 
 			if (_mergePanel != null)
@@ -99,7 +100,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
 			settingsWindow.ExitButton.Subscribe(CloseSettings);
-			settingsWindow.MuteToggle.Subscribe(ToggleAudio);
+			settingsWindow.MuteToggle.Subscribe(_gameData.AudioService.ToggleAudio);
 		}
 
 		private void LoadBattleScene()
@@ -175,16 +176,6 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private void OpenSettings()
 		{
 			_gameData.UiService.ToggleMenuSettings(true);
-		}
-
-		private void ToggleAudio(bool isOn)
-		{
-			const float MaxAudio = 80f;
-			const float MinAudio = 0f;
-
-			float value = isOn ? MaxAudio : MinAudio;
-
-			_gameData.AudioMixer.SetFloat(GameDataHolder.GameData.VolumeId, value);
 		}
 	}
 }
