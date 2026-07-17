@@ -38,6 +38,44 @@ namespace Assets.Game.Scripts.Ui
 			return default;
 		}
 
+		public void CreateMenuUI(bool hasEmptyPanel)
+		{
+			MenuCanvas menuCanvas = Create<MenuCanvas>();
+
+			Create<MenuWindow>(menuCanvas.MenuContainer);
+			Create<SettingsWindow>(menuCanvas.SettingsContainer, false);
+
+			SetMenuWindowView();
+			UpdateBuyButtonView(hasEmptyPanel);
+		}
+
+		public void ToggleMenuSettings(bool isActive)
+		{
+			GetWindow<SettingsWindow>().SetActive(isActive);
+
+			MenuWindow menuWindow = GetWindow<MenuWindow>();
+			menuWindow.FightButton.SetActive(isActive == false);
+			menuWindow.BuyTankButton.SetActive(isActive == false);
+			menuWindow.SettingsButton.SetActive(isActive == false);
+		}
+
+		public void UpdateBuyButtonView(bool hasEmptyPanel)
+		{
+			int money = _data.Money;
+			int price = _data.TankPrice;
+			bool canBuy = hasEmptyPanel && money >= price;
+
+			MenuWindow menuWindow = GetWindow<MenuWindow>();
+			menuWindow.MoneyCountText.SetText(money);
+
+			BuyTankButton buyTankButton = menuWindow.BuyTankButton;
+			buyTankButton.PriceText.SetText(price);
+			buyTankButton.Button.interactable = canBuy;
+			buyTankButton.Notification.SetActive(canBuy);
+			buyTankButton.LevelNumber.SetText(_data.SpawnLevel);
+			buyTankButton.LevelProgressBar.value = _data.LevelProgressNormalized;
+		}
+
 		public void SetupTankUI(int maxAmmoCount, int shootsToCharge, int enemyCount)
 		{
 			maxAmmoCount.ThrowIfNegative();
@@ -225,7 +263,7 @@ namespace Assets.Game.Scripts.Ui
 
 			Type type = typeof(T);
 
-			if (_uiElements.TryGetValue(type, out UiElement previous))
+			if (_uiElements.TryGetValue(type, out UiElement previous) && previous != null)
 			{
 				previous.DestroyGameObject();
 			}

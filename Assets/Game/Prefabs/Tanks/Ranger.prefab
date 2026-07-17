@@ -181,7 +181,7 @@ GameObject:
   - component: {fileID: 9020359448176876023}
   - component: {fileID: 4177030344112816276}
   - component: {fileID: 3862748121530436040}
-  - component: {fileID: 5719540458521181970}
+  - component: {fileID: 7202574524659584884}
   m_Layer: 0
   m_Name: Ranger
   m_TagString: Untagged
@@ -244,7 +244,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!65 &5719540458521181970
+--- !u!65 &7202574524659584884
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -263,8 +263,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.3673222, y: 2.4644675, z: 3.9337656}
-  m_Center: {x: 0.046462417, y: 1.1968579, z: -0.29868662}
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2594443887832802848
 GameObject:
   m_ObjectHideFlags: 0

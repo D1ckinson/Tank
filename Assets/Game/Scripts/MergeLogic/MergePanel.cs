@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Assets.Scripts.Tools.Base;
 using TMPro;
 using UnityEngine;
@@ -11,12 +12,14 @@ namespace Assets.Game.Scripts.MergeLogic
 
 		private Transform _currentTankView;
 
-		[field: SerializeField] public TMP_Text TankLevelText { get; private set; }
-		[field: SerializeField] public TankPanel[] Panels { get; private set; }
-
 		public event Action PanelSetItem;
 		public event Action PanelCleaned;
 		public event Action<int> ItemIncreaseLevel;
+
+		[field: SerializeField] public TMP_Text TankLevelText { get; private set; }
+		[field: SerializeField] public TankPanel[] Panels { get; private set; }
+
+		public bool HasEmpty => Panels.Any(panel => panel.IsEmpty);
 
 		private void Awake()
 		{

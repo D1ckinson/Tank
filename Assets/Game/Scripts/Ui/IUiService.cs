@@ -6,6 +6,8 @@ namespace Assets.Game.Scripts.Ui
 	{
 		public void Cleanup();
 
+		public void CreateMenuUI(bool hasEmptyPanel);
+
 		public T GetWindow<T>() where T : UiElement;
 
 		public void SetupDroneUI();
@@ -26,7 +28,11 @@ namespace Assets.Game.Scripts.Ui
 
 		public void ToggleMenuOptions(bool isActive);
 
+		public void ToggleMenuSettings(bool isActive);
+		
 		public void UpdateAmmoView(int ammoCount);
+
+		public void UpdateBuyButtonView(bool hasEmptyPanel);
 
 		public void UpdateChargeView(int chargesCount);
 	}

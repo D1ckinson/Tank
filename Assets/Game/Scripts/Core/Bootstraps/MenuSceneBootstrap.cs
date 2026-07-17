@@ -1,7 +1,5 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using Assets.Game.Scripts.Core.Base;
-using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.MergeLogic;
@@ -16,9 +14,6 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 	{
 		private GameDataHolder.GameData _gameData;
 		private MergePanel _mergePanel;
-
-		private MenuWindow _menuWindow;
-		private SettingsWindow _settingsWindow;
 
 		private void Awake()
 		{
@@ -64,16 +59,22 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void OnDestroy()
 		{
-			if (_menuWindow != null)
+			IUiService uiService = _gameData.UiService;
+
+			MenuWindow menuWindow = uiService.GetWindow<MenuWindow>();
+
+			if (menuWindow != null)
 			{
-				_menuWindow.BuyTankButton.Button.Unsubscribe(BuyTank);
-				_menuWindow.FightButton.Unsubscribe(LoadBattleScene);
-				_menuWindow.SettingsButton.Subscribe(OpenSettings);
+				menuWindow.BuyTankButton.Button.Unsubscribe(BuyTank);
+				menuWindow.FightButton.Unsubscribe(LoadBattleScene);
+				menuWindow.SettingsButton.Subscribe(OpenSettings);
 			}
 
-			if (_settingsWindow != null)
+			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
+
+			if (settingsWindow != null)
 			{
-				_settingsWindow.ExitButton.Subscribe(CloseSettings);
+				settingsWindow.ExitButton.Subscribe(CloseSettings);
 			}
 
 			if (_mergePanel != null)
@@ -87,25 +88,18 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void CreateUi()
 		{
-			IUiConfig uiConfig = _gameData.UiConfig;
-			IGameConfig gameConfig = _gameData.GameConfig;
+			IUiService uiService = _gameData.UiService;
 
-			MenuCanvas menuCanvas = uiConfig.Get<MenuCanvas>().Instantiate();
+			uiService.CreateMenuUI(_mergePanel.HasEmpty);
 
-			_menuWindow = uiConfig.Get<MenuWindow>().Instantiate(menuCanvas.MenuContainer);
-			_settingsWindow = uiConfig.Get<SettingsWindow>().Instantiate(menuCanvas.SettingsContainer);
+			MenuWindow menuWindow = uiService.GetWindow<MenuWindow>();
+			menuWindow.FightButton.Subscribe(LoadBattleScene);
+			menuWindow.BuyTankButton.Button.Subscribe(BuyTank);
+			menuWindow.SettingsButton.Subscribe(OpenSettings);
 
-			SetMenuWindowView(_menuWindow, uiConfig.Get<LevelView>(), _gameData);
-
-			_menuWindow.FightButton.Subscribe(LoadBattleScene);
-			_menuWindow.BuyTankButton.Button.Subscribe(BuyTank);
-			_menuWindow.SettingsButton.Subscribe(OpenSettings);
-
-			_settingsWindow.ExitButton.Subscribe(CloseSettings);
-			_settingsWindow.MuteToggle.Subscribe(ToggleAudio);
-
-			UpdateBuyButtonView();
-			_settingsWindow.Disable();
+			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
+			settingsWindow.ExitButton.Subscribe(CloseSettings);
+			settingsWindow.MuteToggle.Subscribe(ToggleAudio);
 		}
 
 		private void LoadBattleScene()
@@ -128,12 +122,10 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			}
 
 			MergeItem item = _gameData.GameConfig.MergeItem.Instantiate();
-
 			item.Init(_gameData.GameConfig.Tanks, _gameData.SpawnLevel, panel);
 			panel.SetItem(item);
 
 			ISaveService saveService = _gameData.SaveService;
-
 			saveService.SpendMoney(_gameData.TankPrice);
 			saveService.IncreaseBoughtTanksCount();
 			saveService.SaveField(_mergePanel.Panels);
@@ -163,10 +155,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			IGameConfig gameConfig = _gameData.GameConfig;
 			ISaveService saveService = _gameData.SaveService;
 
-			Tank[] tanks = gameConfig.Tanks;
-
 			int tankLevel = saveService.TankLevel;
-			Tank tank = tanks.GetCyclic(tankLevel).Instantiate();
+			Tank tank = gameConfig.Tanks.GetCyclic(tankLevel).Instantiate();
 
 			_mergePanel.SetCurrentTankView(tank.transform);
 			_mergePanel.TankLevelText.SetText(tankLevel);
@@ -174,39 +164,17 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void UpdateBuyButtonView()
 		{
-			BuyTankButton buyTankButton = _menuWindow.BuyTankButton;
-			ISaveService saveService = _gameData.SaveService;
-
-			int price = _gameData.TankPrice;
-
-			bool canBuy = _mergePanel.Panels.Any(panel => panel.IsEmpty)
-				&& saveService.Money >= price;
-
-			buyTankButton.Button.interactable = canBuy;
-			buyTankButton.Notification.SetActive(canBuy);
-			buyTankButton.LevelNumber.SetText(_gameData.SpawnLevel);
-			buyTankButton.PriceText.SetText(price);
-			buyTankButton.LevelProgressBar.value = _gameData.LevelProgressNormalized;
-
-			_menuWindow.MoneyCountText.SetText(saveService.Money);
+			_gameData.UiService.UpdateBuyButtonView(_mergePanel.HasEmpty);
 		}
 
 		private void CloseSettings()
 		{
-			_settingsWindow.Disable();
-
-			_menuWindow.FightButton.Enable();
-			_menuWindow.BuyTankButton.Enable();
-			_menuWindow.SettingsButton.Enable();
+			_gameData.UiService.ToggleMenuSettings(false);
 		}
 
 		private void OpenSettings()
 		{
-			_settingsWindow.Enable();
-
-			_menuWindow.FightButton.Disable();
-			_menuWindow.BuyTankButton.Disable();
-			_menuWindow.SettingsButton.Disable();
+			_gameData.UiService.ToggleMenuSettings(true);
 		}
 
 		private void ToggleAudio(bool isOn)
@@ -217,48 +185,6 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			float value = isOn ? MaxAudio : MinAudio;
 
 			_gameData.AudioMixer.SetFloat(GameDataHolder.GameData.VolumeId, value);
-		}
-
-		protected void SetMenuWindowView(MenuWindow menuWindow, LevelView levelViewPrefab, IUiServiceData data)
-		{
-			menuWindow.MoneyCountText.SetText(data.Money);
-			menuWindow.CurrentBiomeIcon.sprite = data.BiomeIcons[data.CurrentBiome];
-			menuWindow.NextBiomeIcon.sprite = data.BiomeIcons[data.NextBiome];
-
-			int levelIndex = data.CurrentLevelIndexInBiome;
-			ILevelConfig[] levelConfigs = data.CurrentBiomeConfigs;
-
-			IReadOnlyDictionary<LevelStatus, Sprite> levelStatusIcons = data.LevelStatusIcons;
-			IReadOnlyDictionary<LevelParameter, Sprite> levelParameterIcons = data.LevelParameterIcons;
-
-			for (int i = 0; i < levelConfigs.Length; i++)
-			{
-				LevelView levelView = levelViewPrefab.Instantiate(menuWindow.LevelProgressGroup);
-				ILevelConfig levelConfig = levelConfigs[i];
-
-				if (levelParameterIcons.TryGetValue(levelConfig.LevelParameter, out Sprite icon))
-				{
-					levelView.AdditionalIcon.sprite = icon;
-					levelView.AdditionalIcon.Enable();
-				}
-
-				LevelStatus levelStatus;
-
-				if (i < levelIndex)
-				{
-					levelStatus = LevelStatus.Done;
-				}
-				else if (i == levelIndex)
-				{
-					levelStatus = LevelStatus.Current;
-				}
-				else
-				{
-					levelStatus = LevelStatus.Locked;
-				}
-
-				levelView.LevelIcon.sprite = levelStatusIcons[levelStatus];
-			}
 		}
 	}
 }

@@ -8,7 +8,10 @@ namespace Assets.Game.Scripts.Core.Interfaces
 	public interface IUiServiceData
 	{
 		public int Money { get; }
+		public int TankPrice { get; }
+		public int SpawnLevel { get; }
 		public int CurrentLevelIndexInBiome { get; }
+		public float LevelProgressNormalized { get; }
 		public IUiConfig UiConfig { get; }
 		public Biome NextBiome { get; }
 		public Biome CurrentBiome { get; }
