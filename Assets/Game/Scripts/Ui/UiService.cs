@@ -94,8 +94,9 @@ namespace Assets.Game.Scripts.Ui
 			hudWindow.EnemiesCountText.SetText(enemyCount);
 		}
 
-		public void SetupDroneUI()
+		public void SetupDroneUI(int enemyCount)
 		{
+			CreateBattleUI();
 			GetWindow<HudWindow>().HealthBar.Disable();
 		}
 
@@ -240,10 +241,15 @@ namespace Assets.Game.Scripts.Ui
 			}
 		}
 
-		public void Cleanup()
+		public void DisableAll()
 		{
-			_bulletIcons = null;
-			_chargeIcons = null;
+			foreach (UiElement element in _uiElements.Values)
+			{
+				if (element != null)
+				{
+					element.Disable();
+				}
+			}
 		}
 
 		private T Create<T>(Transform parent = null, bool isActive = true)

@@ -13,6 +13,7 @@ public enum SceneName
 	Init,
 	Menu,
 	Battle,
+	Drone,
 }
 
 public static class SceneNameExtension

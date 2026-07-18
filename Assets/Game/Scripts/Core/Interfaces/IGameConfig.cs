@@ -10,19 +10,20 @@ namespace Assets.Game.Scripts.Core.Interfaces
 {
 	public interface IGameConfig : ILevelSetterData, ITankFactoryData
 	{
-		public MergePanel MergePanel { get; }
-		public Tank[] Tanks { get; }
 		public MergeItem MergeItem { get; }
+		public MergePanel MergePanel { get; }
 		public AudioMixer AudioMixer { get; }
+		public Tank[] Tanks { get; }
 		public int TankPrice { get; }
+		public int DroneCount { get; }
 		public int TanksForLevelUp { get; }
 		public float ReviveAdTime { get; }
 		public Biome[] BiomeOrder { get; }
-		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment { get; }
-		public IReadOnlyDictionary<Biome, Sprite> BiomeIcons { get; }
-		public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons { get; }
-		public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons { get; }
 		public IReadOnlyDictionary<Icon, Sprite> Icons { get; }
+		public IReadOnlyDictionary<Biome, Sprite> BiomeIcons { get; }
 		public IReadOnlyDictionary<Biome, Material[]> EnemyMaterials { get; }
+		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment { get; }
+		public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons { get; }
+		public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons { get; }
 	}
 }

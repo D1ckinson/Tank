@@ -4,36 +4,21 @@ namespace Assets.Game.Scripts.Ui
 {
 	public interface IUiService
 	{
-		public void Cleanup();
-
-		public void CreateMenuUI(bool hasEmptyPanel);
-
-		public T GetWindow<T>() where T : UiElement;
-
-		public void SetupDroneUI();
-
-		public void SetupTankUI(int maxAmmoCount, int shootsToCharge, int enemyCount);
-
-		public void ShowLoseWindow(int money, float reviveTime);
-
-		public void ShowReload(float reloadTime);
-
-		public void ShowVictoryWindow(int earnedMoney, int totalMoney, int level, LevelParameter parameter);
-
-		public void ShowZoomIn();
-
-		public void ShowZoomOut();
-
-		public void ToggleMenuButtons(bool isActive);
-
-		public void ToggleMenuOptions(bool isActive);
-
-		public void ToggleMenuSettings(bool isActive);
-		
-		public void UpdateAmmoView(int ammoCount);
-
-		public void UpdateBuyButtonView(bool hasEmptyPanel);
-
-		public void UpdateChargeView(int chargesCount);
+		void CreateMenuUI(bool hasEmptyPanel);
+		void DisableAll();
+		T GetWindow<T>() where T : UiElement;
+		void SetupDroneUI(int enemyCount);
+		void SetupTankUI(int maxAmmoCount, int shootsToCharge, int enemyCount);
+		void ShowLoseWindow(int money, float reviveTime);
+		void ShowReload(float reloadTime);
+		void ShowVictoryWindow(int earnedMoney, int totalMoney, int level, LevelParameter parameter);
+		void ShowZoomIn();
+		void ShowZoomOut();
+		void ToggleMenuButtons(bool isActive);
+		void ToggleMenuOptions(bool isActive);
+		void ToggleMenuSettings(bool isActive);
+		void UpdateAmmoView(int ammoCount);
+		void UpdateBuyButtonView(bool hasEmptyPanel);
+		void UpdateChargeView(int chargesCount);
 	}
 }

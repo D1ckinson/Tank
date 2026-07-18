@@ -105,7 +105,16 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void LoadBattleScene()
 		{
-			SceneName.Battle.Load();
+			switch (_gameData.CurrentLevelConfigs.LevelParameter)
+			{
+				case Enums.LevelParameter.Drone:
+					SceneName.Drone.Load();
+					break;
+
+				default:
+					SceneName.Battle.Load();
+					break;
+			}
 		}
 
 		private void SaveField()

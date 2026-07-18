@@ -149,22 +149,17 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private void CreateUi()
 		{
 			_levelParameter = _gameData.CurrentLevelConfigs.LevelParameter;
+
 			IUiService uiService = _gameData.UiService;
 			int enemyCount = _levelEnvironment.Enemies.Length;
 
-			switch (_levelParameter)
-			{
-				case LevelParameter.Drone:
-					SetupDroneUI(enemyCount);
-					break;
-
-				default:
-					SetupTankUI(enemyCount);
-					break;
-			}
-
+			uiService.SetupTankUI(_tank.MaxAmmoCount, _tank.ShootsToCharge, enemyCount);
 			uiService.GetWindow<AimWindow>().BackButton.Subscribe(CancelFire);
 			uiService.GetWindow<MenuWindow>().SettingsButton.Subscribe(OpenSettings);
+
+			AimButton aimButton = uiService.GetWindow<HudWindow>().AimButton;
+			aimButton.PointerDown += ZoomIn;
+			aimButton.PointerUp += Fire;
 
 			BattleMenu battleMenu = uiService.GetWindow<BattleMenu>();
 			battleMenu.SettingButton.Subscribe(OpenSettings);
@@ -178,21 +173,6 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
 			settingsWindow.MuteToggle.Subscribe(_gameData.AudioService.ToggleAudio);
 			settingsWindow.ExitButton.Subscribe(CloseSettings);
-		}
-
-		private void SetupTankUI(int enemyCount)
-		{
-			IUiService uiService = _gameData.UiService;
-			uiService.SetupTankUI(_tank.MaxAmmoCount, _tank.ShootsToCharge, enemyCount);
-
-			AimButton aimButton = uiService.GetWindow<HudWindow>().AimButton;
-			aimButton.PointerDown += ZoomIn;
-			aimButton.PointerUp += Fire;
-		}
-
-		private void SetupDroneUI(int enemyCount)
-		{
-			_gameData.UiService.SetupDroneUI();
 		}
 
 		private void OpenSettings()
