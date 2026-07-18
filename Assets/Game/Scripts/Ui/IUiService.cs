@@ -9,6 +9,7 @@ namespace Assets.Game.Scripts.Ui
 		T GetWindow<T>() where T : UiElement;
 		void SetupDroneUI(int enemyCount);
 		void SetupTankUI(int maxAmmoCount, int shootsToCharge, int enemyCount);
+		void ShowDroneHud();
 		void ShowLoseWindow(int money, float reviveTime);
 		void ShowReload(float reloadTime);
 		void ShowVictoryWindow(int earnedMoney, int totalMoney, int level, LevelParameter parameter);

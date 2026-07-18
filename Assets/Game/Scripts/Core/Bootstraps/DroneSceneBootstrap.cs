@@ -15,6 +15,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 	{
 		[SerializeField] private DroneOperator _operator;
 		[SerializeField] private Drone _drone;
+		[SerializeField] private Transform _postProcessing;
 
 		private GameDataHolder.GameData _gameData;
 		private LevelEnvironment _levelEnvironment;
@@ -28,6 +29,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			_gameData = FindObjectOfType<GameDataHolder>().Data;
 			_camera = Camera.main;
+
+			_postProcessing.Disable();
 		}
 
 		private void Start()
@@ -276,12 +279,14 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_droneCount--;
 			_drone.Fly();
 
-			_gameData.UiService.DisableAll();
+			_gameData.UiService.ShowDroneHud();
 			_levelEnvironment.OrbitCamera.enabled = false;
 
 			Transform cameraPosition = _drone.CameraPosition;
 			_camera.transform.SetParent(cameraPosition);
 			_camera.SetPositionAndRotation(cameraPosition);
+
+			_postProcessing.Enable();
 		}
 
 		private void RotateDrone(Vector2 vector)

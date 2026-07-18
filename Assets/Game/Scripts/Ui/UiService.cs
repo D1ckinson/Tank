@@ -96,7 +96,9 @@ namespace Assets.Game.Scripts.Ui
 
 		public void SetupDroneUI(int enemyCount)
 		{
-			CreateBattleUI();
+			BattleCanvas battleCanvas = CreateBattleUI();
+
+			Create<DroneHud>(battleCanvas.DroneHudContainer, false);
 			GetWindow<HudWindow>().HealthBar.Disable();
 		}
 
@@ -250,6 +252,19 @@ namespace Assets.Game.Scripts.Ui
 					element.Disable();
 				}
 			}
+
+			BattleCanvas battleCanvas = GetWindow<BattleCanvas>();
+
+			if (battleCanvas != null)
+			{
+				battleCanvas.Enable();
+			}
+		}
+
+		public void ShowDroneHud()
+		{
+			DisableAll();
+			GetWindow<DroneHud>().Enable();
 		}
 
 		private T Create<T>(Transform parent = null, bool isActive = true)
@@ -279,7 +294,7 @@ namespace Assets.Game.Scripts.Ui
 			return uiElement;
 		}
 
-		private void CreateBattleUI()
+		private BattleCanvas CreateBattleUI()
 		{
 			BattleCanvas battleCanvas = Create<BattleCanvas>();
 			HudWindow hudWindow = Create<HudWindow>(battleCanvas.HudContainer);
@@ -301,6 +316,8 @@ namespace Assets.Game.Scripts.Ui
 			hudWindow.HealthBar.Disable();
 			hudWindow.ReloadView.Disable();
 			hudWindow.KillCountView.Disable();
+
+			return battleCanvas;
 		}
 
 		private IconContainer[] CreateIconGroup(int count, Icon icon, Transform parent)
