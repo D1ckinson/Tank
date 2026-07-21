@@ -4,5 +4,6 @@
 	{
 		Bullet,
 		Charge,
+		Drone,
 	}
 }

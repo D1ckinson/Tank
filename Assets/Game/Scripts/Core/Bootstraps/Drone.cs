@@ -1,17 +1,37 @@
 ﻿using System;
+using Assets.Game.Scripts.Core.Interfaces;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Core.Bootstraps
 {
 	public class Drone : MonoBehaviour
 	{
+		[SerializeField][Min(0.1f)] private float _speed = 5f;
+		[SerializeField][Min(0.1f)] private float _damage = 50f;
+		[SerializeField][Min(0.1f)] private float _damageRadius = 5f;
+		[SerializeField][Min(0.1f)] private float _lifeTime = 4f;
+
+		private Vector3 _defaultPosition;
 		private Camera _camera;
+		private float _deathTimer;
 
 		public event Action Exploded;
 
 		[field: SerializeField] public Transform CameraPosition { get; private set; }
 
 		public bool IsFlying { get; private set; }
+
+#if UNITY_EDITOR
+		private void OnDrawGizmos()
+		{
+			Gizmos.DrawWireSphere(transform.position, _damageRadius);
+		}
+#endif
+
+		private void Awake()
+		{
+			_defaultPosition = transform.localPosition;
+		}
 
 		private void Start()
 		{
@@ -23,12 +43,48 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			if (IsFlying == false)
 			{
 				transform.rotation = _camera.transform.rotation;
+
+				return;
 			}
+
+			float deltaTime = Time.deltaTime;
+
+			transform.position += _speed * deltaTime * transform.forward;
+			_deathTimer -= deltaTime;
+
+			if (_deathTimer <= 0f)
+			{
+				Explode();
+			}
+		}
+
+		private void OnTriggerEnter(Collider _)
+		{
+			Explode();
 		}
 
 		public void Fly()
 		{
 			IsFlying = true;
+			_deathTimer = _lifeTime;
+		}
+
+		private void Explode()
+		{
+			Collider[] colliders = Physics.OverlapSphere(transform.position, _damageRadius);
+
+			foreach (Collider collider in colliders)
+			{
+				if (collider.TryGetComponent(out IDamageable damageable))
+				{
+					damageable.TakeDamage(_damage);
+				}
+			}
+
+			IsFlying = false;
+			transform.localPosition = _defaultPosition;
+
+			Exploded?.Invoke();
 		}
 	}
 }

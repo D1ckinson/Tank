@@ -7,7 +7,8 @@ namespace Assets.Game.Scripts.Ui
 		void CreateMenuUI(bool hasEmptyPanel);
 		void DisableAll();
 		T GetWindow<T>() where T : UiElement;
-		void SetupDroneUI(int enemyCount);
+		void HideDroneHud(int droneCount);
+		void SetupDroneUI(int enemyCount, int droneCount);
 		void SetupTankUI(int maxAmmoCount, int shootsToCharge, int enemyCount);
 		void ShowDroneHud();
 		void ShowLoseWindow(int money, float reviveTime);

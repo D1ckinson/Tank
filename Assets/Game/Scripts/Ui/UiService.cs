@@ -17,6 +17,7 @@ namespace Assets.Game.Scripts.Ui
 
 		private IconContainer[] _bulletIcons;
 		private IconContainer[] _chargeIcons;
+		private IconContainer[] _droneIcons;
 
 		private Tween _reloadTween;
 		private Tween _adTween;
@@ -94,12 +95,18 @@ namespace Assets.Game.Scripts.Ui
 			hudWindow.EnemiesCountText.SetText(enemyCount);
 		}
 
-		public void SetupDroneUI(int enemyCount)
+		public void SetupDroneUI(int enemyCount, int droneCount)
 		{
 			BattleCanvas battleCanvas = CreateBattleUI();
 
 			Create<DroneHud>(battleCanvas.DroneHudContainer, false);
-			GetWindow<HudWindow>().HealthBar.Disable();
+
+			HudWindow hudWindow = GetWindow<HudWindow>();
+			hudWindow.HealthBar.Disable();
+			hudWindow.KillCountText.SetText(0);
+			hudWindow.EnemiesCountText.SetText(enemyCount);
+
+			_droneIcons = CreateIconGroup(droneCount, Icon.Drone, hudWindow.DroneIconGroup);
 		}
 
 		public void UpdateAmmoView(int ammoCount)
@@ -265,6 +272,23 @@ namespace Assets.Game.Scripts.Ui
 		{
 			DisableAll();
 			GetWindow<DroneHud>().Enable();
+		}
+
+		public void HideDroneHud(int droneCount)
+		{
+			GetWindow<DroneHud>().Disable();
+			GetWindow<BattleMenu>().Enable();
+
+			HudWindow hudWindow = GetWindow<HudWindow>();
+			hudWindow.KillCountView.Enable();
+			hudWindow.Enable();
+
+			_droneIcons.ForEach(ComponentAction.Disable);
+
+			for (int i = 0; i < droneCount; i++)
+			{
+				_droneIcons[i].Enable();
+			}
 		}
 
 		private T Create<T>(Transform parent = null, bool isActive = true)

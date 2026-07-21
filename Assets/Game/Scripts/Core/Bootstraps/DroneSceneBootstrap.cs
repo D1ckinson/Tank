@@ -153,7 +153,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			IUiService uiService = _gameData.UiService;
 			int enemyCount = _levelEnvironment.Enemies.Length;
 
-			uiService.SetupDroneUI(enemyCount);
+			uiService.SetupDroneUI(enemyCount, _droneCount);
 			uiService.GetWindow<MenuWindow>().SettingsButton.Subscribe(OpenSettings);
 
 			AimButton aimButton = uiService.GetWindow<HudWindow>().AimButton;
@@ -229,11 +229,6 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			_killCount++;
 			_gameData.UiService.GetWindow<HudWindow>().KillCountText.SetText(_killCount);
-
-			if (_killCount == _levelEnvironment.Enemies.Length)
-			{
-				ShowVictoryWindow();
-			}
 		}
 
 		private void ShowVictoryWindow()
@@ -278,6 +273,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			_droneCount--;
 			_drone.Fly();
+			_operator.LaunchDrone();
 
 			_gameData.UiService.ShowDroneHud();
 			_levelEnvironment.OrbitCamera.enabled = false;
@@ -305,19 +301,34 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void OnDronesExplode()
 		{
+			_camera.transform.parent = null;
+			_levelEnvironment.OrbitCamera.enabled = true;
+			_postProcessing.Disable();
+
+			IUiService uiService = _gameData.UiService;
+			uiService.HideDroneHud(_droneCount);
+
+			if (_killCount == _levelEnvironment.Enemies.Length)
+			{
+				ShowVictoryWindow();
+
+				return;
+			}
+
 			if (_droneCount > 0)
 			{
 				return;
 			}
 
 			_gameData.InputReader.Disable();
-
 			int money = 1000;//
 
-			_gameData.UiService.ShowLoseWindow(money, _gameData.GameConfig.ReviveAdTime);
 			_levelEnvironment.Enemies.ForEach(enemy => enemy.StopShooting());
 
-			LoseWindow loseWindow = _gameData.UiService.GetWindow<LoseWindow>();
+			uiService.ShowLoseWindow(money, _gameData.GameConfig.ReviveAdTime);
+			uiService.GetWindow<DroneHud>().Disable();
+
+			LoseWindow loseWindow = uiService.GetWindow<LoseWindow>();
 			loseWindow.ReturnButton.Subscribe(LoadMenu);
 			loseWindow.ContinueForAdButton.Subscribe(ShowReviveAd);
 		}
@@ -332,8 +343,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_droneCount = _gameData.GameConfig.DroneCount;
 			_gameData.InputReader.Enable();
 
-			_gameData.UiService.ToggleMenuOptions(true);
-			_gameData.UiService.GetWindow<LoseWindow>().Disable();
+			IUiService uiService = _gameData.UiService;
+
+			uiService.ToggleMenuOptions(true);
+			uiService.GetWindow<LoseWindow>().Disable();
+			uiService.HideDroneHud(_droneCount);
 		}
 	}
 }

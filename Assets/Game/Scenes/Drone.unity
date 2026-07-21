@@ -259,7 +259,7 @@ Transform:
   m_GameObject: {fileID: 583165560}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.2936413, y: 3.5425818, z: 0.61632913}
+  m_LocalPosition: {x: 0, y: 100, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -616,7 +616,7 @@ Transform:
   m_GameObject: {fileID: 1942522273}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 100, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -674,6 +674,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6381653782228477546, guid: cf3aa203fdef41148868a857f4c27bfa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6381653782228477546, guid: cf3aa203fdef41148868a857f4c27bfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.977
+      objectReference: {fileID: 0}
+    - target: {fileID: 6381653782228477546, guid: cf3aa203fdef41148868a857f4c27bfa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.461
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -722,12 +734,12 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.7731296
-  m_Center: {x: 0, y: -0.050414443, z: -0.17645597}
+  m_Radius: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &1247307945073937199
 Transform:
   m_ObjectHideFlags: 0
@@ -3981,6 +3993,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 935cf2ec8ec6c3842b27b82a90bcd590, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _speed: 20
+  _damage: 50
+  _damageRadius: 5
+  _lifeTime: 4
   <CameraPosition>k__BackingField: {fileID: 8077302216055211553}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

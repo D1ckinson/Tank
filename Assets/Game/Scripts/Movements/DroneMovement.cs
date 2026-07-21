@@ -1,5 +1,7 @@
-﻿using SplineMesh;
+﻿using System;
+using SplineMesh;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Assets.Game.Scripts.Movements
 {
@@ -17,6 +19,8 @@ namespace Assets.Game.Scripts.Movements
 		private float _wobbleOffsetZ;
 		private Vector3 _arrivalPosition;
 
+		public event Action StoppedAtNode;
+
 		protected override void Update()
 		{
 			base.Update();
@@ -25,6 +29,11 @@ namespace Assets.Game.Scripts.Movements
 			{
 				Wobble();
 			}
+		}
+
+		private void OnDestroy()
+		{
+			StoppedAtNode = null;
 		}
 
 		protected override void OnStart()
@@ -54,6 +63,8 @@ namespace Assets.Game.Scripts.Movements
 		{
 			CurveSample sample = Spline.GetSample((int)SplineRate);
 			_arrivalPosition = Spline.transform.TransformPoint(sample.location);
+
+			StoppedAtNode?.Invoke();
 		}
 
 		private void Wobble()

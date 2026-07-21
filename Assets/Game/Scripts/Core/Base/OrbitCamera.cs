@@ -53,6 +53,8 @@ public class OrbitCamera : MonoBehaviour
 	{
 		_camera = Camera.main;
 		_defaultFov = _camera.fieldOfView;
+
+		AdjustCameraViewport();
 	}
 
 	private void LateUpdate()
@@ -110,5 +112,23 @@ public class OrbitCamera : MonoBehaviour
 		_angleY.ClampThis(_minVerticalAngle, _maxVerticalAngle);
 
 		_hasInput = true;
+	}
+
+	private void AdjustCameraViewport()
+	{
+		float targetAspect = 9f / 16f;
+		float currentAspect = (float)Screen.width / Screen.height;
+
+		if (currentAspect > targetAspect)
+		{
+			float normalizedWidth = targetAspect / currentAspect;
+			float xOffset = (1f - normalizedWidth) / 2f;
+
+			_camera.rect = new Rect(xOffset, 0f, normalizedWidth, 1f);
+		}
+		else
+		{
+			_camera.rect = new Rect(0f, 0f, 1f, 1f);
+		}
 	}
 }
