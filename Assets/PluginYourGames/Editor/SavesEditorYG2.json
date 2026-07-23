@@ -11,9 +11,9 @@
         -1
     ],
     "TankLevel": 0,
-    "Money": 1001000,
+    "Money": 1006000,
     "BoughtTanksCount": 0,
-    "GameLevel": 1,
+    "GameLevel": 11,
     "intExample": 5,
     "strExample": "Hello!",
     "boolExample": [
@@ -22,5 +22,5 @@
         false,
         false
     ],
-    "idSave": 3
+    "idSave": 13
 }

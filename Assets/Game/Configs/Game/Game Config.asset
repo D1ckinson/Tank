@@ -46,7 +46,7 @@ MonoBehaviour:
     - Key: 2
       Value: {r: 0, g: 0.70980394, b: 0.99215686, a: 1}
     - Key: 3
-      Value: {r: 0, g: 0.70980394, b: 0.99215686, a: 1}
+      Value: {r: 0.47843137, g: 0.79607844, b: 0.99215686, a: 1}
   _skyboxes:
     _serializedList:
     - Key: 1

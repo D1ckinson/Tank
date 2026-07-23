@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a6b857b83dd10844b9a8910d7eff06d, type: 3}
   m_Name: Level Config 9
   m_EditorClassIdentifier: 
-  <Environment>k__BackingField: {fileID: 8660699740859572234, guid: f879da11fc88f534e8fff66e3b15ac45, type: 3}
-  <Biome>k__BackingField: 2
+  <Environment>k__BackingField: {fileID: 8660699740859572234, guid: d7e9e7a6770520347a11699fb4df484c, type: 3}
+  <Biome>k__BackingField: 3
   <LevelParameter>k__BackingField: 0
