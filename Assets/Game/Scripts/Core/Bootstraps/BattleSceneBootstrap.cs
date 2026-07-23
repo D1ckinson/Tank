@@ -48,7 +48,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			foreach (Enemy enemy in enemies)
 			{
 				enemy.Init(_tank);
-				enemy.Died += IncreaseEnemyCounter;
+				enemy.Health.Died += IncreaseEnemyCounter;
 
 				MaterialReplacer[] materialReplacers = enemy.MaterialReplacers;
 
@@ -141,7 +141,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			{
 				if (enemy != null)
 				{
-					enemy.Died -= IncreaseEnemyCounter;
+					enemy.Health.Died -= IncreaseEnemyCounter;
 				}
 			}
 		}
@@ -231,9 +231,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			ZoomOut();
 		}
 
-		private void IncreaseEnemyCounter(Enemy enemy)
+		private void IncreaseEnemyCounter(Health health)
 		{
-			enemy.Died -= IncreaseEnemyCounter;
+			health.Died -= IncreaseEnemyCounter;
 
 			_killCount++;
 			_gameData.UiService.GetWindow<HudWindow>().KillCountText.SetText(_killCount);

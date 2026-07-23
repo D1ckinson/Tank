@@ -29,7 +29,7 @@ namespace Assets.Game.Scripts.Enemies
 			}
 		}
 
-		private void Explode()
+		private void Explode(Health _)
 		{
 			Collider[] colliders = Physics.OverlapSphere(transform.position, _damageRadius);
 

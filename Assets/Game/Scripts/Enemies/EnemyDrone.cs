@@ -9,7 +9,6 @@ namespace Assets.Game.Scripts.Enemies
 		[SerializeField] private DroneMovement _movement;
 		[SerializeField] private Shooter[] _shooters;
 		[SerializeField] private Propeller[] _propellers;
-		[SerializeField] private Health _health;
 		[SerializeField] private Rotator _rotator;
 
 		private int _currentShooterIndex;
@@ -23,7 +22,7 @@ namespace Assets.Game.Scripts.Enemies
 
 		private void Start()
 		{
-			_health.Died += OnDeath;
+			Health.Died += OnDeath;
 			_movement.StoppedAtNode += OnStoppedAtNode;
 
 			_shooters.ForEach(shooter => shooter.BurstEnd += OnBurstEnd);
@@ -60,10 +59,9 @@ namespace Assets.Game.Scripts.Enemies
 			_shooters.ForEach(shooter => shooter.SetTarget(TankPosition));
 		}
 
-		private void OnDeath()
+		private void OnDeath(Health _)
 		{
 			StopShooting();
-			CallDied();
 			_propellers.ForEach(propeller => propeller.Disable());
 		}
 

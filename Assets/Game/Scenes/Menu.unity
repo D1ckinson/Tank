@@ -330,6 +330,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boss Submarine
       objectReference: {fileID: 0}
+    - target: {fileID: 4552885982884587458, guid: 4509b5718398c494a8a761b63d141b75, type: 3}
+      propertyPath: <Spline>k__BackingField
+      value: 
+      objectReference: {fileID: 406446930}
     - target: {fileID: 4871221471228421555, guid: 4509b5718398c494a8a761b63d141b75, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.9525146
@@ -7478,6 +7482,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2910661766086717330, guid: 29e7ee25cb59ca34299cecfee2016cb8, type: 3}
+      propertyPath: <Spline>k__BackingField
+      value: 
+      objectReference: {fileID: 406446930}
     - target: {fileID: 3153690583524925852, guid: 29e7ee25cb59ca34299cecfee2016cb8, type: 3}
       propertyPath: m_Name
       value: Boot

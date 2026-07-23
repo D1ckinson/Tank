@@ -16,7 +16,7 @@ namespace Assets.Game.Scripts.Enemies
 
 		private float _currentHealth;
 
-		public event Action Died;
+		public event Action<Health> Died;
 
 		private void Awake()
 		{
@@ -49,7 +49,7 @@ namespace Assets.Game.Scripts.Enemies
 				return;
 			}
 
-			Died?.Invoke();
+			Died?.Invoke(this);
 
 			if (_deathReactor != null)
 			{

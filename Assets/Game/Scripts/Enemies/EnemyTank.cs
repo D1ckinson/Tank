@@ -7,12 +7,11 @@ namespace Assets.Game.Scripts.Enemies
 	{
 		[SerializeField] private Shooter _shooter;
 		[SerializeField] private Rotator _barrelRotator;
-		[SerializeField] private Health _health;
 		[SerializeField] private PathMovement _movement;
 
 		private void Start()
 		{
-			_health.Died += OnDie;
+			Health.Died += OnDie;
 		}
 
 		public override void StopShooting()
@@ -26,11 +25,10 @@ namespace Assets.Game.Scripts.Enemies
 			_shooter.StartShooting();
 		}
 
-		private void OnDie()
+		private void OnDie(Health _)
 		{
 			_shooter.StopShooting();
 			_movement.StopMoving();
-			CallDied();
 		}
 	}
 }

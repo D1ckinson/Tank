@@ -12,10 +12,9 @@ namespace Assets.Game.Scripts.Enemies
 		private IPlayer _player;
 
 		[field: SerializeField] public MaterialReplacer[] MaterialReplacers { get; private set; }
+		[field: SerializeField] public Health Health { get; private set; }
 
 		public Transform TankPosition => _player == null ? transform : _player.Position;
-
-		public event Action<Enemy> Died;
 
 		protected event Action Destroyed;
 
@@ -30,7 +29,6 @@ namespace Assets.Game.Scripts.Enemies
 			Destroyed?.Invoke();
 
 			Destroyed = null;
-			Died = null;
 		}
 
 		public void Init(IPlayer player)
@@ -42,11 +40,6 @@ namespace Assets.Game.Scripts.Enemies
 		}
 
 		public abstract void StopShooting();
-
-		protected void CallDied()
-		{
-			Died?.Invoke(this);
-		}
 
 		protected abstract void OnTankFire();
 	}

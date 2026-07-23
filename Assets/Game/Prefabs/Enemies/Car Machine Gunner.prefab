@@ -528,9 +528,9 @@ MonoBehaviour:
   - {fileID: 4042442439245598083}
   - {fileID: 1484841666626131304}
   - {fileID: 5875833220437944162}
+  <Health>k__BackingField: {fileID: 4235623440314771166}
   _rotator: {fileID: 9073078232108458014}
   _shooter: {fileID: 6037859668128216321}
-  _health: {fileID: 4235623440314771166}
   <Animator>k__BackingField: {fileID: 3456204791740278915}
   _movement: {fileID: 3472693979825992450}
 --- !u!114 &6037859668128216321
@@ -611,7 +611,8 @@ MonoBehaviour:
   - {fileID: 5172039669322075215}
   _renderersToDarken:
   - {fileID: 3006233461390804745}
-  _deathEffect: {fileID: 6587384309871824852}
+  _deathEffects:
+  - {fileID: 6587384309871824852}
   _movement: {fileID: 3472693979825992450}
   _launchForce: 5
   _darknessFactor: 0.5

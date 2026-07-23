@@ -6,7 +6,6 @@ namespace Assets.Game.Scripts.Enemies
 	{
 		[SerializeField] private Rotator _rotator;
 		[SerializeField] private Shooter _shooter;
-		[SerializeField] private Health _health;
 
 		[field: SerializeField] public Animator Animator { get; private set; }
 
@@ -17,7 +16,7 @@ namespace Assets.Game.Scripts.Enemies
 
 		private void Start()
 		{
-			_health.Died += OnDied;
+			Health.Died += OnDied;
 		}
 
 		private void Update()
@@ -35,7 +34,7 @@ namespace Assets.Game.Scripts.Enemies
 
 		protected void TakeDamage(float damage)
 		{
-			_health.TakeDamage(damage);
+			Health.TakeDamage(damage);
 		}
 
 		protected override void OnTankFire()
@@ -52,11 +51,14 @@ namespace Assets.Game.Scripts.Enemies
 		{
 		}
 
-		private void OnDied()
+		private void OnDied(Health _)
 		{
-			Animator.enabled = false;
+			if (Animator != null)
+			{
+				Animator.enabled = false;
+			}
+
 			_shooter.StopShooting();
-			CallDied();
 		}
 	}
 }

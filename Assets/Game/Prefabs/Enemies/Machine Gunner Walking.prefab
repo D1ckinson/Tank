@@ -171,9 +171,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <MaterialReplacers>k__BackingField:
   - {fileID: 6807439280392853646}
+  <Health>k__BackingField: {fileID: 255980187090470637}
   _rotator: {fileID: 6148370756261940904}
   _shooter: {fileID: 1785571474674588859}
-  _health: {fileID: 255980187090470637}
   <Animator>k__BackingField: {fileID: 219164319367645571}
   _movement: {fileID: -5796986960083105811}
 --- !u!114 &1785571474674588859
@@ -245,7 +245,8 @@ MonoBehaviour:
   _rigidbodiesToLaunch:
   - {fileID: 9076924983185086577}
   _renderersToDarken: []
-  _deathEffect: {fileID: 0}
+  _deathEffects: []
+  _movement: {fileID: 0}
   _launchForce: 5
   _darknessFactor: 0.5
 --- !u!114 &-5796986960083105811

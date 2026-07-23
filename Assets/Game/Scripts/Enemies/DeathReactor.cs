@@ -8,7 +8,7 @@ namespace Assets.Game.Scripts.Enemies
 		[SerializeField] private Rigidbody[] _rigidbodiesToActivate;
 		[SerializeField] private Rigidbody[] _rigidbodiesToLaunch;
 		[SerializeField] private Renderer[] _renderersToDarken;
-		[SerializeField] private ParticleSystem _deathEffect;
+		[SerializeField] private ParticleSystem[] _deathEffects;
 		[SerializeField] private Movement _movement;
 
 		[SerializeField][Min(0f)] private float _launchForce = 5f;
@@ -57,9 +57,15 @@ namespace Assets.Game.Scripts.Enemies
 				}
 			}
 
-			if (_deathEffect != null)
+			if (_deathEffects != null)
 			{
-				_deathEffect.Play();
+				foreach (ParticleSystem effect in _deathEffects)
+				{
+					if (effect != null)
+					{
+						effect.Play();
+					}
+				}
 			}
 
 			if (_movement != null)

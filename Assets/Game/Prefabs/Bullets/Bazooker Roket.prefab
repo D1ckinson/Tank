@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7372863364580713063}
   - component: {fileID: 5511895486600807403}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Bazooker Roket
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51,6 +51,7 @@ MonoBehaviour:
     m_Bits: 128
   _model: {fileID: 1245298479211868660}
   _effect: {fileID: 3565100146963613391}
+  _lifeTime: 3
   <FlySpeed>k__BackingField: 100
   <Damage>k__BackingField: 5
   <DamageRadius>k__BackingField: 1
@@ -123,6 +124,10 @@ PrefabInstance:
       value: TankRocket
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 366698a6f62cbf647a56e9f720c079e6, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 366698a6f62cbf647a56e9f720c079e6, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -191,6 +196,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Soldier Bullet Hit Effect
       objectReference: {fileID: 0}
+    - target: {fileID: 2058694013180693423, guid: 697ce8812ab922b45b38bfaa25387dc7, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -214,9 +223,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1245298479211868660}
     m_Modifications:
+    - target: {fileID: 128584, guid: ef184c5ce02b68d4188ce99b4b612bc2, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 157124, guid: ef184c5ce02b68d4188ce99b4b612bc2, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 167718, guid: ef184c5ce02b68d4188ce99b4b612bc2, type: 3}
       propertyPath: m_Name
       value: Fire
+      objectReference: {fileID: 0}
+    - target: {fileID: 167718, guid: ef184c5ce02b68d4188ce99b4b612bc2, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 473786, guid: ef184c5ce02b68d4188ce99b4b612bc2, type: 3}
       propertyPath: m_LocalScale.x

@@ -85,7 +85,8 @@ MonoBehaviour:
   _rigidbodiesToLaunch:
   - {fileID: 5632456037287593364}
   _renderersToDarken: []
-  _deathEffect: {fileID: 182041658449959593}
+  _deathEffects:
+  - {fileID: 182041658449959593}
   _movement: {fileID: 0}
   _launchForce: 5
   _darknessFactor: 0.5
