@@ -97,10 +97,14 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			menuWindow.FightButton.Subscribe(LoadBattleScene);
 			menuWindow.BuyTankButton.Button.Subscribe(BuyTank);
 			menuWindow.SettingsButton.Subscribe(OpenSettings);
+			menuWindow.CustomizationMenuButton.Button.Subscribe(OpenCustomization);//
 
 			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
 			settingsWindow.ExitButton.Subscribe(CloseSettings);
 			settingsWindow.MuteToggle.Subscribe(_gameData.AudioService.ToggleAudio);
+
+			CustomizationWindow customizationWindow = uiService.GetWindow<CustomizationWindow>();
+			customizationWindow.BackButton.Subscribe(CloseCustomization);//
 		}
 
 		private void LoadBattleScene()
@@ -185,6 +189,22 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private void OpenSettings()
 		{
 			_gameData.UiService.ToggleMenuSettings(true);
+		}
+
+		private void OpenCustomization()
+		{
+			IUiService uiService = _gameData.UiService;
+
+			uiService.GetWindow<MenuWindow>().Disable();
+			uiService.GetWindow<CustomizationWindow>().Enable();
+		}
+
+		private void CloseCustomization()
+		{
+			IUiService uiService = _gameData.UiService;
+
+			uiService.GetWindow<MenuWindow>().Enable();
+			uiService.GetWindow<CustomizationWindow>().Disable();
 		}
 	}
 }

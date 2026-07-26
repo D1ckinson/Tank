@@ -9,6 +9,7 @@ namespace Assets.Game.Scripts.Ui
 	{
 		[field: SerializeField] public Transform MenuContainer { get; private set; }
 		[field: SerializeField] public Transform SettingsContainer { get; private set; }
+		[field: SerializeField] public Transform CustomizationContainer { get; private set; }
 
 #if UNITY_EDITOR
 		private void OnValidate()

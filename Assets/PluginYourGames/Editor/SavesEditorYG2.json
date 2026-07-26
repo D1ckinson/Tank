@@ -11,7 +11,7 @@
         -1
     ],
     "TankLevel": 0,
-    "Money": 1006000,
+    "Money": 1007000,
     "BoughtTanksCount": 0,
     "GameLevel": 11,
     "intExample": 5,
@@ -22,5 +22,5 @@
         false,
         false
     ],
-    "idSave": 13
+    "idSave": 15
 }

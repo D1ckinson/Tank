@@ -45,6 +45,7 @@ namespace Assets.Game.Scripts.Ui
 
 			Create<MenuWindow>(menuCanvas.MenuContainer);
 			Create<SettingsWindow>(menuCanvas.SettingsContainer, false);
+			Create<CustomizationWindow>(menuCanvas.CustomizationContainer, false);
 
 			SetMenuWindowView();
 			UpdateBuyButtonView(hasEmptyPanel);
