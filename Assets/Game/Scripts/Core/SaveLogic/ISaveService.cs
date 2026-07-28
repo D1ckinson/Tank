@@ -4,22 +4,23 @@ namespace Assets.Game.Scripts.Core.SaveLogic
 {
 	public interface ISaveService
 	{
-		public int[] MergeGridLevels { get; }
-		public int TankLevel { get; }
-		public int Money { get; }
-		public int BoughtTanksCount { get; }
-		public int GameLevel { get; }
+		int Money { get; }
+		int GameLevel { get; }
+		int TankLevel { get; }
+		int SkinIndex { get; }
+		int DecalIndex { get; }
+		int PaintIndex { get; }
+		int BoughtTanksCount { get; }
+		int[] MergeGridLevels { get; }
+		bool[] SkinLocks { get; }
+		bool[] DecalLocks { get; }
+		bool[] PaintLocks { get; }
 
-		public void IncreaseBoughtTanksCount();
-
-		public void SaveField(TankPanel[] tankPanels);
-
-		public void SaveTankLevel(int level);
-
-		public void SpendMoney(int amount);
-
-		public void AddMoney(int amount);
-
-		public void CompleteGameLevel();
+		void CompleteGameLevel();
+		void IncreaseBoughtTanksCount();
+		void AddMoney(int amount);
+		void SpendMoney(int amount);
+		void SaveTankLevel(int level);
+		void SaveField(TankPanel[] tankPanels);
 	}
 }

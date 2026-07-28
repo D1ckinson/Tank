@@ -30,13 +30,13 @@ namespace Assets.Game.Scripts.Core.Base
 		{
 			public const string VolumeId = "Volume";
 
+			public readonly InputReader InputReader;
+			public readonly IUiService UiService;
 			public readonly IGameConfig GameConfig;
 			public readonly ISaveService SaveService;
 			public readonly ILevelSetter LevelSetter;
 			public readonly ITankFactory TankFactory;
-			public readonly IUiService UiService;
 			public readonly IAudioService AudioService;
-			public readonly InputReader InputReader;
 
 			private readonly Dictionary<Biome, ILevelConfig[]> _biomeLevels;
 
@@ -46,11 +46,11 @@ namespace Assets.Game.Scripts.Core.Base
 			public int CurrentLevelIndexInBiome => GetCurrentLevelIndexInBiome();
 			public float LevelProgressNormalized => GetLevelProgressNormalized();
 			public IUiConfig UiConfig { get; private set; }
-			public Biome CurrentBiome => GetCurrentBiome();
 			public Biome NextBiome => GetNextBiome();
-			public ILevelConfig[] CurrentBiomeConfigs => _biomeLevels[GetCurrentBiome()];
+			public Biome CurrentBiome => GetCurrentBiome();
 			public ILevelConfig CurrentLevelConfigs => CurrentBiomeConfigs[CurrentLevelIndexInBiome];
 			public Material[] EnemyMaterials => GameConfig.EnemyMaterials[CurrentBiome].ToArray();
+			public ILevelConfig[] CurrentBiomeConfigs => _biomeLevels[GetCurrentBiome()];
 			public IReadOnlyDictionary<Icon, Sprite> Icons => GameConfig.Icons;
 			public IReadOnlyDictionary<Biome, Sprite> BiomeIcons => GameConfig.BiomeIcons;
 			public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => GameConfig.LevelStatusIcons;

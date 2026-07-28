@@ -105,6 +105,7 @@ MonoBehaviour:
   <DroneCount>k__BackingField: 10
   <TanksForLevelUp>k__BackingField: 18
   <ReviveAdTime>k__BackingField: 7
+  <NoPaintIcon>k__BackingField: {fileID: 21300000, guid: f5543a7fb0f874441ba248b5a860f9bc, type: 3}
   <MergeItem>k__BackingField: {fileID: 6070556825159037575, guid: c4c4598410520954ea0e5cdddb7ca094, type: 3}
   <MergePanel>k__BackingField: {fileID: 1304101394511491795, guid: 31320687e6ef73e4689792225f1899d9, type: 3}
   <AudioMixer>k__BackingField: {fileID: 24100000, guid: 27a7e8258ea045b408a494045b2e87b4, type: 2}
@@ -117,6 +118,60 @@ MonoBehaviour:
   - {fileID: 7978899965197524747, guid: 1e2ce1735af75e14ba7fcf207f096bea, type: 3}
   - {fileID: 5519750725509876529, guid: de6a33d499d07db40bf3b6e029bf10b6, type: 3}
   - {fileID: 4372647554790369704, guid: 4b7ca2b18becc7040aa3c035822b59ac, type: 3}
+  <Decals>k__BackingField:
+  - {fileID: 21300000, guid: 5b3c831608de86b428fe9ed2e8a82e0f, type: 3}
+  - {fileID: 21300000, guid: b81d55cdaaeb69345a1fbfe8cd4da17f, type: 3}
+  - {fileID: 21300000, guid: 8237bfff4fb641740a0c431cdb079d99, type: 3}
+  - {fileID: 21300000, guid: 26e123bf5bb412845a849c932c15963b, type: 3}
+  - {fileID: 21300000, guid: ec1dc82f97604fe48b2cfee4b572df3c, type: 3}
+  - {fileID: 21300000, guid: f054478edb5a3704f93bfb3502b5933b, type: 3}
+  - {fileID: 21300000, guid: c081223a162a2294ea0f7096739e88e2, type: 3}
+  - {fileID: 21300000, guid: ec3643f1a2bf5fa43bfc3ec73c11b4f7, type: 3}
+  - {fileID: 21300000, guid: 0630e52d0435ccb47a5d05346b637ed9, type: 3}
+  - {fileID: 21300000, guid: 057f725f765ce44418dbe2c41f0ee79f, type: 3}
+  - {fileID: 21300000, guid: fef57d50c11379a45a1a8f451313908e, type: 3}
+  - {fileID: 21300000, guid: c4cdffa42c288bf4bbec349fc4c85708, type: 3}
+  - {fileID: 21300000, guid: 58319e92c5dda834daadbbbf10a3f3d1, type: 3}
+  - {fileID: 21300000, guid: 34a14eee996f4614b8afd26ebcc06761, type: 3}
+  - {fileID: 21300000, guid: 753966882ee89c54cb1513c0a38489ab, type: 3}
+  <Paints>k__BackingField:
+  - {fileID: 2800000, guid: 47dd367d1e9f97b43b51a6aacd82a413, type: 3}
+  - {fileID: 2800000, guid: 10d470459874cd24eb5bd9f0f48aa7d2, type: 3}
+  - {fileID: 2800000, guid: b38ac36339757f940b990c1ea2e65e41, type: 3}
+  - {fileID: 2800000, guid: 0e2d4f6bb7cd48a47bed1bc2e1a7cc6e, type: 3}
+  - {fileID: 2800000, guid: 34f86cb25055a34489206d0bf41f1404, type: 3}
+  - {fileID: 2800000, guid: 31c6b059efcf02947a9226aea53a44ba, type: 3}
+  - {fileID: 2800000, guid: b17e2c47631d54e4abe96ad6e93592ac, type: 3}
+  - {fileID: 2800000, guid: 4b105032bcd39ab48a57e49c1b910a7e, type: 3}
+  - {fileID: 2800000, guid: 7dd9f725859cfe34994add2d131998b8, type: 3}
+  - {fileID: 2800000, guid: df9ed228f63dc5644a496673012b37d7, type: 3}
+  - {fileID: 2800000, guid: 2be9fad697e76ba47b02269070a22d55, type: 3}
+  - {fileID: 2800000, guid: 9f5d8141b94b3c24cbd986d9108f37e9, type: 3}
+  - {fileID: 2800000, guid: 3fc61db9a1efab1439481c216ad95cd3, type: 3}
+  - {fileID: 2800000, guid: d7aad1c0eadcecf448b45b55a8675851, type: 3}
+  - {fileID: 2800000, guid: e6ed66bd56db541479ba7a21a1f8862c, type: 3}
+  <SkinIcons>k__BackingField:
+  - {fileID: 21300000, guid: 05768249346241b47b132f2b504316b1, type: 3}
+  - {fileID: 21300000, guid: d4bb83679f8f8534cad4425939d1f9a3, type: 3}
+  - {fileID: 21300000, guid: e46ec2a57163c594f80e258e468f3e94, type: 3}
+  - {fileID: 21300000, guid: a1df18bc73c8ebc47b3c409e2cdc24fa, type: 3}
+  - {fileID: 21300000, guid: d5a957ccf84f4ec45b27185bae640a37, type: 3}
+  - {fileID: 21300000, guid: 8c8296a7f88f60d4ea2d45e990f42582, type: 3}
+  - {fileID: 21300000, guid: 6167cf47d8a1f704b9f2c87384b703a6, type: 3}
   <BiomeOrder>k__BackingField: 010000000300000002000000
+  <TankMaterials>k__BackingField:
+  - {fileID: 2100000, guid: 0deffc1048f90064eaf77b143079aff9, type: 2}
+  - {fileID: 2100000, guid: 75f645f17e9aea64989a4478351f9b41, type: 2}
+  - {fileID: 2100000, guid: 0aca6c47b59bc6e499b54e4487672f92, type: 2}
+  - {fileID: 2100000, guid: b73fe1bd9548ce145a85245453556b15, type: 2}
+  - {fileID: 2100000, guid: 11a6c747b54f7834faf990ac783af307, type: 2}
+  - {fileID: 2100000, guid: 20406271af5c1b44fb1a4bcfcbccd242, type: 2}
   <TankConfigs>k__BackingField:
   - {fileID: 11400000, guid: 5091eeff84364fc409f4b25cd9ec9f6f, type: 2}
+  - {fileID: 11400000, guid: 61c6d3662ee17a643a93d79c1be3d39b, type: 2}
+  - {fileID: 11400000, guid: 5b4471b58d529314a88ee1091a530171, type: 2}
+  - {fileID: 11400000, guid: 26f0d05d2eb5f7545a677ed3406e5a68, type: 2}
+  - {fileID: 11400000, guid: f2b1714c02ad5a743b9613d4fb522f46, type: 2}
+  - {fileID: 11400000, guid: fbbbc4ba34e191344ac7fc3cfcf45af7, type: 2}
+  - {fileID: 11400000, guid: c9375030c1485e64dacc8eba3f02f55e, type: 2}
+  - {fileID: 11400000, guid: 3e1aa199e49270f41ae7fe534d81482e, type: 2}

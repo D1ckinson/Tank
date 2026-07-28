@@ -32,11 +32,16 @@ namespace Assets.Game.Scripts.Core.Configs
 		[field: SerializeField][field: Min(1)] public int DroneCount { get; private set; } = 10;
 		[field: SerializeField][field: Min(1)] public int TanksForLevelUp { get; private set; } = 17;
 		[field: SerializeField][field: Min(0.1f)] public float ReviveAdTime { get; private set; } = 7f;
+		[field: SerializeField] public Sprite NoPaintIcon { get; private set; }
 		[field: SerializeField] public MergeItem MergeItem { get; private set; }
 		[field: SerializeField] public MergePanel MergePanel { get; private set; }
 		[field: SerializeField] public AudioMixer AudioMixer { get; private set; }
 		[field: SerializeField] public Tank[] Tanks { get; private set; }
+		[field: SerializeField] public Sprite[] Decals { get; private set; }
+		[field: SerializeField] public Texture[] Paints { get; private set; }
+		[field: SerializeField] public Sprite[] SkinIcons { get; private set; }
 		[field: SerializeField] public Biome[] BiomeOrder { get; private set; }
+		[field: SerializeField] public Material[] TankMaterials { get; private set; }
 		[field: SerializeField] public TankConfig[] TankConfigs { get; private set; }
 
 		public ILevelConfig[] LevelConfigs => _levelConfigs;

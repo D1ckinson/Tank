@@ -12,6 +12,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 {
 	public class MenuSceneBootstrap : MonoBehaviour
 	{
+		[SerializeField] private CustomizationView _customizationView;
+
 		private GameDataHolder.GameData _gameData;
 		private MergePanel _mergePanel;
 
@@ -55,6 +57,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_mergePanel.ItemIncreaseLevel += OnItemLevelIncrease;
 
 			CreateUi();
+
+			_customizationView.Init(_gameData);
 		}
 
 		private void OnDestroy()

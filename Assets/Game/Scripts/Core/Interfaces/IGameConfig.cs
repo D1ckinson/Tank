@@ -10,20 +10,25 @@ namespace Assets.Game.Scripts.Core.Interfaces
 {
 	public interface IGameConfig : ILevelSetterData, ITankFactoryData
 	{
-		public MergeItem MergeItem { get; }
-		public MergePanel MergePanel { get; }
-		public AudioMixer AudioMixer { get; }
-		public Tank[] Tanks { get; }
-		public int TankPrice { get; }
-		public int DroneCount { get; }
-		public int TanksForLevelUp { get; }
-		public float ReviveAdTime { get; }
-		public Biome[] BiomeOrder { get; }
-		public IReadOnlyDictionary<Icon, Sprite> Icons { get; }
-		public IReadOnlyDictionary<Biome, Sprite> BiomeIcons { get; }
-		public IReadOnlyDictionary<Biome, Material[]> EnemyMaterials { get; }
-		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment { get; }
-		public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons { get; }
-		public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons { get; }
+		int TankPrice { get; }
+		int DroneCount { get; }
+		int TanksForLevelUp { get; }
+		float ReviveAdTime { get; }
+		Sprite NoPaintIcon { get; }
+		MergeItem MergeItem { get; }
+		MergePanel MergePanel { get; }
+		AudioMixer AudioMixer { get; }
+		Tank[] Tanks { get; }
+		Sprite[] Decals { get; }
+		Texture[] Paints { get; }
+		Sprite[] SkinIcons { get; }
+		Material[] TankMaterials { get; }
+		Biome[] BiomeOrder { get; }
+		IReadOnlyDictionary<Icon, Sprite> Icons { get; }
+		IReadOnlyDictionary<Biome, Sprite> BiomeIcons { get; }
+		IReadOnlyDictionary<Biome, Material[]> EnemyMaterials { get; }
+		IReadOnlyDictionary<Biome, Transform> MenuEnvironment { get; }
+		IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons { get; }
+		IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons { get; }
 	}
 }

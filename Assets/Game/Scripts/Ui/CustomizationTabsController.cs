@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Assets.Scripts.Tools.Base;
 using AYellowpaper.SerializedCollections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +10,9 @@ namespace Assets.Game.Scripts.Ui
 {
 	public class CustomizationTabsController : MonoBehaviour
 	{
+		[SerializeField] private TMP_Text _tabNameText;
 		[SerializeField] private SerializedDictionary<CustomizationTab, Toggle> _tabs;
+		[SerializeField] private SerializedDictionary<CustomizationTab, string> _tabsNames;
 
 		private bool _isUpdating;
 
@@ -44,6 +47,8 @@ namespace Assets.Game.Scripts.Ui
 
 						toggle.isOn = true;
 						toggle.interactable = false;
+
+						_tabNameText.SetText(_tabsNames[tab]);
 
 						TabClicked?.Invoke(tab);
 					}

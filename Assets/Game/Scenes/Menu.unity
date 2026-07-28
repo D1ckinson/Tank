@@ -2299,6 +2299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b18a34905cf13047a046ba99952f4e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _customizationView: {fileID: 2008675138}
 --- !u!1 &661917421
 GameObject:
   m_ObjectHideFlags: 0
@@ -3497,6 +3498,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 868192176}
   m_CullTransparentMesh: 1
+--- !u!1 &868299289
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 868299290}
+  m_Layer: 0
+  m_Name: Tank Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &868299290
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 868299289}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2008675137}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &875489012
 GameObject:
   m_ObjectHideFlags: 0
@@ -7829,6 +7861,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2008675137}
+  - component: {fileID: 2008675138}
   m_Layer: 0
   m_Name: Customization
   m_TagString: Untagged
@@ -7850,8 +7883,22 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 577567542}
+  - {fileID: 868299290}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2008675138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008675136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e0f3e300cae0d418f3f50549dca351, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tankPoint: {fileID: 868299290}
 --- !u!4 &2039560649 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3232716617254278474, guid: 85a5d3ee8c1ff3a4184cb830448097b7, type: 3}

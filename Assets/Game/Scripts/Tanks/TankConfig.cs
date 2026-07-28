@@ -16,6 +16,12 @@ namespace Assets.Game.Scripts.Tanks
 		public Bullet SpecialBullet { get; private set; }
 
 		[field: SerializeField]
+		public Sprite Icon { get; private set; }
+
+		[field: SerializeField]
+		public string Name { get; private set; }
+
+		[field: SerializeField]
 		[field: Min(1)]
 		public int ShootCount { get; private set; } = 1;
 
