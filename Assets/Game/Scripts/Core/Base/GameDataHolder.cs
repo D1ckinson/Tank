@@ -76,6 +76,25 @@ namespace Assets.Game.Scripts.Core.Base
 				_biomeLevels = SetBiomeLevels();
 			}
 
+			public int GetTankLevelByIndex(int index)
+			{
+				index.ThrowIfNegative();
+
+				int tanksCount = GameConfig.TankConfigs.Length;
+				int maxTankLevel = SaveService.MaxTankLevel;
+
+				if (index >= tanksCount)
+				{
+					Debug.LogWarning($"Config index {index} exceeds tank configs count {tanksCount}");
+
+					return 0;
+				}
+
+				int tankLevel = maxTankLevel - ((maxTankLevel - index) % tanksCount);
+
+				return tankLevel < 0 ? 0 : tankLevel;
+			}
+
 			private int GetSpawnLevel()
 			{
 				int boughtCount = SaveService.BoughtTanksCount;

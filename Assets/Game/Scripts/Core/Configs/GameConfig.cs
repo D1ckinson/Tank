@@ -39,6 +39,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		[field: SerializeField] public Tank[] Tanks { get; private set; }
 		[field: SerializeField] public Sprite[] Decals { get; private set; }
 		[field: SerializeField] public Texture[] Paints { get; private set; }
+		[field: SerializeField] public Transform[] Skins { get; private set; }
 		[field: SerializeField] public Sprite[] SkinIcons { get; private set; }
 		[field: SerializeField] public Biome[] BiomeOrder { get; private set; }
 		[field: SerializeField] public Material[] TankMaterials { get; private set; }

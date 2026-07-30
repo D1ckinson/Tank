@@ -21,6 +21,7 @@ namespace Assets.Game.Scripts.Core.Interfaces
 		Tank[] Tanks { get; }
 		Sprite[] Decals { get; }
 		Texture[] Paints { get; }
+		Transform[] Skins { get; }
 		Sprite[] SkinIcons { get; }
 		Material[] TankMaterials { get; }
 		Biome[] BiomeOrder { get; }

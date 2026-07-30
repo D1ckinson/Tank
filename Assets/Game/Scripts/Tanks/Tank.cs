@@ -4,12 +4,14 @@ using Assets.Game.Scripts.Bullets;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Assets.Game.Scripts.Tanks
 {
 	public class Tank : MonoBehaviour, IDamageable, IPlayer
 	{
 		[SerializeField] private Animator _animator;
+		[SerializeField] private Image[] _decals;
 		[SerializeField] private Transform[] _shootPoints;
 		[SerializeField][Min(0.1f)] private float _maxShootDistance = 500f;
 
@@ -32,6 +34,7 @@ namespace Assets.Game.Scripts.Tanks
 		public event Action<float, float> HealthChanged;
 
 		[field: SerializeField][field: Min(0.1f)] public float MaxHealth { get; private set; } = 100f;
+		[field: SerializeField] public TankMaterialApplier MaterialApplier { get; private set; }
 
 		public float Health { get; private set; }
 		public int ChargesCount { get; private set; }
@@ -44,6 +47,7 @@ namespace Assets.Game.Scripts.Tanks
 		private void Awake()
 		{
 			Health = MaxHealth;
+			SetDecal();
 		}
 
 		private void Start()
@@ -114,6 +118,23 @@ namespace Assets.Game.Scripts.Tanks
 			Health = MaxHealth;
 			HealthChanged?.Invoke(Health, MaxHealth);
 			Revived?.Invoke();
+		}
+
+		public void SetDecal(Sprite decal = null)
+		{
+			Color color = new(1f, 1f, 1f, 0f);
+
+			if (decal != null)
+			{
+				color.a = 1f;
+				_decals.ForEach(image => image.sprite = decal);
+			}
+			else
+			{
+				_decals.ForEach(image => image.sprite = null);
+			}
+
+			_decals.ForEach(image => image.color = color);
 		}
 
 		private void ExecuteShoot(int count, Pool<Bullet> bulletsPool)

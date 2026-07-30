@@ -17,14 +17,9 @@ namespace Assets.Game.Scripts.Ui
 		[field: SerializeField] public Button Button { get; private set; }
 		[field: SerializeField] public Button AdUnlockButton { get; private set; }
 
-		private void Awake()
-		{
-			Button.Subscribe(EnableSelection);
-		}
-
 		private void OnDestroy()
 		{
-			Button.Unsubscribe(EnableSelection);
+			AdUnlockButton.UnsubscribeAll();
 			Button.UnsubscribeAll();
 		}
 

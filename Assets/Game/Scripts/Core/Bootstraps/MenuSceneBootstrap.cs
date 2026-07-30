@@ -199,6 +199,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			IUiService uiService = _gameData.UiService;
 
+			_customizationView.UpdateView();
 			uiService.GetWindow<MenuWindow>().Disable();
 			uiService.GetWindow<CustomizationWindow>().Enable();
 		}

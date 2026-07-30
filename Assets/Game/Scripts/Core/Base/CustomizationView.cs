@@ -5,14 +5,15 @@ using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using UnityEngine.UI;
+using YG;
 
 namespace Assets.Game.Scripts.Core.Base
 {
 	public class CustomizationView : MonoBehaviour
 	{
-		private const string TextureName = "_MainTex";
-
 		[SerializeField] private Transform _tankPoint;
+		[SerializeField] private Transform _operatorPoint;
 
 		private Tank _tank;
 		private Transform _operator;
@@ -36,6 +37,11 @@ namespace Assets.Game.Scripts.Core.Base
 			{
 				customizationWindow.TabsController.TabClicked -= OnTabClick;
 			}
+
+			Unsubscribe(_tankOptions);
+			Unsubscribe(_skinOptions);
+			Unsubscribe(_paintOptions);
+			Unsubscribe(_decalOptions);
 		}
 
 		public void Init(GameDataHolder.GameData gameData)
@@ -66,11 +72,26 @@ namespace Assets.Game.Scripts.Core.Base
 			contentScrolls.ForEach(pair => pair.Value.Disable());
 			contentScrolls[CustomizationTab.Tank].Enable();
 
-			int tankLevel = _gameData.SaveService.TankLevel;
-			//Спавн танка
-			//Применить скин
-			//Применить декаль
-			//спавн оператора
+		}
+
+		public void UpdateView()
+		{
+			if (_gameData == null)
+			{
+				return;
+			}
+
+			if (_tank != null)
+			{
+				_tank.DestroyGameObject();
+			}
+
+			SpawnTank();
+			SpawnOperator();
+
+			SetDecal();
+			ApplyPaint();
+			HighlightTankSelection();
 		}
 
 		private void FillSkinOptions(Transform parent, CustomizationOption optionPrefab)
@@ -79,11 +100,9 @@ namespace Assets.Game.Scripts.Core.Base
 			Sprite[] skinIcons = _gameData.GameConfig.SkinIcons;
 			_skinOptions = new CustomizationOption[skinIcons.Length];
 
-			CustomizationOption option;
-
 			for (int i = 0; i < skinIcons.Length; i++)
 			{
-				option = optionPrefab.Instantiate(parent);
+				CustomizationOption option = optionPrefab.Instantiate(parent);
 				_skinOptions[i] = option;
 
 				option.SetIcon(skinIcons[i]);
@@ -92,12 +111,32 @@ namespace Assets.Game.Scripts.Core.Base
 				option.LockView.SetActive(saveService.SkinLocks[i] == false);
 				option.AdUnlockButton.SetActive(saveService.SkinLocks[i] == false);
 
-				option.Button.Subscribe();///////////////////////////////
-				option.AdUnlockButton.Subscribe();///////////////////////////////
+				int index = i;
+				option.Button.Subscribe(SetSkinIndex);
+				option.AdUnlockButton.Subscribe(ShowUnlockSkinAd);
+
+				void SetSkinIndex()
+				{
+					saveService.SaveSkinIndex(index);
+
+					SpawnOperator();
+					HighlightSkinSelection();
+				}
+
+				void UnlockSkin()
+				{
+					saveService.UnlockSkin(index);
+					option.LockView.Disable();
+					option.AdUnlockButton.Disable();
+				}
+
+				void ShowUnlockSkinAd()
+				{
+					YG2.RewardedAdvShow(nameof(UnlockSkin), UnlockSkin);
+				}
 			}
 
-			int skinIndex = saveService.SkinIndex;
-			_skinOptions[skinIndex].EnableSelection();
+			HighlightSkinSelection();
 		}
 
 		private void FillDecalOptions(Transform parent, CustomizationOption optionPrefab)
@@ -109,15 +148,15 @@ namespace Assets.Game.Scripts.Core.Base
 			_decalOptions = new CustomizationOption[decals.Length + 1];
 
 			_decalOptions[0] = optionPrefab.Instantiate(parent);
-			CustomizationOption option = _decalOptions[0];
+			CustomizationOption firstOption = _decalOptions[0];
 
-			option.SetIcon(gameConfig.NoPaintIcon);
-			option.DisableSelection();
-			option.CanHighlight = false;
+			firstOption.SetIcon(gameConfig.NoPaintIcon);
+			firstOption.DisableSelection();
+			firstOption.CanHighlight = false;
 
 			for (int i = 0; i < decals.Length; i++)
 			{
-				option = optionPrefab.Instantiate(parent);
+				CustomizationOption option = optionPrefab.Instantiate(parent);
 				_decalOptions[i + 1] = option;
 
 				option.SetIcon(decals[i]);
@@ -125,19 +164,38 @@ namespace Assets.Game.Scripts.Core.Base
 
 				option.LockView.SetActive(saveService.DecalLocks[i] == false);
 				option.AdUnlockButton.SetActive(saveService.DecalLocks[i] == false);
-
-				option.Button.Subscribe();///////////////////////////////
-				option.AdUnlockButton.Subscribe();///////////////////////////////
 			}
-			//убрать применение декали
-			int decalIndex = saveService.DecalIndex;
 
-			if (decalIndex >= 0)
+			for (int i = 0; i < _decalOptions.Length; i++)
 			{
-				Sprite decal = decals[decalIndex];
-				//gameConfig.TankMaterials.ForEach(material => material.SetTexture(TextureName, decal));
-				_paintOptions[decalIndex + 1].EnableSelection();
+				CustomizationOption option = _decalOptions[i];
+				int index = i - 1;
+
+				option.Button.Subscribe(SaveDecal);
+				option.AdUnlockButton.Subscribe(ShowUnlockDecalAd);
+
+				void SaveDecal()
+				{
+					saveService.SaveDecalIndex(index);
+
+					SetDecal();
+					HighlightDecalSelection();
+				}
+
+				void UnlockDecal()
+				{
+					saveService.UnlockDecal(index);
+					option.LockView.Disable();
+					option.AdUnlockButton.Disable();
+				}
+
+				void ShowUnlockDecalAd()
+				{
+					YG2.RewardedAdvShow(nameof(UnlockDecal), UnlockDecal);
+				}
 			}
+
+			HighlightDecalSelection();
 		}
 
 		private void FillPaintOptions(Transform parent, CustomizationOption optionPrefab)
@@ -149,15 +207,15 @@ namespace Assets.Game.Scripts.Core.Base
 			_paintOptions = new CustomizationOption[paints.Length + 1];
 
 			_paintOptions[0] = optionPrefab.Instantiate(parent);
-			CustomizationOption option = _paintOptions[0];
+			CustomizationOption firstOption = _paintOptions[0];
 
-			option.SetIcon(gameConfig.NoPaintIcon);
-			option.DisableSelection();
-			option.CanHighlight = false;
+			firstOption.SetIcon(gameConfig.NoPaintIcon);
+			firstOption.DisableSelection();
+			firstOption.CanHighlight = false;
 
 			for (int i = 0; i < paints.Length; i++)
 			{
-				option = optionPrefab.Instantiate(parent);
+				CustomizationOption option = optionPrefab.Instantiate(parent);
 				_paintOptions[i + 1] = option;
 
 				option.SetIcon(paints[i]);
@@ -165,21 +223,39 @@ namespace Assets.Game.Scripts.Core.Base
 
 				option.LockView.SetActive(saveService.PaintLocks[i] == false);
 				option.AdUnlockButton.SetActive(saveService.PaintLocks[i] == false);
-
-				option.Button.Subscribe();///////////////////////////////
-				option.AdUnlockButton.Subscribe();///////////////////////////////
 			}
 
-			//убрать применение скина
-
-			int paintIndex = saveService.PaintIndex;
-
-			if (paintIndex >= 0)
+			for (int i = 0; i < _paintOptions.Length; i++)
 			{
-				Texture paint = paints.GetCyclic(paintIndex);
-				gameConfig.TankMaterials.ForEach(material => material.SetTexture(TextureName, paint));
-				_paintOptions[paintIndex + 1].EnableSelection();
+				CustomizationOption option = _paintOptions[i];
+
+				int index = i - 1;
+
+				option.Button.Subscribe(SavePaint);
+				option.AdUnlockButton.Subscribe(ShowUnlockPaintAd);
+
+				void SavePaint()
+				{
+					saveService.SavePaintIndex(index);
+
+					ApplyPaint();
+					HighlightPaintSelection();
+				}
+
+				void UnlockPaint()
+				{
+					saveService.UnlockPaint(index);
+					option.LockView.Disable();
+					option.AdUnlockButton.Disable();
+				}
+
+				void ShowUnlockPaintAd()
+				{
+					YG2.RewardedAdvShow(nameof(UnlockPaint), UnlockPaint);
+				}
 			}
+
+			HighlightPaintSelection();
 		}
 
 		private void FillTankOptions(Transform parent, CustomizationOption optionPrefab)
@@ -190,7 +266,7 @@ namespace Assets.Game.Scripts.Core.Base
 
 			_tankOptions = new CustomizationOption[configsCount];
 
-			int tankLevel = _gameData.SaveService.TankLevel;
+			int maxTankLevel = _gameData.SaveService.MaxTankLevel;
 
 			for (int i = 0; i < configsCount; i++)
 			{
@@ -198,15 +274,110 @@ namespace Assets.Game.Scripts.Core.Base
 				option = optionPrefab.Instantiate(parent);
 				_tankOptions[i] = option;
 
+				int index = i;
+
 				option.SetIcon(tankConfig.Icon);
 				option.DisableSelection();
-				option.Button.Subscribe();///////////////////////////////
+				option.Button.Subscribe(SetTankLevel);
 
-				bool isLocked = i > tankLevel;
+				bool isLocked = i > maxTankLevel;
+				option.LockView.SetActive(isLocked);
+
+				void SetTankLevel()
+				{
+					int tankLevel = _gameData.GetTankLevelByIndex(index);
+
+					_gameData.SaveService.SaveTankLevel(tankLevel);
+
+					UpdateView();
+				}
+			}
+
+			HighlightTankSelection();
+		}
+
+		private void SetDecal()
+		{
+			int decalIndex = _gameData.SaveService.DecalIndex;
+
+			if (decalIndex >= 0)
+			{
+				Sprite decal = _gameData.GameConfig.Decals[decalIndex];
+				_tank.SetDecal(decal);
+			}
+			else
+			{
+				_tank.SetDecal();
+			}
+		}
+
+		private void SpawnOperator()
+		{
+			if (_operator != null)
+			{
+				_operator.DestroyGameObject();
+			}
+
+			int skinIndex = _gameData.SaveService.SkinIndex;
+			_operator = _gameData.GameConfig.Skins[skinIndex].Instantiate(_operatorPoint);
+		}
+
+		private void ApplyPaint()
+		{
+			int paintIndex = _gameData.SaveService.PaintIndex;
+			Texture paint = paintIndex >= 0 ? _gameData.GameConfig.Paints[paintIndex] : null;
+
+			_tank.MaterialApplier.ApplyPaint(paint);
+		}
+
+		private void SpawnTank()
+		{
+			if (_tank != null)
+			{
+				_tank.DestroyGameObject();
+			}
+
+			ISaveService saveService = _gameData.SaveService;
+
+			int tankLevel = saveService.TankLevel;
+			TankConfig tankConfig = _gameData.GameConfig.TankConfigs.GetCyclic(tankLevel);
+			_tank = tankConfig.Tank.Instantiate(_tankPoint);
+
+			CustomizationWindow customizationWindow = _gameData.UiService.GetWindow<CustomizationWindow>();
+			customizationWindow.TankLevelText.SetText(tankLevel);
+			customizationWindow.TankNameText.SetText(tankConfig.Name);
+		}
+
+		private void HighlightTankSelection()
+		{
+			for (int i = 0; i < _tankOptions.Length; i++)
+			{
+				CustomizationOption option = _tankOptions[i];
+				option.DisableSelection();
+
+				bool isLocked = i > _gameData.SaveService.MaxTankLevel;
 				option.LockView.SetActive(isLocked);
 			}
 
-			_tankOptions.GetCyclic(tankLevel).EnableSelection();
+			_tankOptions.GetCyclic(_gameData.SaveService.TankLevel).EnableSelection();
+		}
+
+		private void HighlightSkinSelection()
+		{
+			_skinOptions.ForEach(option => option.DisableSelection());
+			_skinOptions[_gameData.SaveService.SkinIndex].EnableSelection();
+		}
+
+		private void HighlightPaintSelection()
+		{
+			_paintOptions.ForEach(option => option.DisableSelection());
+			_paintOptions[_gameData.SaveService.PaintIndex + 1].EnableSelection();
+		}
+
+		private void HighlightDecalSelection()
+		{
+			_decalOptions.ForEach(option => option.DisableSelection());
+			_decalOptions[_gameData.SaveService.DecalIndex + 1].EnableSelection();
 		}
 
 		private void OnTabClick(CustomizationTab tab)
@@ -217,6 +388,31 @@ namespace Assets.Game.Scripts.Core.Base
 			{
 				bool isOn = pair.Key == tab;
 				pair.Value.SetActive(isOn);
+			}
+		}
+
+		private void Unsubscribe(CustomizationOption[] options)
+		{
+			foreach (CustomizationOption option in options)
+			{
+				if (option == null)
+				{
+					continue;
+				}
+
+				Button button = option.Button;
+
+				if (button != null)
+				{
+					button.UnsubscribeAll();
+				}
+
+				Button adUnlockButton = option.AdUnlockButton;
+
+				if (button != null)
+				{
+					adUnlockButton.UnsubscribeAll();
+				}
 			}
 		}
 	}

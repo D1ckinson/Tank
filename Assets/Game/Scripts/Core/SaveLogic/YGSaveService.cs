@@ -21,6 +21,7 @@ namespace Assets.Game.Scripts.Core.SaveLogic
 		public int SkinIndex => _saves.SkinIndex;
 		public int PaintIndex => _saves.PaintIndex;
 		public int DecalIndex => _saves.DecalIndex;
+		public int MaxTankLevel => _saves.MaxTankLevel;
 		public int BoughtTanksCount => _saves.BoughtTanksCount;
 		public int[] MergeGridLevels => _saves.MergeGridLevels.ToArray();
 		public bool[] SkinLocks => _saves.SkinLocks.ToArray();
@@ -63,6 +64,18 @@ namespace Assets.Game.Scripts.Core.SaveLogic
 		{
 			_saves.TankLevel = level.ThrowIfNegative();
 
+			if (_saves.MaxTankLevel < level)
+			{
+				_saves.MaxTankLevel = level;
+			}
+
+			YG2.SaveProgress();
+		}
+
+		public void SaveSkinIndex(int index)
+		{
+			_saves.SkinIndex = index.ThrowIfNegative();
+
 			YG2.SaveProgress();
 		}
 
@@ -80,6 +93,41 @@ namespace Assets.Game.Scripts.Core.SaveLogic
 
 			YG2.SaveProgress();
 		}
+
+		public void UnlockSkin(int index)
+		{
+			_saves.SkinLocks[index] = true;
+
+			YG2.SaveProgress();
+		}
+
+		public void UnlockDecal(int index)
+		{
+			_saves.DecalLocks[index.ThrowIfNegative()] = true;
+
+			YG2.SaveProgress();
+		}
+
+		public void SaveDecalIndex(int index)
+		{
+			_saves.DecalIndex = index;
+
+			YG2.SaveProgress();
+		}
+
+		public void UnlockPaint(int index)
+		{
+			_saves.PaintLocks[index.ThrowIfNegative()] = true;
+
+			YG2.SaveProgress();
+		}
+
+		public void SavePaintIndex(int index)
+		{
+			_saves.PaintIndex = index;
+
+			YG2.SaveProgress();
+		}
 	}
 }
 
@@ -87,13 +135,14 @@ namespace YG
 {
 	public partial class SavesYG
 	{
-		public int Money = 1000000;
 		public int GameLevel;
 		public int TankLevel;
 		public int SkinIndex;
+		public int MaxTankLevel;
+		public int BoughtTanksCount;
+		public int Money = 1000000;
 		public int PaintIndex = -1;
 		public int DecalIndex = -1;
-		public int BoughtTanksCount;
 		public int[] MergeGridLevels = new int[] { -1, -1, -1, -1, -1, -1, -1, -1, -1, };
 		public bool[] SkinLocks = new bool[7];
 		public bool[] DecalLocks = new bool[15];
