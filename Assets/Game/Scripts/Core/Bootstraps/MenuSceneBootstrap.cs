@@ -30,8 +30,6 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			gameConfig.MenuEnvironment[_gameData.CurrentBiome].Instantiate();
 			_mergePanel = gameConfig.MergePanel.Instantiate();
 
-			UpdateTankView();
-
 			int tankLevel;
 			int[] mergeGridLevels = saveService.MergeGridLevels;
 
@@ -59,6 +57,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			CreateUi();
 
 			_customizationView.Init(_gameData);
+
+			UpdateTankView();
 		}
 
 		private void OnDestroy()
@@ -72,6 +72,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				menuWindow.BuyTankButton.Button.Unsubscribe(BuyTank);
 				menuWindow.FightButton.Unsubscribe(LoadBattleScene);
 				menuWindow.SettingsButton.Unsubscribe(OpenSettings);
+				menuWindow.CustomizationMenuButton.Button.Unsubscribe(OpenCustomization);
 			}
 
 			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
@@ -80,6 +81,13 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			{
 				settingsWindow.ExitButton.Unsubscribe(CloseSettings);
 				settingsWindow.MuteToggle.Unsubscribe(_gameData.AudioService.ToggleAudio);
+			}
+
+			CustomizationWindow customizationWindow = uiService.GetWindow<CustomizationWindow>();
+
+			if (customizationWindow != null)
+			{
+				customizationWindow.BackButton.Subscribe(CloseCustomization);
 			}
 
 			if (_mergePanel != null)
@@ -101,14 +109,14 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			menuWindow.FightButton.Subscribe(LoadBattleScene);
 			menuWindow.BuyTankButton.Button.Subscribe(BuyTank);
 			menuWindow.SettingsButton.Subscribe(OpenSettings);
-			menuWindow.CustomizationMenuButton.Button.Subscribe(OpenCustomization);//
+			menuWindow.CustomizationMenuButton.Button.Subscribe(OpenCustomization);
 
 			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
 			settingsWindow.ExitButton.Subscribe(CloseSettings);
 			settingsWindow.MuteToggle.Subscribe(_gameData.AudioService.ToggleAudio);
 
 			CustomizationWindow customizationWindow = uiService.GetWindow<CustomizationWindow>();
-			customizationWindow.BackButton.Subscribe(CloseCustomization);//
+			customizationWindow.BackButton.Subscribe(CloseCustomization);
 		}
 
 		private void LoadBattleScene()
@@ -176,6 +184,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			int tankLevel = saveService.TankLevel;
 			Tank tank = gameConfig.Tanks.GetCyclic(tankLevel).Instantiate();
 
+			_customizationView.ApplyTankCustomization(tank);
 			_mergePanel.SetCurrentTankView(tank.transform);
 			_mergePanel.TankLevelText.SetText(tankLevel);
 		}
@@ -208,6 +217,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			IUiService uiService = _gameData.UiService;
 
+			UpdateTankView();
 			uiService.GetWindow<MenuWindow>().Enable();
 			uiService.GetWindow<CustomizationWindow>().Disable();
 		}

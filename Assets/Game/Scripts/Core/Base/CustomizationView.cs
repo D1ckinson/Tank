@@ -88,10 +88,16 @@ namespace Assets.Game.Scripts.Core.Base
 
 			SpawnTank();
 			SpawnOperator();
-
-			SetDecal();
-			ApplyPaint();
+			ApplyTankCustomization(_tank);
 			HighlightTankSelection();
+		}
+
+		public void ApplyTankCustomization(Tank tank)
+		{
+			tank.ThrowIfNull();
+
+			SetDecal(tank);
+			ApplyPaint(tank);
 		}
 
 		private void FillSkinOptions(Transform parent, CustomizationOption optionPrefab)
@@ -178,7 +184,7 @@ namespace Assets.Game.Scripts.Core.Base
 				{
 					saveService.SaveDecalIndex(index);
 
-					SetDecal();
+					SetDecal(_tank);
 					HighlightDecalSelection();
 				}
 
@@ -238,7 +244,7 @@ namespace Assets.Game.Scripts.Core.Base
 				{
 					saveService.SavePaintIndex(index);
 
-					ApplyPaint();
+					ApplyPaint(_tank);
 					HighlightPaintSelection();
 				}
 
@@ -296,19 +302,27 @@ namespace Assets.Game.Scripts.Core.Base
 			HighlightTankSelection();
 		}
 
-		private void SetDecal()
+		private void SetDecal(Tank tank)
 		{
 			int decalIndex = _gameData.SaveService.DecalIndex;
 
 			if (decalIndex >= 0)
 			{
 				Sprite decal = _gameData.GameConfig.Decals[decalIndex];
-				_tank.SetDecal(decal);
+				tank.SetDecal(decal);
 			}
 			else
 			{
-				_tank.SetDecal();
+				tank.SetDecal();
 			}
+		}
+
+		private void ApplyPaint(Tank tank)
+		{
+			int paintIndex = _gameData.SaveService.PaintIndex;
+			Texture paint = paintIndex >= 0 ? _gameData.GameConfig.Paints[paintIndex] : null;
+
+			tank.MaterialApplier.ApplyPaint(paint);
 		}
 
 		private void SpawnOperator()
@@ -320,14 +334,6 @@ namespace Assets.Game.Scripts.Core.Base
 
 			int skinIndex = _gameData.SaveService.SkinIndex;
 			_operator = _gameData.GameConfig.Skins[skinIndex].Instantiate(_operatorPoint);
-		}
-
-		private void ApplyPaint()
-		{
-			int paintIndex = _gameData.SaveService.PaintIndex;
-			Texture paint = paintIndex >= 0 ? _gameData.GameConfig.Paints[paintIndex] : null;
-
-			_tank.MaterialApplier.ApplyPaint(paint);
 		}
 
 		private void SpawnTank()
