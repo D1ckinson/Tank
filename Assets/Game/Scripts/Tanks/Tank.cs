@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using Animations;
 using Assets.Game.Scripts.Bullets;
 using Assets.Game.Scripts.Core.Interfaces;
@@ -10,17 +11,23 @@ namespace Assets.Game.Scripts.Tanks
 {
 	public class Tank : MonoBehaviour, IDamageable, IPlayer
 	{
+		private const float ShootDelay = 0.2f;
+
+		[SerializeField][Min(0.1f)] private float _maxShootDistance = 500f;
+		[SerializeField] private LayerMask _bulletLayer;
 		[SerializeField] private Animator _animator;
 		[SerializeField] private Image[] _decals;
 		[SerializeField] private Transform[] _shootPoints;
-		[SerializeField][Min(0.1f)] private float _maxShootDistance = 500f;
 
-		private TankConfig _config;
+		private float _fireTime;
+		private bool _isInvincible;
+		private LayerMask _maskToHit;
 		private Camera _camera;
+		private TankConfig _config;
+		private Coroutine _shootCoroutine;
+		private WaitForSeconds _shootDelay;
 		private Pool<Bullet> _bulletPool;
 		private Pool<Bullet> _specialBulletPool;
-		private bool _isInvincible;
-		private float _fireTime;
 
 		public event Action<float> StartReload;
 		public event Action Fired;
@@ -48,6 +55,9 @@ namespace Assets.Game.Scripts.Tanks
 		{
 			Health = MaxHealth;
 			SetDecal();
+
+			_shootDelay = new(ShootDelay);
+			_maskToHit = ~_bulletLayer;
 		}
 
 		private void Start()
@@ -57,6 +67,11 @@ namespace Assets.Game.Scripts.Tanks
 
 		private void OnDestroy()
 		{
+			if (_shootCoroutine != null)
+			{
+				StopCoroutine(_shootCoroutine);
+			}
+
 			StartReload = null;
 			Fired = null;
 			Revived = null;
@@ -144,6 +159,17 @@ namespace Assets.Game.Scripts.Tanks
 				return;
 			}
 
+			if (_shootCoroutine != null)
+			{
+				StopCoroutine(_shootCoroutine);
+			}
+
+			_shootCoroutine = StartCoroutine(ShootSequence(count, bulletsPool));
+		}
+
+		private IEnumerator ShootSequence(int count, Pool<Bullet> bulletsPool)
+		{
+			AmmoCount--;
 			Fired?.Invoke();
 
 			for (int i = 0; i < count; i++)
@@ -152,9 +178,12 @@ namespace Assets.Game.Scripts.Tanks
 				Bullet bullet = bulletsPool.Get(bulletPoint);
 
 				SendBullet(bullet);
-			}
 
-			AmmoCount--;
+				if (i < count - 1)
+				{
+					yield return _shootDelay;
+				}
+			}
 
 			if (AmmoCount <= 0)
 			{
@@ -175,7 +204,8 @@ namespace Assets.Game.Scripts.Tanks
 		private void SendBullet(Bullet bullet)
 		{
 			Ray cameraRay = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-			Vector3 targetPoint = Physics.Raycast(cameraRay, out RaycastHit cameraHit, _maxShootDistance)
+
+			Vector3 targetPoint = Physics.Raycast(cameraRay, out RaycastHit cameraHit, _maxShootDistance, _maskToHit)
 				? cameraHit.point
 				: cameraRay.GetPoint(_maxShootDistance);
 

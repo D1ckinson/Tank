@@ -30,6 +30,7 @@ namespace Assets.Game.Scripts.Bullets
 		private void Awake()
 		{
 			MaskToHit = ~_bulletLayer;
+			OnAwake();
 		}
 
 		private void OnEnable()
@@ -55,6 +56,10 @@ namespace Assets.Game.Scripts.Bullets
 			}
 
 			_waitEffectRoutine = StartCoroutine(WaitEffectEnd());
+		}
+
+		protected virtual void OnAwake()
+		{
 		}
 
 		private IEnumerator WaitEffectEnd()

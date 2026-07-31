@@ -38,6 +38,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_tank.HealthChanged += OnTankDamage;
 			_tank.StartReload += ViewReload;
 
+			_gameData.CustomizationService.Customize(_tank);
+
 			_levelEnvironment.OrbitCamera.Init(_gameData.InputReader);
 			_gameData.InputReader.Enable();
 

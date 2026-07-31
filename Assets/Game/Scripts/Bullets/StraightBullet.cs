@@ -13,11 +13,11 @@ namespace Assets.Game.Scripts.Bullets
 				return;
 			}
 
-			float distanceThisFrame = FlySpeed * Time.deltaTime;
+			float distance = FlySpeed * Time.deltaTime;
 
-			if (Physics.Raycast(transform.position, _direction, out RaycastHit hit, distanceThisFrame, MaskToHit) == false)
+			if (Physics.Raycast(transform.position, _direction, out RaycastHit hit, distance, MaskToHit) == false)
 			{
-				transform.position += _direction * distanceThisFrame;
+				transform.position += _direction * distance;
 
 				return;
 			}

@@ -134,9 +134,10 @@ MonoBehaviour:
     m_Bits: 128
   _model: {fileID: 770835442300671077}
   _effect: {fileID: 8349882173708897103}
+  _lifeTime: 3
   <FlySpeed>k__BackingField: 130
   <Damage>k__BackingField: 10
-  <DamageRadius>k__BackingField: 3
+  <DamageRadius>k__BackingField: 1.5
 --- !u!1001 &6075092508897293026
 PrefabInstance:
   m_ObjectHideFlags: 0

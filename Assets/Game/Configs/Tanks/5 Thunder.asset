@@ -16,9 +16,9 @@ MonoBehaviour:
   <Bullet>k__BackingField: {fileID: 6437081044197953604, guid: a60b898d5c7db1d48acccbc0a8de8164, type: 3}
   <SpecialBullet>k__BackingField: {fileID: 6437081044197953604, guid: df34c88c92f73e940b503a5255acd7e1, type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: 2e209fc4fea16a64b82b4e165d819d57, type: 3}
-  <Name>k__BackingField: Ranger
-  <ShootCount>k__BackingField: 1
-  <SpecialShootCount>k__BackingField: 1
+  <Name>k__BackingField: THUNDER
+  <ShootCount>k__BackingField: 2
+  <SpecialShootCount>k__BackingField: 4
   <AmmoCount>k__BackingField: 4
   <ShootsToCharge>k__BackingField: 3
   <ReloadTime>k__BackingField: 2

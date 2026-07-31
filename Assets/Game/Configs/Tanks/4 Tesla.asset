@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b60aeea6808a4124a96037cf88668269, type: 3}
   m_Name: 4 Tesla
   m_EditorClassIdentifier: 
-  <Tank>k__BackingField: {fileID: 5996491792437611319, guid: af0b5f84d14d0a041b3bfb760a1d4af3, type: 3}
-  <Bullet>k__BackingField: {fileID: 6437081044197953604, guid: a60b898d5c7db1d48acccbc0a8de8164, type: 3}
-  <SpecialBullet>k__BackingField: {fileID: 6437081044197953604, guid: df34c88c92f73e940b503a5255acd7e1, type: 3}
+  <Tank>k__BackingField: {fileID: 6704292750211879176, guid: af0b5f84d14d0a041b3bfb760a1d4af3, type: 3}
+  <Bullet>k__BackingField: {fileID: 6437081044197953604, guid: 94b397963316da742bc6f96213a033ff, type: 3}
+  <SpecialBullet>k__BackingField: {fileID: 2775003116846399329, guid: 7612b23e7f833e341997f1f67f8698d7, type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: 9c4cc700996dfe540942fb7d27b81b89, type: 3}
-  <Name>k__BackingField: Ranger
+  <Name>k__BackingField: TESLA
   <ShootCount>k__BackingField: 1
-  <SpecialShootCount>k__BackingField: 1
+  <SpecialShootCount>k__BackingField: 4
   <AmmoCount>k__BackingField: 4
   <ShootsToCharge>k__BackingField: 3
   <ReloadTime>k__BackingField: 2

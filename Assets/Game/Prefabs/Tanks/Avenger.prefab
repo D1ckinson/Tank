@@ -25,13 +25,13 @@ Transform:
   m_GameObject: {fileID: 1372238160255911588}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.3, z: -0.22}
+  m_LocalPosition: {x: 0, y: 0, z: -0.22}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1221835900077752951}
   - {fileID: 1688577842990878655}
-  m_Father: {fileID: 7855776674727497921}
+  m_Father: {fileID: 3614982231746803683}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1697351333114697273
 GameObject:
@@ -146,6 +146,8 @@ GameObject:
   - component: {fileID: 7855776674727497921}
   - component: {fileID: 4372647554790369704}
   - component: {fileID: 1932994259308035083}
+  - component: {fileID: 1197728424816835727}
+  - component: {fileID: -7054099910818369755}
   m_Layer: 0
   m_Name: Avenger
   m_TagString: Untagged
@@ -167,7 +169,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7915961283943240884}
-  - {fileID: 1918021092343851062}
   - {fileID: 3614982231746803683}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -183,13 +184,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f378d15928ce4342b03b2482cfbc22a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _animator: {fileID: 0}
+  _maxShootDistance: 500
+  _bulletLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  _animator: {fileID: 1197728424816835727}
   _decals:
   - {fileID: 5334260391060639551}
   - {fileID: 766100453143379089}
   _shootPoints:
   - {fileID: 4086251197377362575}
-  _maxShootDistance: 500
   <MaxHealth>k__BackingField: 100
   <MaterialApplier>k__BackingField: {fileID: 1932994259308035083}
 --- !u!114 &1932994259308035083
@@ -211,6 +215,48 @@ MonoBehaviour:
     MaterialIndices: 00000000
   - Renderer: {fileID: 1420841014046086277}
     MaterialIndices: 01000000
+--- !u!95 &1197728424816835727
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2400732947095886748}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 64bd6ceeb0c8529489c181ce5e9d8ff8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!65 &-7054099910818369755
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2400732947095886748}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3659014033181323834
 GameObject:
   m_ObjectHideFlags: 0
@@ -419,6 +465,7 @@ Transform:
   m_Children:
   - {fileID: 3474901589770190053}
   - {fileID: 4131684199255768417}
+  - {fileID: 1918021092343851062}
   m_Father: {fileID: 7855776674727497921}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4176404012928189253

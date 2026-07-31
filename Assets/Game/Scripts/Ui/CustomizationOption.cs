@@ -19,8 +19,15 @@ namespace Assets.Game.Scripts.Ui
 
 		private void OnDestroy()
 		{
-			AdUnlockButton.UnsubscribeAll();
-			Button.UnsubscribeAll();
+			if (AdUnlockButton != null)
+			{
+				AdUnlockButton.UnsubscribeAll();
+			}
+
+			if (Button != null)
+			{
+				Button.UnsubscribeAll();
+			}
 		}
 
 		public void SetIcon(Sprite sprite)

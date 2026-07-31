@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: 3 Archer
   m_EditorClassIdentifier: 
   <Tank>k__BackingField: {fileID: 4562107206664540133, guid: 69015384c6a9b1e4db636bb8e7a5d2ba, type: 3}
-  <Bullet>k__BackingField: {fileID: 6437081044197953604, guid: a60b898d5c7db1d48acccbc0a8de8164, type: 3}
-  <SpecialBullet>k__BackingField: {fileID: 6437081044197953604, guid: df34c88c92f73e940b503a5255acd7e1, type: 3}
+  <Bullet>k__BackingField: {fileID: 2145279220104640991, guid: 47184fe28e8e1c649854503930da970a, type: 3}
+  <SpecialBullet>k__BackingField: {fileID: 2145279220104640991, guid: 47184fe28e8e1c649854503930da970a, type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: 7cdb7ae226ef82e4d8749799735ed264, type: 3}
-  <Name>k__BackingField: Ranger
+  <Name>k__BackingField: ARCHER
   <ShootCount>k__BackingField: 1
-  <SpecialShootCount>k__BackingField: 1
+  <SpecialShootCount>k__BackingField: 3
   <AmmoCount>k__BackingField: 4
   <ShootsToCharge>k__BackingField: 3
   <ReloadTime>k__BackingField: 2

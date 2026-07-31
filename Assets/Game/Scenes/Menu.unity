@@ -833,6 +833,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8675494271094170333, guid: de6a33d499d07db40bf3b6e029bf10b6, type: 3}
   m_PrefabInstance: {fileID: 167282216}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &183361448 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3864874981529348433, guid: af0b5f84d14d0a041b3bfb760a1d4af3, type: 3}
+  m_PrefabInstance: {fileID: 1982503686}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &201804632
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2173,7 +2178,7 @@ Transform:
   - {fileID: 1950494537}
   - {fileID: 13183785}
   - {fileID: 1864596371}
-  - {fileID: 1982503687}
+  - {fileID: 183361448}
   - {fileID: 1378383594}
   - {fileID: 1296907632}
   - {fileID: 167282217}
@@ -7133,6 +7138,7 @@ MonoBehaviour:
   _shootPoints: []
   _maxShootDistance: 500
   <MaxHealth>k__BackingField: 100
+  <MaterialApplier>k__BackingField: {fileID: 0}
 --- !u!1001 &1864596370
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7758,16 +7764,19 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3864874981529348433, guid: af0b5f84d14d0a041b3bfb760a1d4af3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -32.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3864874981529348433, guid: af0b5f84d14d0a041b3bfb760a1d4af3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -19
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: af0b5f84d14d0a041b3bfb760a1d4af3, type: 3}
---- !u!4 &1982503687 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2997372727745324367, guid: af0b5f84d14d0a041b3bfb760a1d4af3, type: 3}
-  m_PrefabInstance: {fileID: 1982503686}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1996182067
 GameObject:
   m_ObjectHideFlags: 0

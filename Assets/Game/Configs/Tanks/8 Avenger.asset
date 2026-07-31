@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Tank>k__BackingField: {fileID: 4372647554790369704, guid: 4b7ca2b18becc7040aa3c035822b59ac, type: 3}
   <Bullet>k__BackingField: {fileID: 6437081044197953604, guid: a60b898d5c7db1d48acccbc0a8de8164, type: 3}
-  <SpecialBullet>k__BackingField: {fileID: 6437081044197953604, guid: df34c88c92f73e940b503a5255acd7e1, type: 3}
+  <SpecialBullet>k__BackingField: {fileID: 2070369137334167285, guid: 7c36782fc83eb9a47a22e51084ec9983, type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: ad6181ef4f508e048b2141540c272c4d, type: 3}
-  <Name>k__BackingField: Ranger
-  <ShootCount>k__BackingField: 1
+  <Name>k__BackingField: AVENGER
+  <ShootCount>k__BackingField: 2
   <SpecialShootCount>k__BackingField: 1
   <AmmoCount>k__BackingField: 4
   <ShootsToCharge>k__BackingField: 3

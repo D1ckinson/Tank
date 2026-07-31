@@ -184,7 +184,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			int tankLevel = saveService.TankLevel;
 			Tank tank = gameConfig.Tanks.GetCyclic(tankLevel).Instantiate();
 
-			_customizationView.ApplyTankCustomization(tank);
+			_gameData.CustomizationService.Customize(tank);
 			_mergePanel.SetCurrentTankView(tank.transform);
 			_mergePanel.TankLevelText.SetText(tankLevel);
 		}

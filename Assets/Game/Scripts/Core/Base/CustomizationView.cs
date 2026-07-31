@@ -71,7 +71,6 @@ namespace Assets.Game.Scripts.Core.Base
 			IReadOnlyDictionary<CustomizationTab, Transform> contentScrolls = customizationWindow.ContentScrolls;
 			contentScrolls.ForEach(pair => pair.Value.Disable());
 			contentScrolls[CustomizationTab.Tank].Enable();
-
 		}
 
 		public void UpdateView()
@@ -88,16 +87,8 @@ namespace Assets.Game.Scripts.Core.Base
 
 			SpawnTank();
 			SpawnOperator();
-			ApplyTankCustomization(_tank);
+			_gameData.CustomizationService.Customize(_tank);
 			HighlightTankSelection();
-		}
-
-		public void ApplyTankCustomization(Tank tank)
-		{
-			tank.ThrowIfNull();
-
-			SetDecal(tank);
-			ApplyPaint(tank);
 		}
 
 		private void FillSkinOptions(Transform parent, CustomizationOption optionPrefab)
@@ -184,7 +175,7 @@ namespace Assets.Game.Scripts.Core.Base
 				{
 					saveService.SaveDecalIndex(index);
 
-					SetDecal(_tank);
+					_gameData.CustomizationService.Customize(_tank);
 					HighlightDecalSelection();
 				}
 
@@ -244,7 +235,7 @@ namespace Assets.Game.Scripts.Core.Base
 				{
 					saveService.SavePaintIndex(index);
 
-					ApplyPaint(_tank);
+					_gameData.CustomizationService.Customize(_tank);
 					HighlightPaintSelection();
 				}
 
@@ -300,29 +291,6 @@ namespace Assets.Game.Scripts.Core.Base
 			}
 
 			HighlightTankSelection();
-		}
-
-		private void SetDecal(Tank tank)
-		{
-			int decalIndex = _gameData.SaveService.DecalIndex;
-
-			if (decalIndex >= 0)
-			{
-				Sprite decal = _gameData.GameConfig.Decals[decalIndex];
-				tank.SetDecal(decal);
-			}
-			else
-			{
-				tank.SetDecal();
-			}
-		}
-
-		private void ApplyPaint(Tank tank)
-		{
-			int paintIndex = _gameData.SaveService.PaintIndex;
-			Texture paint = paintIndex >= 0 ? _gameData.GameConfig.Paints[paintIndex] : null;
-
-			tank.MaterialApplier.ApplyPaint(paint);
 		}
 
 		private void SpawnOperator()
@@ -415,7 +383,7 @@ namespace Assets.Game.Scripts.Core.Base
 
 				Button adUnlockButton = option.AdUnlockButton;
 
-				if (button != null)
+				if (adUnlockButton != null)
 				{
 					adUnlockButton.UnsubscribeAll();
 				}

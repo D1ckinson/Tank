@@ -19,17 +19,21 @@ Shader "Custom/TriplanarCamo" {
         float4 _MainTex_TexelSize; 
 
         struct Input {
-            float3 worldPos;
             float3 worldNormal;
+            float3 worldPos; 
+            INTERNAL_DATA
         };
 
         void surf (Input IN, inout SurfaceOutputStandard o) {
-            float3 blend = abs(IN.worldNormal);
-            blend /= dot(blend, 1.0);
+            float3 localPos = mul(unity_WorldToObject, float4(IN.worldPos, 1.0)).xyz;
+            
+            float3 localNormal = abs(mul((float3x3)unity_WorldToObject, IN.worldNormal));
+            
+            float3 blend = localNormal / dot(localNormal, 1.0);
 
-            float2 uvX = IN.worldPos.zy * _TextureScale;
-            float2 uvY = IN.worldPos.xz * _TextureScale;
-            float2 uvZ = IN.worldPos.xy * _TextureScale;
+            float2 uvX = float2(-localPos.z, localPos.y) * _TextureScale;
+            float2 uvY = float2(localPos.x, -localPos.z) * _TextureScale;
+            float2 uvZ = float2(localPos.x, localPos.y) * _TextureScale;
 
             float4 colX = tex2D(_MainTex, uvX);
             float4 colY = tex2D(_MainTex, uvY);

@@ -26,17 +26,18 @@ namespace Assets.Game.Scripts.Core.Base
 			Data = new(gameConfig, uiConfig);
 		}
 
-		public class GameData : IUiServiceData
+		public class GameData : IUiServiceData, ICustomizationServiceData
 		{
 			public const string VolumeId = "Volume";
 
 			public readonly InputReader InputReader;
 			public readonly IUiService UiService;
 			public readonly IGameConfig GameConfig;
-			public readonly ISaveService SaveService;
+			public readonly ISaveService SaveService ;
 			public readonly ILevelSetter LevelSetter;
 			public readonly ITankFactory TankFactory;
 			public readonly IAudioService AudioService;
+			public readonly ICustomizationService CustomizationService;
 
 			private readonly Dictionary<Biome, ILevelConfig[]> _biomeLevels;
 
@@ -56,6 +57,9 @@ namespace Assets.Game.Scripts.Core.Base
 			public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => GameConfig.LevelStatusIcons;
 			public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => GameConfig.LevelParameterIcons;
 
+			IReadOnlySaveService ICustomizationServiceData.SaveService => SaveService;
+			IGameConfig ICustomizationServiceData.GameConfig => GameConfig;
+
 			private int TanksForFirstLevel => 8;
 			//private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
 
@@ -69,6 +73,7 @@ namespace Assets.Game.Scripts.Core.Base
 				TankFactory = new TankFactory(GameConfig);
 				UiService = new UiService(this);
 				AudioService = new AudioService(GameConfig.AudioMixer);
+				CustomizationService = new CustomizationService(this);
 
 				InputMap inputMap = new();
 				InputReader = new(inputMap);

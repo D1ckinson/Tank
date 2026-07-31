@@ -2,21 +2,8 @@
 
 namespace Assets.Game.Scripts.Core.SaveLogic
 {
-	public interface ISaveService
+	public interface ISaveService : IReadOnlySaveService
 	{
-		int Money { get; }
-		int GameLevel { get; }
-		int TankLevel { get; }
-		int SkinIndex { get; }
-		int DecalIndex { get; }
-		int PaintIndex { get; }
-		int MaxTankLevel { get; }
-		int BoughtTanksCount { get; }
-		int[] MergeGridLevels { get; }
-		bool[] SkinLocks { get; }
-		bool[] DecalLocks { get; }
-		bool[] PaintLocks { get; }
-
 		void CompleteGameLevel();
 		void IncreaseBoughtTanksCount();
 		void AddMoney(int amount);
