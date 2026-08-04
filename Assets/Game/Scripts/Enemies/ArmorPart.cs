@@ -18,6 +18,7 @@ namespace Assets.Game.Scripts.Enemies
 		public void TakeDamage(float _)
 		{
 			_rigidbody.isKinematic = false;
+			transform.parent = null;
 
 			Destroy(this, _destroyDelay);
 		}

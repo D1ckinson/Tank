@@ -55,7 +55,7 @@ MonoBehaviour:
   _lifeTime: 3
   <FlySpeed>k__BackingField: 100
   <Damage>k__BackingField: 10
-  <DamageRadius>k__BackingField: 1.5
+  <DamageRadius>k__BackingField: 2
   _homingSpeed: 5
 --- !u!135 &947299305922071881
 SphereCollider:

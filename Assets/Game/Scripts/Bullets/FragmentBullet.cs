@@ -5,10 +5,8 @@ namespace Assets.Game.Scripts.Bullets
 {
 	public class FragmentBullet : Bullet
 	{
-		[Header("Fragment Settings")]
-		[SerializeField] private float _explosionDelay = 1f;
-
 		[SerializeField] private Rigidbody _rigidbody;
+
 		private bool _hasExploded;
 
 #if UNITY_EDITOR

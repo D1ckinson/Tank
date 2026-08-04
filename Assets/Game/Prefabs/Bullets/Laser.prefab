@@ -86,7 +86,7 @@ MonoBehaviour:
   _lifeTime: 3
   <FlySpeed>k__BackingField: 1000
   <Damage>k__BackingField: 10
-  <DamageRadius>k__BackingField: 1.5
+  <DamageRadius>k__BackingField: 2
 --- !u!96 &7957190013106862591
 TrailRenderer:
   serializedVersion: 3

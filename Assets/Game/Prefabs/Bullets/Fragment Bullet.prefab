@@ -139,8 +139,7 @@ MonoBehaviour:
   _lifeTime: 3
   <FlySpeed>k__BackingField: 130
   <Damage>k__BackingField: 10
-  <DamageRadius>k__BackingField: 1.5
-  _explosionDelay: 1
+  <DamageRadius>k__BackingField: 2
   _rigidbody: {fileID: 7894457900272015948}
 --- !u!135 &1846805898080068805
 SphereCollider:

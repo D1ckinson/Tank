@@ -137,11 +137,11 @@ MonoBehaviour:
   _lifeTime: 3
   <FlySpeed>k__BackingField: 130
   <Damage>k__BackingField: 10
-  <DamageRadius>k__BackingField: 1.5
-  _fragmentBullet: {fileID: 714078312284958417, guid: ff9251ebc3512c34dafb969391859c5d, type: 3}
+  <DamageRadius>k__BackingField: 2
   _fragmentCount: 5
   _spreadRadius: 3
   _fragmentForce: 15
+  _fragmentBullet: {fileID: 714078312284958417, guid: ff9251ebc3512c34dafb969391859c5d, type: 3}
 --- !u!1001 &6075092508897293026
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -199,7 +199,7 @@ MonoBehaviour:
   _lifeTime: 3
   <FlySpeed>k__BackingField: 1000
   <Damage>k__BackingField: 10
-  <DamageRadius>k__BackingField: 1.5
+  <DamageRadius>k__BackingField: 2
   _maxRicochets: 3
   _searchRadius: 15
   _arriveDistance: 0.3

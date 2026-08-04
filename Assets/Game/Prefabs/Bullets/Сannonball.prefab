@@ -137,7 +137,7 @@ MonoBehaviour:
   _lifeTime: 3
   <FlySpeed>k__BackingField: 130
   <Damage>k__BackingField: 10
-  <DamageRadius>k__BackingField: 1.5
+  <DamageRadius>k__BackingField: 2
 --- !u!1001 &6075092508897293026
 PrefabInstance:
   m_ObjectHideFlags: 0

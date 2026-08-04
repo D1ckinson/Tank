@@ -7133,10 +7133,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f378d15928ce4342b03b2482cfbc22a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _maxShootDistance: 500
+  _bulletLayer:
+    serializedVersion: 2
+    m_Bits: 0
   _animator: {fileID: 0}
   _decals: []
   _shootPoints: []
-  _maxShootDistance: 500
   <MaxHealth>k__BackingField: 100
   <MaterialApplier>k__BackingField: {fileID: 0}
 --- !u!1001 &1864596370
