@@ -4,9 +4,9 @@ using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
-using YG;
 
 namespace Assets.Game.Scripts.Core.Base
 {
@@ -14,6 +14,13 @@ namespace Assets.Game.Scripts.Core.Base
 	{
 		[SerializeField] private Transform _tankPoint;
 		[SerializeField] private Transform _operatorPoint;
+
+		[Header("Tween Settings")]
+		[SerializeField] private float _stepDuration = 0.1f;
+		[SerializeField] private Vector3 _squashScale = new(1.15f, 0.85f, 1.15f);
+		[SerializeField] private Vector3 _stretchScale = new(0.95f, 1.15f, 0.95f);
+		[SerializeField] private Vector3 _decalSquashScale = new(1f, 0.85f, 0.85f);
+		[SerializeField] private Vector3 _decalStretchScale = new(1f, 1.15f, 1.15f);
 
 		private Tank _tank;
 		private Transform _operator;
@@ -23,6 +30,8 @@ namespace Assets.Game.Scripts.Core.Base
 		private CustomizationOption[] _skinOptions;
 		private CustomizationOption[] _paintOptions;
 		private CustomizationOption[] _decalOptions;
+
+		private Tween _viewTween;
 
 		private void OnDestroy()
 		{
@@ -42,6 +51,8 @@ namespace Assets.Game.Scripts.Core.Base
 			Unsubscribe(_skinOptions);
 			Unsubscribe(_paintOptions);
 			Unsubscribe(_decalOptions);
+
+			_viewTween?.Kill();
 		}
 
 		public void Init(GameDataHolder.GameData gameData)
@@ -118,6 +129,7 @@ namespace Assets.Game.Scripts.Core.Base
 
 					SpawnOperator();
 					HighlightSkinSelection();
+					PlayJuicyJuice(_operator, _squashScale, _stretchScale);
 				}
 
 				void UnlockSkin()
@@ -129,7 +141,8 @@ namespace Assets.Game.Scripts.Core.Base
 
 				void ShowUnlockSkinAd()
 				{
-					YG2.RewardedAdvShow(nameof(UnlockSkin), UnlockSkin);
+					//YG2.RewardedAdvShow(nameof(UnlockSkin), UnlockSkin);
+					UnlockSkin();
 				}
 			}
 
@@ -174,9 +187,10 @@ namespace Assets.Game.Scripts.Core.Base
 				void SaveDecal()
 				{
 					saveService.SaveDecalIndex(index);
-
 					_gameData.CustomizationService.Customize(_tank);
+
 					HighlightDecalSelection();
+					PlayJuicyJuice(_tank.DecalParent, _decalSquashScale, _decalStretchScale);
 				}
 
 				void UnlockDecal()
@@ -188,7 +202,8 @@ namespace Assets.Game.Scripts.Core.Base
 
 				void ShowUnlockDecalAd()
 				{
-					YG2.RewardedAdvShow(nameof(UnlockDecal), UnlockDecal);
+					//YG2.RewardedAdvShow(nameof(UnlockDecal), UnlockDecal);
+					UnlockDecal();
 				}
 			}
 
@@ -234,9 +249,10 @@ namespace Assets.Game.Scripts.Core.Base
 				void SavePaint()
 				{
 					saveService.SavePaintIndex(index);
-
 					_gameData.CustomizationService.Customize(_tank);
+
 					HighlightPaintSelection();
+					PlayJuicyJuice(_tank.transform, _squashScale, _stretchScale);
 				}
 
 				void UnlockPaint()
@@ -248,7 +264,8 @@ namespace Assets.Game.Scripts.Core.Base
 
 				void ShowUnlockPaintAd()
 				{
-					YG2.RewardedAdvShow(nameof(UnlockPaint), UnlockPaint);
+					//YG2.RewardedAdvShow(nameof(UnlockPaint), UnlockPaint);
+					UnlockPaint();
 				}
 			}
 
@@ -283,10 +300,10 @@ namespace Assets.Game.Scripts.Core.Base
 				void SetTankLevel()
 				{
 					int tankLevel = _gameData.GetTankLevelByIndex(index);
-
 					_gameData.SaveService.SaveTankLevel(tankLevel);
 
 					UpdateView();
+					PlayJuicyJuice(_tank.transform, _squashScale, _stretchScale);
 				}
 			}
 
@@ -388,6 +405,17 @@ namespace Assets.Game.Scripts.Core.Base
 					adUnlockButton.UnsubscribeAll();
 				}
 			}
+		}
+
+		private void PlayJuicyJuice(Transform target, Vector3 squash, Vector3 stretch)
+		{
+			target.localScale = Vector3.one;
+
+			_viewTween?.Kill();
+			_viewTween = DOTween.Sequence()
+				.Append(target.DOScale(squash, _stepDuration).SetEase(Ease.OutQuad))
+				.Append(target.DOScale(stretch, _stepDuration).SetEase(Ease.InOutQuad))
+				.Append(target.DOScale(Vector3.one, _stepDuration).SetEase(Ease.InQuad));
 		}
 	}
 }

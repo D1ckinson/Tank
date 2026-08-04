@@ -15,6 +15,7 @@ namespace Assets.Game.Scripts.MergeLogic
 		[SerializeField] private TMP_Text _levelText;
 		[SerializeField] private Transform _itemPoint;
 		[SerializeField] private MouseDragger _mouseDragger;
+		[SerializeField] private ParticleSystem _effect;
 		[SerializeField][Range(0.1f, 1f)] private float _modelScale = 0.5f;
 
 		private Transform _model;
@@ -101,6 +102,8 @@ namespace Assets.Game.Scripts.MergeLogic
 			TankLevel++;
 
 			SetView();
+			_effect.Play();
+
 			LevelRaised?.Invoke(TankLevel);
 		}
 

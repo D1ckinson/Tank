@@ -120,7 +120,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 1.25, y: -0.5}
+  m_AnchoredPosition: {x: 1.25, y: 0}
   m_SizeDelta: {x: 1, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &7575930677395454193
@@ -242,7 +242,7 @@ Transform:
   m_GameObject: {fileID: 2129588366019107875}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.22}
+  m_LocalPosition: {x: 0, y: -0.5, z: -0.25}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -311,6 +311,7 @@ MonoBehaviour:
   - {fileID: 7193112378711610976}
   <MaxHealth>k__BackingField: 100
   <MaterialApplier>k__BackingField: {fileID: 7097857221979490950}
+  <DecalParent>k__BackingField: {fileID: 5388502116027358445}
 --- !u!114 &7097857221979490950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -654,7 +655,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -1.25, y: -0.5}
+  m_AnchoredPosition: {x: -1.25, y: 0}
   m_SizeDelta: {x: 1, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &3769372845393532118

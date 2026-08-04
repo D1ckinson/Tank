@@ -42,6 +42,7 @@ namespace Assets.Game.Scripts.Tanks
 
 		[field: SerializeField][field: Min(0.1f)] public float MaxHealth { get; private set; } = 100f;
 		[field: SerializeField] public TankMaterialApplier MaterialApplier { get; private set; }
+		[field: SerializeField] public Transform DecalParent { get; private set; }
 
 		public float Health { get; private set; }
 		public int ChargesCount { get; private set; }
