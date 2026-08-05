@@ -1184,7 +1184,6 @@ GameObject:
   - component: {fileID: 751697104498767723}
   - component: {fileID: 1298346479282622680}
   - component: {fileID: 797458331343337414}
-  - component: {fileID: 5098655817216326999}
   m_Layer: 0
   m_Name: Ground
   m_TagString: Untagged
@@ -1257,28 +1256,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &5098655817216326999
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3504321361528581093}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &3536073119968766916
 GameObject:
   m_ObjectHideFlags: 0
@@ -1396,7 +1373,6 @@ GameObject:
   - component: {fileID: 6976207663945965538}
   - component: {fileID: 6810535742454865240}
   - component: {fileID: 7535600677687767643}
-  - component: {fileID: 3123275845231286608}
   m_Layer: 0
   m_Name: SnowBall.154 (2)
   m_TagString: Untagged
@@ -1469,28 +1445,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &3123275845231286608
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3627824133131597209}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -7074915652563421401, guid: 6a06cbb28bccef146a7e882854a48394, type: 3}
 --- !u!1 &4376288133210313051
 GameObject:
   m_ObjectHideFlags: 0
@@ -1502,7 +1456,6 @@ GameObject:
   - component: {fileID: 6299408854778358124}
   - component: {fileID: 2397517501858499199}
   - component: {fileID: 6036572263578577300}
-  - component: {fileID: 582584329681382565}
   m_Layer: 0
   m_Name: SnowBall.124
   m_TagString: Untagged
@@ -1575,28 +1528,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &582584329681382565
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4376288133210313051}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4342281358398176031, guid: 6a06cbb28bccef146a7e882854a48394, type: 3}
 --- !u!1 &4809569799706019296
 GameObject:
   m_ObjectHideFlags: 0
@@ -1924,7 +1855,6 @@ GameObject:
   - component: {fileID: 8582099133088229883}
   - component: {fileID: 1576566669801145950}
   - component: {fileID: 7992959174205444544}
-  - component: {fileID: 7957604658625584409}
   m_Layer: 0
   m_Name: SnowBall.110
   m_TagString: Untagged
@@ -1997,28 +1927,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &7957604658625584409
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5230473650052353730}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -5803794206261323739, guid: 6a06cbb28bccef146a7e882854a48394, type: 3}
 --- !u!1 &5257558209368873318
 GameObject:
   m_ObjectHideFlags: 0
@@ -2703,7 +2611,6 @@ GameObject:
   - component: {fileID: 5681210108481371061}
   - component: {fileID: 4315532564460910383}
   - component: {fileID: 7984169852707728823}
-  - component: {fileID: 6961949361900011216}
   m_Layer: 0
   m_Name: SnowBall.142
   m_TagString: Untagged
@@ -2776,28 +2683,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &6961949361900011216
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6580346808311384531}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1071516056416485177, guid: 6a06cbb28bccef146a7e882854a48394, type: 3}
 --- !u!1 &7314043901429531010
 GameObject:
   m_ObjectHideFlags: 0
@@ -2809,7 +2694,6 @@ GameObject:
   - component: {fileID: 8748747927455792243}
   - component: {fileID: 3613581186215607384}
   - component: {fileID: 4167747013747415799}
-  - component: {fileID: 2483594614406888395}
   m_Layer: 0
   m_Name: SnowBall.145
   m_TagString: Untagged
@@ -2882,28 +2766,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &2483594614406888395
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7314043901429531010}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2289815464638154515, guid: 6a06cbb28bccef146a7e882854a48394, type: 3}
 --- !u!1 &7361476333858787801
 GameObject:
   m_ObjectHideFlags: 0
@@ -2950,7 +2812,6 @@ GameObject:
   - component: {fileID: 8322140590421445731}
   - component: {fileID: 5438765995444785177}
   - component: {fileID: 7277757758055407607}
-  - component: {fileID: 3968913029310503346}
   m_Layer: 0
   m_Name: Ground (1)
   m_TagString: Untagged
@@ -3023,28 +2884,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &3968913029310503346
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7418117359195110182}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &7893304090732387589
 GameObject:
   m_ObjectHideFlags: 0

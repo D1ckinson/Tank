@@ -28,21 +28,35 @@ namespace Assets.Game.Scripts.Movements
 				return;
 			}
 
+			if (_target == null)
+			{
+				MoveToNextPoint();
+
+				return;
+			}
+
+			if (_rotator != null && _rotateFullToMove)
+			{
+				_rotator.RotateTo(_target);
+			}
+
 			if (transform.SqrDistanceTo(_target) <= SqrStopDistance)
 			{
 				transform.SetPosition(_target);
 				MoveToNextPoint();
 				_stopTimer = _stopDelay;
+				StopMoveAnimation();
 
 				return;
 			}
 
-			if (_rotateFullToMove && _rotator.IsFacingTarget(_target) == false)
+			if (_rotateFullToMove && _rotator != null && _rotator.IsFacingTarget(_target) == false)
 			{
 				return;
 			}
 
 			transform.position += MoveSpeed * Time.deltaTime * MoveDirection;
+			StartMoveAnimation();
 		}
 
 		protected override void OnStart()
@@ -62,7 +76,6 @@ namespace Assets.Game.Scripts.Movements
 			if (_currentIndex > _pathPoints.GetLastIndex())
 			{
 				StopMoving();
-
 				return;
 			}
 
@@ -72,7 +85,11 @@ namespace Assets.Game.Scripts.Movements
 			direction.y = 0;
 
 			SetMoveDirection(direction.normalized);
-			_rotator.RotateTo(_target);
+
+			if (_rotator != null)
+			{
+				_rotator.RotateTo(_target);
+			}
 		}
 	}
 }

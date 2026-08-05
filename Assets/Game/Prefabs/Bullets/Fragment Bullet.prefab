@@ -140,7 +140,9 @@ MonoBehaviour:
   <FlySpeed>k__BackingField: 130
   <Damage>k__BackingField: 10
   <DamageRadius>k__BackingField: 2
+  _enableDelay: 0.4
   _rigidbody: {fileID: 7894457900272015948}
+  _collider: {fileID: 1846805898080068805}
 --- !u!135 &1846805898080068805
 SphereCollider:
   m_ObjectHideFlags: 0

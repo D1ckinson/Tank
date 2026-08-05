@@ -281,7 +281,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void LoadMenu()
 		{
-			YG2.InterstitialAdvShow();
+			//YG2.InterstitialAdvShow();
 			SceneName.Menu.Load();
 		}
 

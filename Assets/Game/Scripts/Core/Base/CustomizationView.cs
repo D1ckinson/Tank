@@ -14,6 +14,7 @@ namespace Assets.Game.Scripts.Core.Base
 	{
 		[SerializeField] private Transform _tankPoint;
 		[SerializeField] private Transform _operatorPoint;
+		[SerializeField] private CustomizationViewRotator _rotator;
 
 		[Header("Tween Settings")]
 		[SerializeField] private float _stepDuration = 0.1f;
@@ -380,6 +381,8 @@ namespace Assets.Game.Scripts.Core.Base
 				bool isOn = pair.Key == tab;
 				pair.Value.SetActive(isOn);
 			}
+
+			_rotator.Rotate(tab);
 		}
 
 		private void Unsubscribe(CustomizationOption[] options)

@@ -1,13 +1,18 @@
 ﻿using Assets.Game.Scripts.Movements;
+using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Enemies
 {
 	public class Robot : Enemy
 	{
+		[SerializeField] private Collider _hitZone;
+		[SerializeField] private ArmorPart[] _armorParts;
 		[SerializeField] private PathMovement _movement;
 		[SerializeField] private LaserShooter _laserShooter;
 		[SerializeField] private Rotator _rotator;
+		[SerializeField] private Animator _animator;
+
 		[SerializeField][Min(0.1f)] private float _shootDuration = 3f;
 		[SerializeField][Min(0.1f)] private float _idleDuration = 8f;
 
@@ -50,6 +55,7 @@ namespace Assets.Game.Scripts.Enemies
 			if (_rotator.IsFacingTarget(TankPosition) == false)
 			{
 				_laserShooter.StopShooting();
+
 				return;
 			}
 
@@ -82,7 +88,10 @@ namespace Assets.Game.Scripts.Enemies
 
 		protected override void OnTankFire()
 		{
-			if (_tankFired) return;
+			if (_tankFired)
+			{
+				return;
+			}
 
 			_tankFired = true;
 			_isShootingCycle = false;
@@ -103,6 +112,9 @@ namespace Assets.Game.Scripts.Enemies
 		{
 			StopShooting();
 			_movement.StopMoving();
+			_hitZone.isTrigger = true;
+			_armorParts.ForEach(part => part.TakeDamage(1f));
+			_animator.enabled = false;
 		}
 	}
 }

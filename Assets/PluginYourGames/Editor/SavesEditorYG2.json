@@ -1,26 +1,26 @@
 {
     "GameLevel": 0,
-    "TankLevel": 0,
-    "SkinIndex": 1,
+    "TankLevel": 7,
+    "SkinIndex": 0,
     "MaxTankLevel": 7,
-    "BoughtTanksCount": 34,
-    "Money": 910000,
-    "PaintIndex": 0,
-    "DecalIndex": 0,
+    "BoughtTanksCount": 41,
+    "Money": 874000,
+    "PaintIndex": -1,
+    "DecalIndex": -1,
     "MergeGridLevels": [
-        -1,
-        -1,
-        -1,
-        7,
-        -1,
-        -1,
         3,
+        5,
         4,
-        -1
+        7,
+        5,
+        4,
+        4,
+        4,
+        4
     ],
     "SkinLocks": [
         true,
-        true,
+        false,
         false,
         false,
         false,
@@ -28,7 +28,7 @@
         false
     ],
     "DecalLocks": [
-        true,
+        false,
         false,
         false,
         false,
@@ -45,7 +45,7 @@
         false
     ],
     "PaintLocks": [
-        true,
+        false,
         false,
         false,
         false,
@@ -69,5 +69,5 @@
         false,
         false
     ],
-    "idSave": 333
+    "idSave": 203
 }

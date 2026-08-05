@@ -5,7 +5,9 @@ namespace Assets.Game.Scripts.Bullets
 {
 	public class FragmentBullet : Bullet
 	{
+		[SerializeField][Min(0.1f)] private float _enableDelay = 0.2f;
 		[SerializeField] private Rigidbody _rigidbody;
+		[SerializeField] private Collider _collider;
 
 		private bool _hasExploded;
 
@@ -29,15 +31,28 @@ namespace Assets.Game.Scripts.Bullets
 			Explode();
 		}
 
+		private void OnDestroy()
+		{
+			CancelInvoke();
+		}
+
 		public override void Fly(Vector3 to)
 		{
 			_rigidbody.isKinematic = false;
 			_rigidbody.useGravity = true;
+			_collider.enabled = false;
 
 			if (to != Vector3.zero)
 			{
 				_rigidbody.AddForce(to, ForceMode.Impulse);
 			}
+
+			Invoke(nameof(EnableCollider), _enableDelay);
+		}
+
+		private void EnableCollider()
+		{
+			_collider.enabled = true;
 		}
 
 		private void Explode()
@@ -61,8 +76,8 @@ namespace Assets.Game.Scripts.Bullets
 
 			ShowHitEffect();
 
-			_rigidbody.isKinematic = true;
 			_rigidbody.velocity = Vector3.zero;
+			_rigidbody.isKinematic = true;
 		}
 	}
 }

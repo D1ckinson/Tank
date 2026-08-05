@@ -96,6 +96,22 @@ namespace Assets.Game.Scripts.Tanks
 			ExecuteShoot(_config.ShootCount, _bulletPool);
 		}
 
+		public void ShootStraight()
+		{
+			if (_fireTime > Time.time)
+			{
+				return;
+			}
+
+			Transform bulletPoint = _shootPoints[0];
+			Bullet bullet = _bulletPool.Get(bulletPoint);
+
+			Vector3 forwardDirection = transform.forward;
+			Vector3 targetPoint = transform.position + forwardDirection * _maxShootDistance;
+
+			bullet.Fly(targetPoint);
+		}
+
 		public void SpecialShoot()
 		{
 			ChargesCount = 0;

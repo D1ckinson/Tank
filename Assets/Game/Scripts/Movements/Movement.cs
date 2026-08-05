@@ -45,11 +45,7 @@ namespace Assets.Game.Scripts.Movements
 			IsMoving = true;
 			HasArrived = false;
 			StartedMoving?.Invoke();
-
-			if (_animator != null)
-			{
-				_animator.SetBool(AnimatorParam.IsWalked.ToString(), true);
-			}
+			StartMoveAnimation();
 		}
 
 		public void StopMoving()
@@ -61,7 +57,19 @@ namespace Assets.Game.Scripts.Movements
 
 			IsMoving = false;
 			StoppedMoving?.Invoke();
+			StopMoveAnimation();
+		}
 
+		protected void StartMoveAnimation()
+		{
+			if (_animator != null)
+			{
+				_animator.SetBool(AnimatorParam.IsWalked.ToString(), true);
+			}
+		}
+
+		protected void StopMoveAnimation()
+		{
 			if (_animator != null)
 			{
 				_animator.SetBool(AnimatorParam.IsWalked.ToString(), false);

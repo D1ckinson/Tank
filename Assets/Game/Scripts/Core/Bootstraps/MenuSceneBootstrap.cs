@@ -6,6 +6,7 @@ using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
+using DG.Tweening;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Core.Bootstraps
@@ -173,20 +174,32 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			saveService.SaveTankLevel(level);
 
-			UpdateTankView();
+			UpdateTankView(true);
 		}
 
-		private void UpdateTankView()
+		private void AnimateView(Tank tank)
+		{
+			Vector3 position = tank.transform.position;
+			tank.transform.position += new Vector3(0, 6, 0);
+
+			tank.transform.DOMoveY(position.y, 1f).OnComplete(() => tank.ShootStraight());
+		}
+
+		private void UpdateTankView(bool isAnimated = false)
 		{
 			IGameConfig gameConfig = _gameData.GameConfig;
 			ISaveService saveService = _gameData.SaveService;
-
 			int tankLevel = saveService.TankLevel;
-			Tank tank = gameConfig.Tanks.GetCyclic(tankLevel).Instantiate();
+			Tank tank = _gameData.TankFactory.Create(tankLevel);
 
 			_gameData.CustomizationService.Customize(tank);
 			_mergePanel.SetCurrentTankView(tank.transform);
 			_mergePanel.TankLevelText.SetText(tankLevel);
+
+			if (isAnimated)
+			{
+				AnimateView(tank);
+			}
 		}
 
 		private void UpdateBuyButtonView()

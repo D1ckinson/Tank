@@ -2512,6 +2512,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 675633478}
+  - component: {fileID: 675633479}
   m_Layer: 0
   m_Name: View
   m_TagString: Untagged
@@ -2527,8 +2528,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 675633477}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2536,6 +2537,30 @@ Transform:
   - {fileID: 739897885}
   m_Father: {fileID: 2008675137}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &675633479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 675633477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74391eaec9cd5734d8ea89fe80053ff0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rotationDuration: 0.8
+  _easeType: 9
+  _rotations:
+    _serializedList:
+    - Key: 1
+      Value: 0
+    - Key: 2
+      Value: 0
+    - Key: 3
+      Value: 140
+    - Key: 4
+      Value: -40
 --- !u!1 &681365760
 GameObject:
   m_ObjectHideFlags: 0
@@ -2771,10 +2796,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 739897885}
+  - component: {fileID: 739897886}
   m_Layer: 0
   m_Name: Operator Point
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -2787,12 +2813,28 @@ Transform:
   m_GameObject: {fileID: 739897884}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 1, y: 0, z: 4.399994}
+  m_LocalPosition: {x: -1.25, y: 0, z: -1.6000061}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 675633478}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &739897886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 739897884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f640d15ff7a45b64fbe67b975ae9aff0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _camera: {fileID: 577567544}
+  _ignoreCameraX: 0
+  _ignoreCameraY: 1
+  _ignoreCameraZ: 0
 --- !u!1 &742496550
 GameObject:
   m_ObjectHideFlags: 0
@@ -3580,7 +3622,7 @@ GameObject:
   m_Layer: 0
   m_Name: Tank Point
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 5721338939258241955, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -3592,13 +3634,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 868299289}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.9063079, z: -0, w: 0.42261827}
-  m_LocalPosition: {x: -0.69999695, y: 0, z: 6}
+  m_LocalRotation: {x: 0, y: 0.9063079, z: 0, w: 0.42261827}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 675633478}
-  m_LocalEulerAnglesHint: {x: 0, y: -130, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 130, z: 0}
 --- !u!1 &875489012
 GameObject:
   m_ObjectHideFlags: 0
@@ -4080,7 +4122,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 55
+    m_Bits: 183
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -7176,6 +7218,7 @@ MonoBehaviour:
   _shootPoints: []
   <MaxHealth>k__BackingField: 100
   <MaterialApplier>k__BackingField: {fileID: 0}
+  <DecalParent>k__BackingField: {fileID: 0}
 --- !u!1001 &1864596370
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7978,6 +8021,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tankPoint: {fileID: 868299290}
   _operatorPoint: {fileID: 739897885}
+  _rotator: {fileID: 675633479}
+  _stepDuration: 0.1
+  _squashScale: {x: 1.15, y: 0.85, z: 1.15}
+  _stretchScale: {x: 0.95, y: 1.15, z: 0.95}
+  _decalSquashScale: {x: 1, y: 0.85, z: 0.85}
+  _decalStretchScale: {x: 1, y: 1.15, z: 1.15}
 --- !u!4 &2039560649 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3232716617254278474, guid: 85a5d3ee8c1ff3a4184cb830448097b7, type: 3}
