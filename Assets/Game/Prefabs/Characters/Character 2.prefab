@@ -1710,6 +1710,10 @@ PrefabInstance:
       propertyPath: _glassesPoint
       value: 
       objectReference: {fileID: 9214346022212912437}
+    - target: {fileID: 6457264986394075803, guid: 30c990b5b68cdcb4cb663c055aa61128, type: 3}
+      propertyPath: <GlassesPoint>k__BackingField
+      value: 
+      objectReference: {fileID: 9214346022212912437}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

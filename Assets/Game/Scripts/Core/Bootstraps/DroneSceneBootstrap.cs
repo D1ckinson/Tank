@@ -1,4 +1,5 @@
-﻿using Assets.Game.Scripts.Core.Base;
+﻿using Animations;
+using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
@@ -13,12 +14,12 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 {
 	public class DroneSceneBootstrap : MonoBehaviour
 	{
-		[SerializeField] private DroneOperator _operator;
 		[SerializeField] private Drone _drone;
 		[SerializeField] private Transform _postProcessing;
 
 		private GameDataHolder.GameData _gameData;
 		private LevelEnvironment _levelEnvironment;
+		private DroneOperator _operator;
 		private LevelParameter _levelParameter;
 
 		private int _killCount;
@@ -36,12 +37,18 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private void Start()
 		{
 			ISaveService saveService = _gameData.SaveService;
-			ILevelSetter levelSetter = _gameData.LevelSetter;
+			IGameConfig gameConfig = _gameData.GameConfig;
 
-			_levelEnvironment = levelSetter.SetLevel(saveService.GameLevel);
+			_levelEnvironment = _gameData.LevelSetter.SetLevel(saveService.GameLevel);
 
-			_droneCount = _gameData.GameConfig.DroneCount;
-			_operator.SetPosition(_levelEnvironment.PlayerPoint);
+			_droneCount = gameConfig.DroneCount;
+
+			_operator = gameConfig.Operators[saveService.SkinIndex].Instantiate();
+			_operator.SetPositionAndRotation(_levelEnvironment.PlayerPoint);
+			_operator.Animator.SetBool(AnimatorParam.IsControllingDrone.ToString(), true);
+
+			gameConfig.Glasses.Instantiate(_operator.GlassesPoint);
+			gameConfig.Controller.Instantiate(_operator.ControllerPoint);
 
 			_levelEnvironment.OrbitCamera.Init(_gameData.InputReader);
 
@@ -67,6 +74,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			}
 
 			CreateUi();
+			_drone.SetDefaultPoint(_levelEnvironment.DronePoint.position);
 			_drone.Exploded += OnDronesExplode;
 
 		}

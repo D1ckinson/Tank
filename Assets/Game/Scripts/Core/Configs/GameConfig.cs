@@ -7,6 +7,7 @@ using Assets.Game.Scripts.Tanks;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 using UnityEngine.Audio;
+using Assets.Game.Scripts.Core.Bootstraps;
 
 #if UNITY_EDITOR
 using Assets.Scripts.Tools.Base;
@@ -32,6 +33,8 @@ namespace Assets.Game.Scripts.Core.Configs
 		[field: SerializeField][field: Min(1)] public int DroneCount { get; private set; } = 10;
 		[field: SerializeField][field: Min(1)] public int TanksForLevelUp { get; private set; } = 17;
 		[field: SerializeField][field: Min(0.1f)] public float ReviveAdTime { get; private set; } = 7f;
+		[field: SerializeField] public Transform Glasses { get; private set; }
+		[field: SerializeField] public Transform Controller { get; private set; }
 		[field: SerializeField] public Sprite NoPaintIcon { get; private set; }
 		[field: SerializeField] public MergeItem MergeItem { get; private set; }
 		[field: SerializeField] public MergePanel MergePanel { get; private set; }
@@ -39,7 +42,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		[field: SerializeField] public Tank[] Tanks { get; private set; }
 		[field: SerializeField] public Sprite[] Decals { get; private set; }
 		[field: SerializeField] public Texture[] Paints { get; private set; }
-		[field: SerializeField] public Transform[] Skins { get; private set; }
+		[field: SerializeField] public DroneOperator[] Operators { get; private set; }
 		[field: SerializeField] public Sprite[] SkinIcons { get; private set; }
 		[field: SerializeField] public Biome[] BiomeOrder { get; private set; }
 		[field: SerializeField] public Material[] TankMaterials { get; private set; }

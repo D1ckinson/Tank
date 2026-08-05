@@ -28,11 +28,6 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		}
 #endif
 
-		private void Awake()
-		{
-			_defaultPosition = transform.localPosition;
-		}
-
 		private void Start()
 		{
 			_camera = Camera.main;
@@ -63,6 +58,12 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			Explode();
 		}
 
+		public void SetDefaultPoint(Vector3 position)
+		{
+			_defaultPosition = position;
+			transform.position = _defaultPosition;
+		}
+
 		public void Fly()
 		{
 			IsFlying = true;
@@ -82,7 +83,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			}
 
 			IsFlying = false;
-			transform.localPosition = _defaultPosition;
+			transform.position = _defaultPosition;
 
 			Exploded?.Invoke();
 		}

@@ -319,7 +319,10 @@ namespace Assets.Game.Scripts.Core.Base
 			}
 
 			int skinIndex = _gameData.SaveService.SkinIndex;
-			_operator = _gameData.GameConfig.Skins[skinIndex].Instantiate(_operatorPoint);
+			_operator = _gameData.GameConfig
+				.Operators[skinIndex]
+				.Instantiate(_operatorPoint)
+				.transform;
 		}
 
 		private void SpawnTank()

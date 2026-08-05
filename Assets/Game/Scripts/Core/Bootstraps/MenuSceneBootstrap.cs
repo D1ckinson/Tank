@@ -187,9 +187,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void UpdateTankView(bool isAnimated = false)
 		{
-			IGameConfig gameConfig = _gameData.GameConfig;
-			ISaveService saveService = _gameData.SaveService;
-			int tankLevel = saveService.TankLevel;
+			int tankLevel = _gameData.SaveService.TankLevel;
 			Tank tank = _gameData.TankFactory.Create(tankLevel);
 
 			_gameData.CustomizationService.Customize(tank);

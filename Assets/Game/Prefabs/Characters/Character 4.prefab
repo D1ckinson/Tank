@@ -1708,6 +1708,10 @@ PrefabInstance:
       propertyPath: _glassesPoint
       value: 
       objectReference: {fileID: 7623756320954987602}
+    - target: {fileID: 6457264986394075803, guid: 30c990b5b68cdcb4cb663c055aa61128, type: 3}
+      propertyPath: <GlassesPoint>k__BackingField
+      value: 
+      objectReference: {fileID: 7623756320954987602}
     - target: {fileID: 7898969971622721634, guid: 30c990b5b68cdcb4cb663c055aa61128, type: 3}
       propertyPath: m_RootOrder
       value: 6

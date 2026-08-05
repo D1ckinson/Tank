@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Assets.Game.Scripts.Core.Base;
+using Assets.Game.Scripts.Core.Bootstraps;
 using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.Tanks;
@@ -21,7 +22,7 @@ namespace Assets.Game.Scripts.Core.Interfaces
 		Tank[] Tanks { get; }
 		Sprite[] Decals { get; }
 		Texture[] Paints { get; }
-		Transform[] Skins { get; }
+		DroneOperator[] Operators { get; }
 		Sprite[] SkinIcons { get; }
 		Material[] TankMaterials { get; }
 		Biome[] BiomeOrder { get; }
@@ -31,5 +32,7 @@ namespace Assets.Game.Scripts.Core.Interfaces
 		IReadOnlyDictionary<Biome, Transform> MenuEnvironment { get; }
 		IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons { get; }
 		IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons { get; }
+		Transform Glasses { get; }
+		Transform Controller { get; }
 	}
 }
