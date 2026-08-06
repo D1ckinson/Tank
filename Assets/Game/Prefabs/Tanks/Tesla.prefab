@@ -204,6 +204,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _animator: {fileID: 3745353053586816740}
+  _shootEffect: {fileID: 0}
   _decals:
   - {fileID: 5931804656900628221}
   - {fileID: 6654775070829586425}
@@ -505,7 +506,7 @@ GameObject:
   - component: {fileID: 1111011857113901208}
   - component: {fileID: 264464925055613258}
   m_Layer: 0
-  m_Name: Turret
+  m_Name: Tank Turret
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

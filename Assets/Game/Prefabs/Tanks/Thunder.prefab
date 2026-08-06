@@ -643,7 +643,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4798433855913076066}
   m_Layer: 0
-  m_Name: TankTurret4
+  m_Name: Tank Turret
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -825,7 +825,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7660726023928897609}
   m_Layer: 0
-  m_Name: TankTrucks1
+  m_Name: Tank Trucks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1064,6 +1064,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _animator: {fileID: 4613330550845041893}
+  _shootEffect: {fileID: 0}
   _decals:
   - {fileID: 712730099537332786}
   - {fileID: 1537035708398150983}
