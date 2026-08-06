@@ -5,6 +5,7 @@ using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.Inputs;
+using Assets.Game.Scripts.JuicyAnimation;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
@@ -32,6 +33,7 @@ namespace Assets.Game.Scripts.Core.Base
 
 			public readonly InputReader InputReader;
 			public readonly LevelRewardCalculator LevelRewardCalculator;
+			public readonly JuicyAnimator JuicyAnimator;
 			public readonly IUiService UiService;
 			public readonly IGameConfig GameConfig;
 			public readonly ISaveService SaveService;
@@ -78,7 +80,10 @@ namespace Assets.Game.Scripts.Core.Base
 				UiService = new UiService(this);
 				AudioService = new AudioService(GameConfig.AudioMixer);
 				CustomizationService = new CustomizationService(this);
+
 				LevelRewardCalculator = new(this);
+				JuicyAnimator = new(GameConfig);
+
 				InputMap inputMap = new();
 				InputReader = new(inputMap);
 

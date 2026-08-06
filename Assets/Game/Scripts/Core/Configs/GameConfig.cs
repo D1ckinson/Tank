@@ -1,13 +1,14 @@
 ﻿using System.Collections.Generic;
 using Assets.Game.Scripts.Core.Base;
+using Assets.Game.Scripts.Core.Bootstraps;
 using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
+using Assets.Game.Scripts.JuicyAnimation;
 using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.Tanks;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 using UnityEngine.Audio;
-using Assets.Game.Scripts.Core.Bootstraps;
 
 #if UNITY_EDITOR
 using Assets.Scripts.Tools.Base;
@@ -28,6 +29,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		[SerializeField] private SerializedDictionary<Biome, Transform> _menuEnvironment;
 		[SerializeField] private SerializedDictionary<LevelStatus, Sprite> _levelStatusIcons;
 		[SerializeField] private SerializedDictionary<LevelParameter, Sprite> _levelParameterIcons;
+		[SerializeField] private SerializedDictionary<JuicyType, JuicySettings> _juicyAnimationSettings;
 
 		[field: SerializeField][field: Min(1)] public int TankPrice { get; private set; } = 1000;
 		[field: SerializeField][field: Min(1)] public int DroneCount { get; private set; } = 10;
@@ -59,6 +61,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment => _menuEnvironment;
 		public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => _levelStatusIcons;
 		public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => _levelParameterIcons;
+		public IReadOnlyDictionary<JuicyType, JuicySettings> Settings => _juicyAnimationSettings;
 
 #if UNITY_EDITOR
 		private void OnValidate()

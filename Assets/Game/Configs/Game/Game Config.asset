@@ -101,6 +101,18 @@ MonoBehaviour:
       Value: {fileID: 21300000, guid: c311b9b7dd67a7548b99645dad3694e3, type: 3}
     - Key: 3
       Value: {fileID: 21300000, guid: 4c673c2db583985449a11e90a5a6b433, type: 3}
+  _juicyAnimationSettings:
+    _serializedList:
+    - Key: 1
+      Value:
+        StepDuration: 0.1
+        SquashScale: {x: 1.15, y: 0.85, z: 1.15}
+        StretchScale: {x: 0.95, y: 1.15, z: 0.95}
+    - Key: 2
+      Value:
+        StepDuration: 0.1
+        SquashScale: {x: 1, y: 0.85, z: 0.85}
+        StretchScale: {x: 1, y: 1.15, z: 1.15}
   <TankPrice>k__BackingField: 1000
   <DroneCount>k__BackingField: 10
   <TanksForLevelUp>k__BackingField: 18

@@ -16,6 +16,7 @@ namespace Assets.Game.Scripts.Tanks
 		[SerializeField][Min(0.1f)] private float _maxShootDistance = 500f;
 		[SerializeField] private LayerMask _bulletLayer;
 		[SerializeField] private Animator _animator;
+		[SerializeField] private ParticleSystem _shootEffect;
 		[SerializeField] private Image[] _decals;
 		[SerializeField] private Transform[] _shootPoints;
 
@@ -88,6 +89,16 @@ namespace Assets.Game.Scripts.Tanks
 
 			ChargesCount = ShootsToCharge;
 			AmmoCount = MaxAmmoCount;
+		}
+
+		public void AnimateShoot()
+		{
+			_animator.SetTrigger(AnimatorParam.Shoot.ToString());
+
+			if (_shootEffect != null)
+			{
+				_shootEffect.Play();
+			}
 		}
 
 		public void Shoot()

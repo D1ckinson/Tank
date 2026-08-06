@@ -6,7 +6,6 @@ using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
-using DG.Tweening;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Core.Bootstraps
@@ -179,10 +178,15 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void AnimateView(Tank tank)
 		{
-			Vector3 position = tank.transform.position;
-			tank.transform.position += new Vector3(0, 6, 0);
+			_gameData.JuicyAnimator.Drop(
+				tank.transform,
+				onComplete: () => _gameData.JuicyAnimator.Play(tank.transform, onComplete: PlayShoot));
 
-			tank.transform.DOMoveY(position.y, 1f).OnComplete(() => tank.ShootStraight());
+			void PlayShoot()
+			{
+				tank.ShootStraight();
+				tank.AnimateShoot();
+			}
 		}
 
 		private void UpdateTankView(bool isAnimated = false)

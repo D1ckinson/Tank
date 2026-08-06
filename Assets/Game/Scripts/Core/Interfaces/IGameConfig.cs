@@ -2,6 +2,7 @@
 using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Bootstraps;
 using Assets.Game.Scripts.Core.Enums;
+using Assets.Game.Scripts.JuicyAnimation;
 using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.Tanks;
 using UnityEngine;
@@ -9,7 +10,7 @@ using UnityEngine.Audio;
 
 namespace Assets.Game.Scripts.Core.Interfaces
 {
-	public interface IGameConfig : ILevelSetterData, ITankFactoryData
+	public interface IGameConfig : ILevelSetterData, ITankFactoryData, IJuicyAnimatorData
 	{
 		int TankPrice { get; }
 		int DroneCount { get; }
