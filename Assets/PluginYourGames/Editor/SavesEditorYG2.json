@@ -3,12 +3,12 @@
     "TankLevel": 0,
     "SkinIndex": 0,
     "MaxTankLevel": 0,
-    "BoughtTanksCount": 0,
-    "Money": 1000000,
+    "BoughtTanksCount": 1,
+    "Money": 999000,
     "PaintIndex": -1,
     "DecalIndex": -1,
     "MergeGridLevels": [
-        -1,
+        0,
         -1,
         -1,
         -1,
@@ -19,7 +19,7 @@
         -1
     ],
     "SkinLocks": [
-        false,
+        true,
         false,
         false,
         false,
@@ -69,5 +69,5 @@
         false,
         false
     ],
-    "idSave": 1
+    "idSave": 5
 }

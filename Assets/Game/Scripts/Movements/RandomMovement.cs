@@ -74,6 +74,8 @@ namespace Assets.Game.Scripts.Movements
 				_origin.y,
 				_origin.z + randomOffset.y
 			);
+
+			StartMoveAnimation();
 		}
 	}
 }
