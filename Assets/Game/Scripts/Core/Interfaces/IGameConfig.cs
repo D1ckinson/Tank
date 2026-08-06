@@ -14,6 +14,8 @@ namespace Assets.Game.Scripts.Core.Interfaces
 		int TankPrice { get; }
 		int DroneCount { get; }
 		int TanksForLevelUp { get; }
+		float MoneyPerEnemy { get; }
+		float MultiplierForLevel { get; }
 		float ReviveAdTime { get; }
 		Sprite NoPaintIcon { get; }
 		MergeItem MergeItem { get; }

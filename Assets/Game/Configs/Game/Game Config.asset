@@ -44,7 +44,7 @@ MonoBehaviour:
     - Key: 1
       Value: {r: 0, g: 0.70980394, b: 0.99215686, a: 1}
     - Key: 2
-      Value: {r: 0, g: 0.70980394, b: 0.99215686, a: 1}
+      Value: {r: 0.98039216, g: 0.43529412, b: 0.42352942, a: 1}
     - Key: 3
       Value: {r: 0.47843137, g: 0.79607844, b: 0.99215686, a: 1}
   _skyboxes:
@@ -105,6 +105,8 @@ MonoBehaviour:
   <DroneCount>k__BackingField: 10
   <TanksForLevelUp>k__BackingField: 18
   <ReviveAdTime>k__BackingField: 7
+  <MoneyPerEnemy>k__BackingField: 1000
+  <MultiplierForLevel>k__BackingField: 0.2
   <Glasses>k__BackingField: {fileID: 1673735542878098694, guid: da5576ed9e6e50947a4af5b78d614ce5, type: 3}
   <Controller>k__BackingField: {fileID: 2570923258613201856, guid: 8f59b25438f113544a7debc2c82ceaf7, type: 3}
   <NoPaintIcon>k__BackingField: {fileID: 21300000, guid: f5543a7fb0f874441ba248b5a860f9bc, type: 3}

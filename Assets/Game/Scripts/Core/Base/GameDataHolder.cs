@@ -26,14 +26,15 @@ namespace Assets.Game.Scripts.Core.Base
 			Data = new(gameConfig, uiConfig);
 		}
 
-		public class GameData : IUiServiceData, ICustomizationServiceData
+		public class GameData : IUiServiceData, ICustomizationServiceData, ILevelRewardCalculatorData
 		{
 			public const string VolumeId = "Volume";
 
 			public readonly InputReader InputReader;
+			public readonly LevelRewardCalculator LevelRewardCalculator;
 			public readonly IUiService UiService;
 			public readonly IGameConfig GameConfig;
-			public readonly ISaveService SaveService ;
+			public readonly ISaveService SaveService;
 			public readonly ILevelSetter LevelSetter;
 			public readonly ITankFactory TankFactory;
 			public readonly IAudioService AudioService;
@@ -43,8 +44,11 @@ namespace Assets.Game.Scripts.Core.Base
 
 			public int Money => SaveService.Money;
 			public int SpawnLevel => GetSpawnLevel();
+			public int GameLevel => SaveService.GameLevel;
 			public int TankPrice => GameConfig.TankPrice * (SpawnLevel + 1);
 			public int CurrentLevelIndexInBiome => GetCurrentLevelIndexInBiome();
+			public float MoneyPerEnemy => GameConfig.MoneyPerEnemy;
+			public float MultiplierForLevel => GameConfig.MultiplierForLevel;
 			public float LevelProgressNormalized => GetLevelProgressNormalized();
 			public IUiConfig UiConfig { get; private set; }
 			public Biome NextBiome => GetNextBiome();
@@ -74,7 +78,7 @@ namespace Assets.Game.Scripts.Core.Base
 				UiService = new UiService(this);
 				AudioService = new AudioService(GameConfig.AudioMixer);
 				CustomizationService = new CustomizationService(this);
-
+				LevelRewardCalculator = new(this);
 				InputMap inputMap = new();
 				InputReader = new(inputMap);
 

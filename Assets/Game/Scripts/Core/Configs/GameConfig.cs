@@ -33,6 +33,8 @@ namespace Assets.Game.Scripts.Core.Configs
 		[field: SerializeField][field: Min(1)] public int DroneCount { get; private set; } = 10;
 		[field: SerializeField][field: Min(1)] public int TanksForLevelUp { get; private set; } = 17;
 		[field: SerializeField][field: Min(0.1f)] public float ReviveAdTime { get; private set; } = 7f;
+		[field: SerializeField][field: Min(0.1f)] public float MoneyPerEnemy { get; private set; } = 1000f;
+		[field: SerializeField][field: Min(0.1f)] public float MultiplierForLevel { get; private set; } = 0.2f;
 		[field: SerializeField] public Transform Glasses { get; private set; }
 		[field: SerializeField] public Transform Controller { get; private set; }
 		[field: SerializeField] public Sprite NoPaintIcon { get; private set; }

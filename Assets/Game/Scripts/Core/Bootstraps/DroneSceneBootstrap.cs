@@ -243,7 +243,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			_gameData.InputReader.Disable();
 
-			int money = 1000;//
+			int money = _gameData.LevelRewardCalculator.Calculate(_killCount);
 			int totalMoney = _gameData.SaveService.Money;
 			int gameLevel = _gameData.SaveService.GameLevel;
 
@@ -329,7 +329,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			}
 
 			_gameData.InputReader.Disable();
-			int money = 1000;//
+			int money = _gameData.LevelRewardCalculator.Calculate(_killCount);
 
 			_levelEnvironment.Enemies.ForEach(enemy => enemy.StopShooting());
 
