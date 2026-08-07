@@ -10,6 +10,7 @@ using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using YG;
 
 namespace Assets.Game.Scripts.Core.Base
 {
@@ -31,11 +32,11 @@ namespace Assets.Game.Scripts.Core.Base
 		{
 			public const string VolumeId = "Volume";
 
-			public readonly InputReader InputReader;
 			public readonly LevelRewardCalculator LevelRewardCalculator;
 			public readonly JuicyAnimator JuicyAnimator;
 			public readonly IUiService UiService;
 			public readonly IGameConfig GameConfig;
+			public readonly IInputReader InputReader;
 			public readonly ISaveService SaveService;
 			public readonly ILevelSetter LevelSetter;
 			public readonly ITankFactory TankFactory;
@@ -85,7 +86,7 @@ namespace Assets.Game.Scripts.Core.Base
 				JuicyAnimator = new(GameConfig);
 
 				InputMap inputMap = new();
-				InputReader = new(inputMap);
+				InputReader = YG2.envir.isDesktop ? new DesktopInputReader(inputMap) : new MobileInputReader(inputMap);
 
 				_biomeLevels = SetBiomeLevels();
 			}

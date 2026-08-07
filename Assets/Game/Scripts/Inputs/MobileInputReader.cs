@@ -5,17 +5,18 @@ using UnityEngine.InputSystem;
 
 namespace Assets.Game.Scripts.Inputs
 {
-	public class InputReader : IInputReader
+	public class MobileInputReader : IInputReader
 	{
 		private readonly InputMap _inputMap;
 
 		public event Action<Vector2> Move;
 
-		public InputReader(InputMap inputMap)
+		public MobileInputReader(InputMap inputMap)
 		{
 			_inputMap = inputMap.ThrowIfNull();
 
 			_inputMap.Player.Delta.performed += OnDeltaPerformed;
+			_inputMap.Player.Delta.canceled += OnDeltaPerformed;
 		}
 
 		public void Enable()
@@ -30,6 +31,9 @@ namespace Assets.Game.Scripts.Inputs
 
 		public void Dispose()
 		{
+			_inputMap.Player.Delta.performed -= OnDeltaPerformed;
+			_inputMap.Player.Delta.canceled -= OnDeltaPerformed;
+
 			_inputMap.Disable();
 			_inputMap.Dispose();
 		}
@@ -37,7 +41,6 @@ namespace Assets.Game.Scripts.Inputs
 		private void OnDeltaPerformed(InputAction.CallbackContext context)
 		{
 			Vector2 delta = context.ReadValue<Vector2>();
-
 			Move?.Invoke(delta);
 		}
 	}

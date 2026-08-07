@@ -14,12 +14,32 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
+                },
+                {
+                    "name": "Click",
+                    "type": "Button",
+                    "id": "25816fac-8bde-471b-8fda-f014d560da83",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
                 {
                     "name": "",
-                    "id": "75ef3b0c-de3a-4518-8a59-78469e898b70",
+                    "id": "8bec0f6e-8178-432a-a63a-780e73bf7976",
+                    "path": "<Touchscreen>/primaryTouch/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Delta",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1a993258-2a89-4b2d-be41-586e013ce29b",
                     "path": "<Mouse>/delta",
                     "interactions": "",
                     "processors": "",
@@ -30,12 +50,12 @@
                 },
                 {
                     "name": "",
-                    "id": "8bec0f6e-8178-432a-a63a-780e73bf7976",
-                    "path": "<Touchscreen>/primaryTouch/delta",
+                    "id": "7ed891f0-ac64-4504-8327-7e8524858280",
+                    "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Delta",
+                    "action": "Click",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

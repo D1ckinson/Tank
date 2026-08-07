@@ -52,7 +52,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			_levelEnvironment.OrbitCamera.Init(_gameData.InputReader);
 
-			InputReader inputReader = _gameData.InputReader;
+			IInputReader inputReader = _gameData.InputReader;
 			inputReader.Enable();
 			inputReader.Move += RotateDrone;
 
@@ -81,9 +81,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void OnDestroy()
 		{
-			InputReader inputReader = _gameData.InputReader;
+			IInputReader inputReader = _gameData.InputReader;
 			inputReader.Disable();
-			inputReader.Move += RotateDrone;
+			inputReader.Move -= RotateDrone;
 
 			_drone.Exploded -= OnDronesExplode;
 			IUiService uiService = _gameData.UiService;
