@@ -16,7 +16,7 @@ namespace Assets.Game.Scripts.Enemies
 
 		private bool IsDead => _value <= 0f;
 
-		public void TakeDamage(float damage)
+		public void TakeDamage(float damage, Vector3 _)
 		{
 			damage.ThrowIfNegative();
 
@@ -28,7 +28,7 @@ namespace Assets.Game.Scripts.Enemies
 			_value -= damage;
 			_value.ClampThisMin(0f);
 
-			_health.TakeDamage(damage * _damageMultiplier);
+			_health.TakeDamage(damage * _damageMultiplier, default);
 
 			if (IsDead && _deathReactor != null)
 			{

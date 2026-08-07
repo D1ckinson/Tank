@@ -15,7 +15,7 @@ namespace Assets.Game.Scripts.Enemies
 			_rigidbody = GetComponent<Rigidbody>();
 		}
 
-		public void TakeDamage(float _)
+		public void TakeDamage(float _, Vector3 _1)
 		{
 			_rigidbody.isKinematic = false;
 			transform.parent = null;

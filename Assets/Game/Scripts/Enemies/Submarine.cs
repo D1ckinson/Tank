@@ -25,7 +25,6 @@ namespace Assets.Game.Scripts.Enemies
 			Health.Died += OnDeath;
 			_movement.StartMoving();
 
-			// Собираем живых шутеров
 			foreach (Shooter shooter in _shooters)
 			{
 				if (shooter != null)
@@ -35,11 +34,10 @@ namespace Assets.Game.Scripts.Enemies
 				}
 			}
 
-			// Если шутеров нет - умираем
 			if (_aliveShooters.Count == 0)
 			{
 				_isDead = true;
-				Health.TakeDamage(float.MaxValue);
+				Health.TakeDamage(float.MaxValue, default);
 			}
 		}
 
@@ -50,7 +48,6 @@ namespace Assets.Game.Scripts.Enemies
 				return;
 			}
 
-			// Проверяем, жив ли текущий шутер
 			if (_currentShooterIndex >= _aliveShooters.Count || _aliveShooters[_currentShooterIndex] == null)
 			{
 				RemoveDeadShooters();
@@ -58,7 +55,8 @@ namespace Assets.Game.Scripts.Enemies
 				if (_aliveShooters.Count == 0)
 				{
 					_isAttacking = false;
-					Health.TakeDamage(float.MaxValue);
+					Health.TakeDamage(float.MaxValue, default);
+
 					return;
 				}
 
@@ -107,7 +105,8 @@ namespace Assets.Game.Scripts.Enemies
 
 			if (_aliveShooters.Count == 0)
 			{
-				Health.TakeDamage(float.MaxValue);
+				Health.TakeDamage(float.MaxValue, default);
+
 				return;
 			}
 
@@ -117,7 +116,10 @@ namespace Assets.Game.Scripts.Enemies
 
 		private void OnDeath(Health _)
 		{
-			if (_isDead) return;
+			if (_isDead)
+			{
+				return;
+			}
 
 			_isDead = true;
 			StopShooting();
@@ -135,11 +137,11 @@ namespace Assets.Game.Scripts.Enemies
 
 			if (_aliveShooters.Count == 0)
 			{
-				Health.TakeDamage(float.MaxValue);
+				Health.TakeDamage(float.MaxValue, default);
+
 				return;
 			}
 
-			// Переключаемся на следующий живой шутер
 			_currentShooterIndex++;
 
 			if (_currentShooterIndex >= _aliveShooters.Count)

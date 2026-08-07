@@ -42,7 +42,7 @@ namespace Assets.Game.Scripts.Enemies
 
 				if (collider.TryGetComponent(out IDamageable damageable))
 				{
-					damageable.TakeDamage(_damage);
+					damageable.TakeDamage(_damage, transform.position);
 				}
 			}
 		}

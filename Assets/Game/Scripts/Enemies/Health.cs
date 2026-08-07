@@ -33,7 +33,7 @@ namespace Assets.Game.Scripts.Enemies
 			Died = null;
 		}
 
-		public void TakeDamage(float damage)
+		public void TakeDamage(float damage, Vector3 _)
 		{
 			damage.ThrowIfNegative();
 

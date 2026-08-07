@@ -36,6 +36,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_tank = _gameData.TankFactory.Create(saveService.TankLevel);
 			_tank.SetPositionAndRotation(_levelEnvironment.PlayerPoint);
 			_tank.HealthChanged += OnTankDamage;
+			_tank.DamageReceived += ShowDamage;
 			_tank.StartReload += ViewReload;
 
 			_gameData.CustomizationService.Customize(_tank);
@@ -113,6 +114,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			if (_tank != null)
 			{
 				_tank.HealthChanged -= OnTankDamage;
+				_tank.DamageReceived -= ShowDamage;
+				_tank.StartReload -= ViewReload;
 			}
 
 			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
@@ -146,6 +149,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 					enemy.Health.Died -= IncreaseEnemyCounter;
 				}
 			}
+		}
+
+		private void ShowDamage(Vector3 direction)
+		{
+			_gameData.UiService.GetWindow<AimWindow>().ScreenIndicator.OnDamage(direction);
 		}
 
 		private void CreateUi()

@@ -34,7 +34,7 @@ namespace Assets.Game.Scripts.Enemies
 
 		protected void TakeDamage(float damage)
 		{
-			Health.TakeDamage(damage);
+			Health.TakeDamage(damage, default);
 		}
 
 		protected override void OnTankFire()

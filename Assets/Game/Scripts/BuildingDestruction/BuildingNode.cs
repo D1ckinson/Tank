@@ -44,7 +44,7 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			_isGrounded = false;
 		}
 
-		public void TakeDamage(float _)
+		public void TakeDamage(float _, Vector3 _1)
 		{
 			DestroyBlock();
 		}

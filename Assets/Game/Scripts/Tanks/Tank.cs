@@ -35,11 +35,11 @@ namespace Assets.Game.Scripts.Tanks
 		public event Action Revived;
 
 		/// <summary>
-		/// Occurs when the enemy's health changes.
 		/// <para>First parameter (<see cref="float"/>) - Current health value.</para>
 		/// <para>Second parameter (<see cref="float"/>) - Maximum health value.</para>
 		/// </summary>
 		public event Action<float, float> HealthChanged;
+		public event Action<Vector3> DamageReceived;
 
 		[field: SerializeField][field: Min(0.1f)] public float MaxHealth { get; private set; } = 100f;
 		[field: SerializeField] public TankMaterialApplier MaterialApplier { get; private set; }
@@ -141,7 +141,7 @@ namespace Assets.Game.Scripts.Tanks
 			_isInvincible = true;
 		}
 
-		public void TakeDamage(float damage)
+		public void TakeDamage(float damage, Vector3 damageSourcePosition)
 		{
 			if (_isInvincible)
 			{
@@ -154,6 +154,7 @@ namespace Assets.Game.Scripts.Tanks
 			Health = resultHealth;
 
 			HealthChanged?.Invoke(Health, MaxHealth);
+			DamageReceived?.Invoke(transform.position.DirectionTo(damageSourcePosition).normalized);
 		}
 
 		public void Revive()

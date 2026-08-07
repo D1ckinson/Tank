@@ -9,7 +9,7 @@ namespace Assets.Game.Scripts.Bullets
 		{
 			if (hit.collider.gameObject.TryGetComponent(out IDamageable damageable))
 			{
-				damageable.TakeDamage(Damage);
+				damageable.TakeDamage(Damage, transform.position);
 			}
 		}
 	}

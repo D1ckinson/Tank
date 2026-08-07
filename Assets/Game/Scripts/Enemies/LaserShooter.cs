@@ -61,7 +61,7 @@ namespace Assets.Game.Scripts.Enemies
 
 			if (_damageTimer >= 1f)
 			{
-				damageable.TakeDamage(_damagePerSecond);
+				damageable.TakeDamage(_damagePerSecond, transform.position);
 				_damageTimer = 0f;
 			}
 		}

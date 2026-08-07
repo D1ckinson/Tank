@@ -70,7 +70,7 @@ namespace Assets.Game.Scripts.Bullets
 			{
 				if (collider.TryGetComponent(out IDamageable damageable))
 				{
-					damageable.TakeDamage(Damage);
+					damageable.TakeDamage(Damage, transform.position);
 				}
 			}
 

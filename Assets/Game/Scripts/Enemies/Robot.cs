@@ -113,7 +113,7 @@ namespace Assets.Game.Scripts.Enemies
 			StopShooting();
 			_movement.StopMoving();
 			_hitZone.isTrigger = true;
-			_armorParts.ForEach(part => part.TakeDamage(1f));
+			_armorParts.ForEach(part => part.TakeDamage(default, default));
 			_animator.enabled = false;
 		}
 	}
