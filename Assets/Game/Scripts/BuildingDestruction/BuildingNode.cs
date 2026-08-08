@@ -141,24 +141,21 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			_neighbors.Clear();
 			_isGrounded = false;
 
-			// Уже есть Rigidbody, просто включаем физику
-			if (TryGetComponent(out Rigidbody rb))
+			if (TryGetComponent(out Rigidbody rigidbody))
 			{
-				rb.isKinematic = false;
-				rb.useGravity = true;
+				rigidbody.isKinematic = false;
+				rigidbody.useGravity = true;
 			}
 			else
 			{
-				// Если вдруг нет - создаем (но обычно уже есть после BakeGraph)
-				rb = gameObject.AddComponent<Rigidbody>();
-				rb.isKinematic = false;
-				rb.useGravity = true;
+				rigidbody = gameObject.AddComponent<Rigidbody>();
+				rigidbody.isKinematic = false;
+				rigidbody.useGravity = true;
 			}
 
-			// Отключаем коллайдер чтобы не мешал падению (опционально)
-			if (TryGetComponent(out Collider col))
+			if (TryGetComponent(out Collider collider))
 			{
-				col.enabled = true; // Оставляем включенным для физики
+				collider.enabled = true;
 			}
 
 			transform.SetParent(null);

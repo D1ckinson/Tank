@@ -7050,7 +7050,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49c52f001c69b2341aacaafcbdf8b164, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  materialSets:
+  _materialSets:
   - setNumber: 1
     brickMaterial: {fileID: 2100000, guid: 9550dce821d9e6b45b772f7c068452ea, type: 2}
     wallMaterial: {fileID: 2100000, guid: c4177183fbd1309438ebcc82df5027a1, type: 2}
@@ -7071,7 +7071,7 @@ MonoBehaviour:
     brickMaterial: {fileID: 2100000, guid: 12e2ec7b89219d846893b368632f5947, type: 2}
     wallMaterial: {fileID: 2100000, guid: 3abe11e73a17c5641b20ef83ca35de2f, type: 2}
     windowsillMaterial: {fileID: 2100000, guid: d0e3ea8ce11e1c145a3328549bb45791, type: 2}
-  targetSetNumber: 3
+  _targetSetNumber: 1
 --- !u!4 &1842334600
 Transform:
   m_ObjectHideFlags: 0
@@ -7214,6 +7214,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   _animator: {fileID: 0}
+  _shootEffect: {fileID: 0}
   _decals: []
   _shootPoints: []
   <MaxHealth>k__BackingField: 100
@@ -8022,11 +8023,6 @@ MonoBehaviour:
   _tankPoint: {fileID: 868299290}
   _operatorPoint: {fileID: 739897885}
   _rotator: {fileID: 675633479}
-  _stepDuration: 0.1
-  _squashScale: {x: 1.15, y: 0.85, z: 1.15}
-  _stretchScale: {x: 0.95, y: 1.15, z: 0.95}
-  _decalSquashScale: {x: 1, y: 0.85, z: 0.85}
-  _decalStretchScale: {x: 1, y: 1.15, z: 1.15}
 --- !u!4 &2039560649 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3232716617254278474, guid: 85a5d3ee8c1ff3a4184cb830448097b7, type: 3}
