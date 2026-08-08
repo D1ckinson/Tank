@@ -37,6 +37,7 @@ namespace Assets.Game.Scripts.Core.Configs
 		[field: SerializeField][field: Min(0.1f)] public float ReviveAdTime { get; private set; } = 7f;
 		[field: SerializeField][field: Min(0.1f)] public float MoneyPerEnemy { get; private set; } = 1000f;
 		[field: SerializeField][field: Min(0.1f)] public float MultiplierForLevel { get; private set; } = 0.2f;
+		[field: SerializeField] public Color ChargeIconColor { get; private set; }
 		[field: SerializeField] public Transform Glasses { get; private set; }
 		[field: SerializeField] public Transform Controller { get; private set; }
 		[field: SerializeField] public Sprite NoPaintIcon { get; private set; }

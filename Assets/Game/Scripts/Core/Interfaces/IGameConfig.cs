@@ -15,11 +15,14 @@ namespace Assets.Game.Scripts.Core.Interfaces
 		int TankPrice { get; }
 		int DroneCount { get; }
 		int TanksForLevelUp { get; }
+		float ReviveAdTime { get; }
 		float MoneyPerEnemy { get; }
 		float MultiplierForLevel { get; }
-		float ReviveAdTime { get; }
+		Color ChargeIconColor { get; }
+		Transform Glasses { get; }
 		Sprite NoPaintIcon { get; }
 		MergeItem MergeItem { get; }
+		Transform Controller { get; }
 		MergePanel MergePanel { get; }
 		AudioMixer AudioMixer { get; }
 		Tank[] Tanks { get; }
@@ -35,7 +38,5 @@ namespace Assets.Game.Scripts.Core.Interfaces
 		IReadOnlyDictionary<Biome, Transform> MenuEnvironment { get; }
 		IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons { get; }
 		IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons { get; }
-		Transform Glasses { get; }
-		Transform Controller { get; }
 	}
 }

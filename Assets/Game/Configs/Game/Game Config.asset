@@ -36,7 +36,7 @@ MonoBehaviour:
     - Key: 0
       Value: {fileID: 21300000, guid: a916b0b5445f8ac4bb01bf571929a11c, type: 3}
     - Key: 1
-      Value: {fileID: 21300000, guid: 93b194ea51383ed49a3687170402195d, type: 3}
+      Value: {fileID: 21300000, guid: 43f27359eac16264b95a93822b7d944a, type: 3}
     - Key: 2
       Value: {fileID: 21300000, guid: 2babec5e06b5feb47846652c21864f79, type: 3}
   _fogColors:
@@ -119,6 +119,7 @@ MonoBehaviour:
   <ReviveAdTime>k__BackingField: 7
   <MoneyPerEnemy>k__BackingField: 1000
   <MultiplierForLevel>k__BackingField: 0.2
+  <ChargeIconColor>k__BackingField: {r: 0.25882354, g: 0.5803922, b: 1, a: 1}
   <Glasses>k__BackingField: {fileID: 1673735542878098694, guid: da5576ed9e6e50947a4af5b78d614ce5, type: 3}
   <Controller>k__BackingField: {fileID: 2570923258613201856, guid: 8f59b25438f113544a7debc2c82ceaf7, type: 3}
   <NoPaintIcon>k__BackingField: {fileID: 21300000, guid: f5543a7fb0f874441ba248b5a860f9bc, type: 3}

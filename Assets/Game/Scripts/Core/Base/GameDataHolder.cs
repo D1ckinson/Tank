@@ -53,6 +53,7 @@ namespace Assets.Game.Scripts.Core.Base
 			public float MoneyPerEnemy => GameConfig.MoneyPerEnemy;
 			public float MultiplierForLevel => GameConfig.MultiplierForLevel;
 			public float LevelProgressNormalized => GetLevelProgressNormalized();
+			public Color ChargeIconColor => GameConfig.ChargeIconColor;
 			public IUiConfig UiConfig { get; private set; }
 			public Biome NextBiome => GetNextBiome();
 			public Biome CurrentBiome => GetCurrentBiome();

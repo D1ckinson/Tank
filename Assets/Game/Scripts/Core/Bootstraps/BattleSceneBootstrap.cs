@@ -300,16 +300,18 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				return;
 			}
 
+			IUiService uiService = _gameData.UiService;
+
 			if (_tank.IsSpecialShootReady)
 			{
 				_tank.SpecialShoot();
+				uiService.GetWindow<AimWindow>().SuperShootView.Unhighlight();
 			}
 			else
 			{
 				_tank.Shoot();
 			}
 
-			IUiService uiService = _gameData.UiService;
 			uiService.UpdateAmmoView(_tank.AmmoCount);
 			uiService.UpdateChargeView(_tank.ChargesCount);
 
@@ -376,7 +378,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			time.ThrowIfNegative();
 
 			ZoomOut();
-			_gameData.UiService.ShowReload(time);
+
+			IUiService uiService = _gameData.UiService;
+
+			uiService.ShowReload(time);
+			uiService.GetWindow<AimWindow>().SuperShootView.Highlight();
 		}
 	}
 }

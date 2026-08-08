@@ -7,6 +7,7 @@ using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Scripts.Tools.Base;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Assets.Game.Scripts.Ui
 {
@@ -88,8 +89,10 @@ namespace Assets.Game.Scripts.Ui
 			AimWindow aimWindow = GetWindow<AimWindow>();
 			HudWindow hudWindow = GetWindow<HudWindow>();
 
-			_bulletIcons = CreateIconGroup(maxAmmoCount, Icon.Bullet, aimWindow.BulletsIconsGroup);
-			_chargeIcons = CreateIconGroup(shootsToCharge, Icon.Charge, aimWindow.ChargeIconsGroup);
+			_bulletIcons = CreateIconGroup(maxAmmoCount, Icon.Bullet, aimWindow.BulletsIconsGroup, Color.white);
+			_chargeIcons = CreateIconGroup(shootsToCharge, Icon.Charge, aimWindow.ChargeIconsGroup, _data.ChargeIconColor);
+
+			aimWindow.SuperShootView.SetView(_chargeIcons);
 
 			hudWindow.HealthBar.value = 1f;
 			hudWindow.KillCountText.SetText(0);
@@ -107,7 +110,7 @@ namespace Assets.Game.Scripts.Ui
 			hudWindow.KillCountText.SetText(0);
 			hudWindow.EnemiesCountText.SetText(enemyCount);
 
-			_droneIcons = CreateIconGroup(droneCount, Icon.Drone, hudWindow.DroneIconGroup);
+			_droneIcons = CreateIconGroup(droneCount, Icon.Drone, hudWindow.DroneIconGroup, Color.white);
 		}
 
 		public void UpdateAmmoView(int ammoCount)
@@ -136,7 +139,7 @@ namespace Assets.Game.Scripts.Ui
 
 			for (int i = 0; i < chargesCount; i++)
 			{
-				_chargeIcons[i].Icon.color = Color.white;
+				_chargeIcons[i].Icon.color = _data.ChargeIconColor;
 			}
 		}
 
@@ -345,7 +348,7 @@ namespace Assets.Game.Scripts.Ui
 			return battleCanvas;
 		}
 
-		private IconContainer[] CreateIconGroup(int count, Icon icon, Transform parent)
+		private IconContainer[] CreateIconGroup(int count, Icon icon, Transform parent, Color color)
 		{
 			IconContainer[] containers = new IconContainer[count];
 			IconContainer prefab = _data.UiConfig.Get<IconContainer>();
@@ -353,7 +356,11 @@ namespace Assets.Game.Scripts.Ui
 			for (int i = 0; i < count; i++)
 			{
 				IconContainer container = prefab.Instantiate(parent);
-				container.Icon.sprite = _data.Icons[icon];
+				Image image = container.Icon;
+
+				image.sprite = _data.Icons[icon];
+				image.color = color;
+
 				containers[i] = container;
 			}
 
