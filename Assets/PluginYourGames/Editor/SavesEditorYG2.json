@@ -1,10 +1,10 @@
 {
-    "GameLevel": 15,
+    "GameLevel": 17,
     "TankLevel": 8,
     "SkinIndex": 2,
     "MaxTankLevel": 8,
     "BoughtTanksCount": 43,
-    "Money": 1036195,
+    "Money": 1106593,
     "PaintIndex": 0,
     "DecalIndex": 1,
     "MergeGridLevels": [
@@ -69,5 +69,5 @@
         false,
         false
     ],
-    "idSave": 258
+    "idSave": 264
 }
