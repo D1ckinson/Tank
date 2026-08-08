@@ -1,5 +1,4 @@
 ﻿using Assets.Game.Scripts.Movements;
-using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Enemies
@@ -113,8 +112,15 @@ namespace Assets.Game.Scripts.Enemies
 			StopShooting();
 			_movement.StopMoving();
 			_hitZone.isTrigger = true;
-			_armorParts.ForEach(part => part.TakeDamage(default, default));
 			_animator.enabled = false;
+
+			foreach (ArmorPart part in _armorParts)
+			{
+				if (part != null)
+				{
+					part.TakeDamage(default, default);
+				}
+			}
 		}
 	}
 }

@@ -1047,139 +1047,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &4809569799706019296
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6253125620128692924}
-  - component: {fileID: 4728127113215074521}
-  - component: {fileID: 7402442952744598292}
-  - component: {fileID: 8598726583215608083}
-  - component: {fileID: 6292351652312795518}
-  m_Layer: 0
-  m_Name: Main Ground
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &6253125620128692924
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4809569799706019296}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 60, y: 1, z: 60}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6784275315781964612}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &4728127113215074521
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4809569799706019296}
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &7402442952744598292
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4809569799706019296}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 54a1326dd1625f44f851088ddebf6d4c, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &8598726583215608083
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4809569799706019296}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10, y: 2, z: 10}
-  m_Center: {x: 0, y: -1, z: 0}
---- !u!54 &6292351652312795518
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4809569799706019296}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1 &4842256967394345895
 GameObject:
   m_ObjectHideFlags: 0
@@ -17213,7 +17080,6 @@ Transform:
   m_Children:
   - {fileID: 2160997111358226919}
   - {fileID: 6227223455464031570}
-  - {fileID: 6253125620128692924}
   - {fileID: 751697104498767723}
   - {fileID: 5063528933892840844}
   - {fileID: 6917178154646513450}
@@ -28806,28 +28672,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49c52f001c69b2341aacaafcbdf8b164, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  materialSets:
-  - setNumber: 1
-    brickMaterial: {fileID: 2100000, guid: 9550dce821d9e6b45b772f7c068452ea, type: 2}
-    wallMaterial: {fileID: 2100000, guid: c4177183fbd1309438ebcc82df5027a1, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 89aa5c9eba3878f4487131de516857e1, type: 2}
-  - setNumber: 2
-    brickMaterial: {fileID: 2100000, guid: 63b0d7876989f844eabddda5b4ae7919, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 2b99708d6ea183b489de244d009bc29d, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 3c143d2ad7cf1654785e691ef639acf4, type: 2}
-  - setNumber: 3
-    brickMaterial: {fileID: 2100000, guid: 14a7dee96841ec2409565bb6cb256376, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a0aa33b91aeac304cb1b573ce1ade77b, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 91875f02b746d4a4e82c6065e5817554, type: 2}
-  - setNumber: 4
-    brickMaterial: {fileID: 2100000, guid: 7facac3eb36c20a4187b8d7431125443, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a7a582397bddd5a4792138dc8ff687f7, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 22e35d563e5a8a0438be04fa2cf5c7ac, type: 2}
-  - setNumber: 5
-    brickMaterial: {fileID: 2100000, guid: 12e2ec7b89219d846893b368632f5947, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 3abe11e73a17c5641b20ef83ca35de2f, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: d0e3ea8ce11e1c145a3328549bb45791, type: 2}
-  targetSetNumber: 0
+  _materialSets: []
+  _targetSetNumber: 1
 --- !u!1 &7395980360956137274 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7249568447151472704, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
@@ -43744,28 +43590,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49c52f001c69b2341aacaafcbdf8b164, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  materialSets:
-  - setNumber: 1
-    brickMaterial: {fileID: 2100000, guid: 9550dce821d9e6b45b772f7c068452ea, type: 2}
-    wallMaterial: {fileID: 2100000, guid: c4177183fbd1309438ebcc82df5027a1, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 89aa5c9eba3878f4487131de516857e1, type: 2}
-  - setNumber: 2
-    brickMaterial: {fileID: 2100000, guid: 63b0d7876989f844eabddda5b4ae7919, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 2b99708d6ea183b489de244d009bc29d, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 3c143d2ad7cf1654785e691ef639acf4, type: 2}
-  - setNumber: 3
-    brickMaterial: {fileID: 2100000, guid: 14a7dee96841ec2409565bb6cb256376, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a0aa33b91aeac304cb1b573ce1ade77b, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 91875f02b746d4a4e82c6065e5817554, type: 2}
-  - setNumber: 4
-    brickMaterial: {fileID: 2100000, guid: 7facac3eb36c20a4187b8d7431125443, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a7a582397bddd5a4792138dc8ff687f7, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 22e35d563e5a8a0438be04fa2cf5c7ac, type: 2}
-  - setNumber: 5
-    brickMaterial: {fileID: 2100000, guid: 12e2ec7b89219d846893b368632f5947, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 3abe11e73a17c5641b20ef83ca35de2f, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: d0e3ea8ce11e1c145a3328549bb45791, type: 2}
-  targetSetNumber: 5
+  _materialSets: []
+  _targetSetNumber: 1
 --- !u!1 &6116489173900826230 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7249568447151472704, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
@@ -55823,28 +55649,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49c52f001c69b2341aacaafcbdf8b164, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  materialSets:
-  - setNumber: 1
-    brickMaterial: {fileID: 2100000, guid: 9550dce821d9e6b45b772f7c068452ea, type: 2}
-    wallMaterial: {fileID: 2100000, guid: c4177183fbd1309438ebcc82df5027a1, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 89aa5c9eba3878f4487131de516857e1, type: 2}
-  - setNumber: 2
-    brickMaterial: {fileID: 2100000, guid: 63b0d7876989f844eabddda5b4ae7919, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 2b99708d6ea183b489de244d009bc29d, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 3c143d2ad7cf1654785e691ef639acf4, type: 2}
-  - setNumber: 3
-    brickMaterial: {fileID: 2100000, guid: 14a7dee96841ec2409565bb6cb256376, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a0aa33b91aeac304cb1b573ce1ade77b, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 91875f02b746d4a4e82c6065e5817554, type: 2}
-  - setNumber: 4
-    brickMaterial: {fileID: 2100000, guid: 7facac3eb36c20a4187b8d7431125443, type: 2}
-    wallMaterial: {fileID: 2100000, guid: a7a582397bddd5a4792138dc8ff687f7, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: 22e35d563e5a8a0438be04fa2cf5c7ac, type: 2}
-  - setNumber: 5
-    brickMaterial: {fileID: 2100000, guid: 12e2ec7b89219d846893b368632f5947, type: 2}
-    wallMaterial: {fileID: 2100000, guid: 3abe11e73a17c5641b20ef83ca35de2f, type: 2}
-    windowsillMaterial: {fileID: 2100000, guid: d0e3ea8ce11e1c145a3328549bb45791, type: 2}
-  targetSetNumber: 3
+  _materialSets: []
+  _targetSetNumber: 1
 --- !u!1 &4462255399249508769 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7249568447151472704, guid: a9317ec4cef31cb4d8375ddf21f8edac, type: 3}
