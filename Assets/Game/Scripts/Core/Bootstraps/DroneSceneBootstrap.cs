@@ -15,7 +15,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 	public class DroneSceneBootstrap : MonoBehaviour
 	{
 		[SerializeField] private Drone _drone;
-		[SerializeField] private Transform _postProcessing;
+		[SerializeField] private Glitchier _glitchier;
 
 		private GameDataHolder.GameData _gameData;
 		private LevelEnvironment _levelEnvironment;
@@ -31,7 +31,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_gameData = FindObjectOfType<GameDataHolder>().Data;
 			_camera = Camera.main;
 
-			_postProcessing.Disable();
+			_glitchier.Disable();
 		}
 
 		private void Start()
@@ -74,9 +74,13 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			}
 
 			CreateUi();
-			_drone.SetDefaultPoint(_levelEnvironment.DronePoint.position);
+
+			Transform dronePoint = _levelEnvironment.DronePoint;
+
+			_drone.SetDefaultPoint(dronePoint.position);
 			_drone.Exploded += OnDronesExplode;
 
+			_glitchier.SetObjects(_drone.transform, dronePoint);
 		}
 
 		private void OnDestroy()
@@ -290,7 +294,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_camera.transform.SetParent(cameraPosition);
 			_camera.SetPositionAndRotation(cameraPosition);
 
-			_postProcessing.Enable();
+			_glitchier.Enable();
 		}
 
 		private void RotateDrone(Vector2 vector)
@@ -311,7 +315,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			_camera.transform.parent = null;
 			_levelEnvironment.OrbitCamera.enabled = true;
-			_postProcessing.Disable();
+			_glitchier.Disable();
 
 			IUiService uiService = _gameData.UiService;
 			uiService.HideDroneHud(_droneCount);
