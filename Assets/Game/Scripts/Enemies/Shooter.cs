@@ -1,5 +1,4 @@
 ﻿using System;
-using Animations;
 using Assets.Game.Scripts.Bullets;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
@@ -100,7 +99,7 @@ namespace Assets.Game.Scripts.Enemies
 
 			if (_animator != null)
 			{
-				_animator.SetBool(AnimatorParam.IsShooted.ToString(), true);
+				_animator.SetBool(AnimatorParams.IsShooted, true);
 			}
 		}
 
@@ -110,7 +109,7 @@ namespace Assets.Game.Scripts.Enemies
 
 			if (_animator != null)
 			{
-				_animator.SetBool(AnimatorParam.IsShooted.ToString(), false);
+				_animator.SetBool(AnimatorParams.IsShooted, false);
 			}
 		}
 
@@ -118,7 +117,7 @@ namespace Assets.Game.Scripts.Enemies
 		{
 			if (_animator != null)
 			{
-				_animator.SetTrigger(AnimatorParam.Shoot.ToString());
+				_animator.SetTrigger(AnimatorParams.Shoot);
 			}
 
 			_shootEffect.Play();

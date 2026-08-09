@@ -14,7 +14,7 @@ namespace Assets.Scripts.Tools.Base
 		private readonly Func<T> _createFunc;
 		private readonly Func<T, bool> _itemActive;
 
-		public Pool(Func<T> createFunc, int preCreatedCount = 10, Func<T, bool> itemActive = null)
+		public Pool(Func<T> createFunc, int preCreatedCount = 4, Func<T, bool> itemActive = null)
 		{
 			_createFunc = createFunc ?? throw new ArgumentNullException();
 			_itemActive = itemActive ??= item => item.gameObject.activeSelf;

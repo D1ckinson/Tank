@@ -6,334 +6,79 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
 
-namespace Assets.Editor
+namespace Assets.Game.Scripts.Editor
 {
 	public class AnimatorParameterGenerator : EditorWindow
 	{
-		private readonly List<AnimatorController> _controllers = new();
-
-		private AnimatorController _selectedController;
-		private string _enumName = "AnimatorParams";
+		private string _searchPath = "Assets/";
 		private string _outputPath = "Assets/Scripts/Generated/";
-		private bool _generatePerControllerEnums = false;
-		private Vector2 _scrollPos;
-		private Vector2 _controllerListScrollPos;
+		private string _className = "AnimatorParams";
 
 		[MenuItem("Tools/Animator Parameter Generator")]
 		public static void ShowWindow()
 		{
-			GetWindow<AnimatorParameterGenerator>("Animator Parameter Generator");
+			GetWindow<AnimatorParameterGenerator>("Animator Hashes");
 		}
 
 		private void OnGUI()
 		{
-			_scrollPos = EditorGUILayout.BeginScrollView(_scrollPos);
-
-			DrawHeader();
-			EditorGUILayout.Space(10);
-			DrawSettings();
-			EditorGUILayout.Space(10);
-			DrawControllerManagement();
-			EditorGUILayout.Space(10);
-			DrawActions();
-			EditorGUILayout.Space(10);
-			DrawInfo();
-			EditorGUILayout.Space(10);
-
-			if (_selectedController != null)
-			{
-				DrawParameterList();
-			}
-
-			EditorGUILayout.EndScrollView();
-		}
-
-		private void DrawHeader()
-		{
-			GUILayout.Label("Animator Parameter Generator", EditorStyles.boldLabel);
-			EditorGUILayout.HelpBox(
-				"Generates enums for all parameters of selected Animator Controllers.\n" +
-				"Supports multiple controllers and asset search.",
-				MessageType.Info);
-		}
-
-		private void DrawSettings()
-		{
-			GUILayout.Label("Settings", EditorStyles.boldLabel);
-
-			_enumName = EditorGUILayout.TextField("Base Enum Name", _enumName);
-			_outputPath = EditorGUILayout.TextField("Output Path", _outputPath);
-			_generatePerControllerEnums = EditorGUILayout.Toggle(
-				"Generate Separate Enums Per Controller",
-				_generatePerControllerEnums
-			);
-
-			if (_generatePerControllerEnums)
-			{
-				EditorGUILayout.HelpBox(
-					"Each controller will get its own enum with its specific parameters.\n" +
-					"Naming: {ControllerName}Params",
-					MessageType.Info);
-			}
-			else
-			{
-				EditorGUILayout.HelpBox(
-					"All parameters from all controllers will be merged into a single enum.",
-					MessageType.Info);
-			}
-		}
-
-		private void DrawControllerManagement()
-		{
-			GUILayout.Label("Animator Controllers", EditorStyles.boldLabel);
+			GUILayout.Label("Path Settings", EditorStyles.boldLabel);
 
 			EditorGUILayout.BeginHorizontal();
+			_searchPath = EditorGUILayout.TextField("Search Folder", _searchPath);
 
-			_selectedController = (AnimatorController)EditorGUILayout.ObjectField(
-				"Selected Controller", _selectedController, typeof(AnimatorController), false);
-
-			if (GUILayout.Button("Add", GUILayout.Width(50)))
+			if (GUILayout.Button("...", GUILayout.Width(30)))
 			{
-				AddController(_selectedController);
-			}
+				string folder = EditorUtility.OpenFolderPanel("Select Search Folder", _searchPath, "");
 
-			EditorGUILayout.EndHorizontal();
-			EditorGUILayout.Space(5);
-			EditorGUILayout.BeginHorizontal();
-
-			if (GUILayout.Button("Find All Controllers in Assets", GUILayout.Height(25)))
-			{
-				SearchControllersInAssets();
-			}
-
-			if (GUILayout.Button("Clear All", GUILayout.Width(80)))
-			{
-				_controllers.Clear();
-			}
-
-			EditorGUILayout.EndHorizontal();
-
-			if (_controllers.Count == 0)
-			{
-				EditorGUILayout.HelpBox(
-					"No controllers selected. Add controllers manually or use search.",
-					MessageType.Warning);
-
-				return;
-			}
-
-			EditorGUILayout.Space(5);
-
-			_controllerListScrollPos = EditorGUILayout.BeginScrollView(
-				_controllerListScrollPos,
-				GUILayout.Height(100));
-
-			for (int i = 0; i < _controllers.Count; i++)
-			{
-				AnimatorController controller = _controllers[i];
-
-				if (controller == null)
+				if (string.IsNullOrEmpty(folder) == false)
 				{
-					_controllers.RemoveAt(i);
-					i--;
-
-					continue;
+					_searchPath = GetRelativePath(folder);
 				}
-
-				EditorGUILayout.BeginHorizontal();
-
-				EditorGUILayout.LabelField(
-					controller.name,
-					GUILayout.Width(150));
-
-				AnimatorControllerParameter[] parameters = controller.parameters;
-				EditorGUILayout.LabelField(
-					$"{parameters.Length} params",
-					GUILayout.Width(80));
-
-				string paramTypes = string.Join(", ",
-					parameters.GroupBy(p => p.type)
-						.Select(g => $"{g.Key}: {g.Count()}")
-						.Take(2));
-
-				EditorGUILayout.LabelField(
-					string.IsNullOrEmpty(paramTypes) ? "No params" : paramTypes,
-					GUILayout.MinWidth(100));
-
-				if (GUILayout.Button("X", GUILayout.Width(25)))
-				{
-					_controllers.RemoveAt(i);
-					i--;
-				}
-
-				EditorGUILayout.EndHorizontal();
 			}
 
-			EditorGUILayout.EndScrollView();
-			EditorGUILayout.Space(5);
-
-			EditorGUILayout.LabelField(
-				$"Total: {_controllers.Count} controllers",
-				EditorStyles.miniLabel);
-		}
-
-		private void DrawActions()
-		{
-			GUILayout.Label("Actions", EditorStyles.boldLabel);
-			EditorGUILayout.BeginHorizontal();
-
-			GUI.enabled = _controllers.Count > 0;
-
-			if (GUILayout.Button("Generate Enum(s)", GUILayout.Height(30)))
-			{
-				GenerateEnums();
-			}
-
-			if (GUILayout.Button("Preview Code", GUILayout.Height(30)))
-			{
-				ShowPreviewWindow();
-			}
-
-			GUI.enabled = true;
 			EditorGUILayout.EndHorizontal();
-		}
+			EditorGUILayout.BeginHorizontal();
+			_outputPath = EditorGUILayout.TextField("Output Folder", _outputPath);
 
-		private void DrawInfo()
-		{
-			if (_controllers.Count == 0)
+			if (GUILayout.Button("...", GUILayout.Width(30)))
 			{
-				return;
-			}
+				string folder = EditorUtility.OpenFolderPanel("Select Output Folder", _outputPath, "");
 
-			int totalParams = _controllers.Sum(c => c.parameters.Length);
-
-			EditorGUILayout.HelpBox(
-				$"Total Controllers: {_controllers.Count}\n" +
-				$"Total Parameters: {totalParams}",
-				MessageType.Info);
-		}
-
-		private void DrawParameterList()
-		{
-			if (_selectedController == null)
-			{
-				return;
-			}
-
-			GUILayout.Label($"Parameters ({_selectedController.name})", EditorStyles.boldLabel);
-			AnimatorControllerParameter[] parameters = _selectedController.parameters;
-
-			foreach (AnimatorControllerParameter param in parameters)
-			{
-				string typeColor = param.type switch
+				if (string.IsNullOrEmpty(folder) == false)
 				{
-					AnimatorControllerParameterType.Float => "#00ff00",
-					AnimatorControllerParameterType.Int => "#00ffff",
-					AnimatorControllerParameterType.Bool => "#ffa500",
-					AnimatorControllerParameterType.Trigger => "#ff6b6b",
-					_ => "white",
-				};
+					_outputPath = GetRelativePath(folder) + "/";
+				}
+			}
 
-				EditorGUILayout.LabelField(
-					param.name,
-					$"<color={typeColor}>{param.type}</color>",
-					new GUIStyle(EditorStyles.label) { richText = true });
+			EditorGUILayout.EndHorizontal();
+			_className = EditorGUILayout.TextField("Class Name", _className);
+			GUILayout.Space(15);
+
+			if (GUILayout.Button("Generate Animator Hashes", GUILayout.Height(40)))
+			{
+				GenerateHashes();
 			}
 		}
 
-		private void AddController(AnimatorController controller)
+		private void GenerateHashes()
 		{
-			if (controller == null)
+			string[] guids = AssetDatabase.FindAssets("t:AnimatorController", new[] { _searchPath.TrimEnd('/') });
+
+			if (guids.Length == 0)
 			{
-				Debug.LogWarning("Cannot add null controller.");
+				Debug.LogWarning($"[AnimatorGenerator] No Animator Controllers found in path: {_searchPath}");
 
 				return;
 			}
 
-			if (_controllers.Contains(controller))
-			{
-				Debug.LogWarning($"Controller {controller.name} is already in the list.");
-
-				return;
-			}
-
-			_controllers.Add(controller);
-			Debug.Log($"Added controller: {controller.name}");
-		}
-
-		private void SearchControllersInAssets()
-		{
-			string[] guids = AssetDatabase.FindAssets("t:AnimatorController");
-			List<AnimatorController> foundControllers = new();
+			Dictionary<string, string> uniqueParameters = new();
 
 			foreach (string guid in guids)
 			{
-				string path = AssetDatabase.GUIDToAssetPath(guid);
-				AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
+				string assetPath = AssetDatabase.GUIDToAssetPath(guid);
+				AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(assetPath);
 
-				if (controller == null)
-				{
-					continue;
-				}
-
-				if (controller.parameters.Length > 0)
-				{
-					foundControllers.Add(controller);
-				}
-			}
-
-			foundControllers = foundControllers.Distinct().ToList();
-
-			if (foundControllers.Count == 0)
-			{
-				Debug.LogWarning("No animator controllers found in assets.");
-
-				return;
-			}
-
-			int addedCount = 0;
-
-			foreach (AnimatorController controller in foundControllers)
-			{
-				if (_controllers.Contains(controller))
-				{
-					continue;
-				}
-
-				_controllers.Add(controller);
-				addedCount++;
-			}
-
-			Debug.Log($"Found {foundControllers.Count} controllers, added {addedCount} new.");
-		}
-
-		private void GenerateEnums()
-		{
-			if (_controllers.Count == 0)
-			{
-				Debug.LogError("No controllers selected!");
-
-				return;
-			}
-
-			if (_generatePerControllerEnums)
-			{
-				GenerateSeparateEnums();
-			}
-			else
-			{
-				GenerateCombinedEnum();
-			}
-
-			AssetDatabase.Refresh();
-		}
-
-		private void GenerateCombinedEnum()
-		{
-			Dictionary<string, AnimatorControllerParameterType> allParams = new();
-
-			foreach (AnimatorController controller in _controllers)
-			{
 				if (controller == null)
 				{
 					continue;
@@ -341,247 +86,95 @@ namespace Assets.Editor
 
 				foreach (AnimatorControllerParameter param in controller.parameters)
 				{
-					if (allParams.ContainsKey(param.name) == false)
+					if (uniqueParameters.ContainsKey(param.name) == false)
 					{
-						allParams[param.name] = param.type;
-					}
-					else if (allParams[param.name] != param.type)
-					{
-						allParams[param.name] = AnimatorControllerParameterType.Trigger;
+						uniqueParameters.Add(param.name, GetSafeParameterName(param.name));
 					}
 				}
 			}
 
-			string enumCode = GenerateCombinedEnumCode(allParams);
-			SaveFile(enumCode, $"{_enumName}.cs");
-
-			Debug.Log($"Combined enum generated! Parameters: {allParams.Count}");
-		}
-
-		private void GenerateSeparateEnums()
-		{
-			int generatedCount = 0;
-
-			foreach (AnimatorController controller in _controllers)
+			if (uniqueParameters.Count == 0)
 			{
-				if (controller == null)
-				{
-					continue;
-				}
-
-				AnimatorControllerParameter[] parameters = controller.parameters;
-
-				if (parameters.Length == 0)
-				{
-					Debug.LogWarning($"Controller {controller.name} has no parameters, skipping.");
-
-					continue;
-				}
-
-				string controllerEnumName = $"{GetSafeClassName(controller.name)}Params";
-				string enumCode = GenerateSeparateEnumCode(parameters, controllerEnumName);
-				SaveFile(enumCode, $"{controllerEnumName}.cs");
-
-				generatedCount++;
-			}
-
-			Debug.Log($"Generated {generatedCount} separate enums.");
-		}
-
-		private string GenerateCombinedEnumCode(Dictionary<string, AnimatorControllerParameterType> allParams)
-		{
-			StringBuilder sb = new();
-
-			sb.AppendLine("// <auto-generated>");
-			sb.AppendLine("// Generated by AnimatorParameterGenerator");
-			sb.AppendLine("// Do not modify manually");
-			sb.AppendLine("// </auto-generated>");
-			sb.AppendLine();
-			sb.AppendLine("namespace Animations");
-			sb.AppendLine("{");
-			sb.AppendLine($"    public enum {_enumName}");
-			sb.AppendLine("    {");
-
-			foreach (var kvp in allParams)
-			{
-				string safeName = GetSafeParameterName(kvp.Key);
-				sb.AppendLine($"        /// <summary>{kvp.Key} ({kvp.Value})</summary>");
-				sb.AppendLine($"        {safeName},");
-			}
-
-			sb.AppendLine("    }");
-			sb.AppendLine("}");
-
-			return sb.ToString();
-		}
-
-		private string GenerateSeparateEnumCode(AnimatorControllerParameter[] parameters, string enumName)
-		{
-			StringBuilder sb = new();
-
-			sb.AppendLine("// <auto-generated>");
-			sb.AppendLine("// Generated by AnimatorParameterGenerator");
-			sb.AppendLine("// Do not modify manually");
-			sb.AppendLine("// </auto-generated>");
-			sb.AppendLine();
-			sb.AppendLine("namespace Animations");
-			sb.AppendLine("{");
-			sb.AppendLine($"    public enum {enumName}");
-			sb.AppendLine("    {");
-
-			for (int i = 0; i < parameters.Length; i++)
-			{
-				AnimatorControllerParameter param = parameters[i];
-				string safeName = GetSafeParameterName(param.name);
-
-				sb.AppendLine($"        /// <summary>{param.name} ({param.type})</summary>");
-
-				if (i == parameters.Length - 1)
-				{
-					sb.AppendLine($"        {safeName}");
-				}
-				else
-				{
-					sb.AppendLine($"        {safeName},");
-				}
-			}
-
-			sb.AppendLine("    }");
-			sb.AppendLine("}");
-
-			return sb.ToString();
-		}
-
-		private void ShowPreviewWindow()
-		{
-			if (_controllers.Count == 0)
-			{
-				Debug.LogError("No controllers selected!");
+				Debug.LogWarning("[AnimatorGenerator] Found controllers, but they have no parameters.");
 
 				return;
 			}
 
-			string previewCode;
+			StringBuilder sb = new();
 
-			if (_generatePerControllerEnums)
+			sb.AppendLine("//------------------------------------------------------------------------------");
+			sb.AppendLine("// <auto-generated>");
+			sb.AppendLine("//     This code was generated by AnimatorParameterGenerator.");
+			sb.AppendLine("//     Changes to this file may cause incorrect behavior and will be lost if");
+			sb.AppendLine("//     the code is regenerated.");
+			sb.AppendLine("// </auto-generated>");
+			sb.AppendLine("//------------------------------------------------------------------------------");
+			sb.AppendLine();
+			sb.AppendLine("using UnityEngine;");
+			sb.AppendLine();
+			sb.AppendLine($"public static class {_className}");
+			sb.AppendLine("{");
+
+			foreach (KeyValuePair<string, string> pair in uniqueParameters.OrderBy(pair => pair.Value))
 			{
-				AnimatorController controller = _controllers.FirstOrDefault();
+				sb.AppendLine($"    public static readonly int {pair.Value} = Animator.StringToHash(\"{pair.Key}\");");
+			}
 
-				if (controller == null)
+			sb.AppendLine("}");
+
+			string generatedCode = sb.ToString();
+			string fullFilePath = Path.Combine(_outputPath, $"{_className}.cs");
+
+			if (File.Exists(fullFilePath))
+			{
+				string existingCode = File.ReadAllText(fullFilePath);
+
+				if (existingCode == generatedCode)
 				{
+					Debug.Log($"[AnimatorGenerator] No changes detected. '{_className}.cs' is up to date.");
+
 					return;
 				}
-
-				string controllerEnumName = $"{GetSafeClassName(controller.name)}Params";
-				previewCode = GenerateSeparateEnumCode(controller.parameters, controllerEnumName);
-			}
-			else
-			{
-				Dictionary<string, AnimatorControllerParameterType> allParams = new();
-
-				foreach (AnimatorController controller in _controllers)
-				{
-					if (controller == null)
-					{
-						continue;
-					}
-
-					foreach (AnimatorControllerParameter param in controller.parameters)
-					{
-						if (allParams.ContainsKey(param.name) == false)
-						{
-							allParams[param.name] = param.type;
-						}
-						else if (allParams[param.name] != param.type)
-						{
-							allParams[param.name] = AnimatorControllerParameterType.Trigger;
-						}
-					}
-				}
-
-				previewCode = GenerateCombinedEnumCode(allParams);
 			}
 
-			PreviewWindow.ShowWindow(previewCode);
-		}
-
-		private string GetSafeClassName(string name)
-		{
-			string clean = name.Replace(" ", "_").Replace("-", "_").Replace(".", "_");
-
-			if (char.IsDigit(clean[0]))
-			{
-				clean = "_" + clean;
-			}
-
-			return clean;
-		}
-
-		private string GetSafeParameterName(string name)
-		{
-			string clean = name.Replace(" ", "_").Replace("-", "_").Replace(".", "_");
-
-			if (char.IsDigit(clean[0]))
-			{
-				clean = "_" + clean;
-			}
-
-			return clean;
-		}
-
-		private void SaveFile(string code, string fileName)
-		{
 			if (Directory.Exists(_outputPath) == false)
 			{
 				Directory.CreateDirectory(_outputPath);
 			}
 
-			string filePath = Path.Combine(_outputPath, fileName);
-			File.WriteAllText(filePath, code);
-
-			Debug.Log($"File saved: {filePath}");
-		}
-	}
-
-	public class PreviewWindow : EditorWindow
-	{
-		private string _code;
-		private Vector2 _scrollPos;
-
-		public static void ShowWindow(string code)
-		{
-			PreviewWindow window = GetWindow<PreviewWindow>("Code Preview");
-			window._code = code;
-			window.Show();
+			File.WriteAllText(fullFilePath, generatedCode, Encoding.UTF8);
+			AssetDatabase.Refresh();
+			Debug.Log($"[AnimatorGenerator] Successfully generated static hashes in: {fullFilePath}");
 		}
 
-		private void OnGUI()
+		private string GetSafeParameterName(string originalName)
 		{
-			if (string.IsNullOrEmpty(_code))
+			if (string.IsNullOrEmpty(originalName))
 			{
-				EditorGUILayout.HelpBox("No code to preview.", MessageType.Info);
-
-				return;
+				return "_UnknownParam";
 			}
 
-			_scrollPos = EditorGUILayout.BeginScrollView(_scrollPos);
+			string safeName = originalName
+				.Replace(" ", "_")
+				.Replace("-", "_")
+				.Replace(".", "_");
 
-			EditorGUILayout.TextArea(_code, GUILayout.ExpandHeight(true));
-			EditorGUILayout.EndScrollView();
-			EditorGUILayout.BeginHorizontal();
-
-			if (GUILayout.Button("Copy to Clipboard"))
+			if (char.IsDigit(safeName[0]))
 			{
-				GUIUtility.systemCopyBuffer = _code;
-				Debug.Log("Code copied to clipboard!");
+				safeName = "_" + safeName;
 			}
 
-			if (GUILayout.Button("Close"))
+			return safeName;
+		}
+
+		private string GetRelativePath(string absolutePath)
+		{
+			if (absolutePath.StartsWith(Application.dataPath))
 			{
-				Close();
+				return "Assets" + absolutePath.Substring(Application.dataPath.Length);
 			}
 
-			EditorGUILayout.EndHorizontal();
+			return "Assets";
 		}
 	}
 }

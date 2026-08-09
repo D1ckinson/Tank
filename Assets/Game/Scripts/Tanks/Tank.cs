@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections;
-using Animations;
 using Assets.Game.Scripts.Bullets;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Scripts.Tools.Base;
@@ -95,7 +94,7 @@ namespace Assets.Game.Scripts.Tanks
 
 		public void AnimateShoot()
 		{
-			_animator.SetTrigger(AnimatorParam.Shoot.ToString());
+			_animator.SetTrigger(AnimatorParams.Shoot);
 
 			if (_shootEffect != null)
 			{
@@ -133,13 +132,13 @@ namespace Assets.Game.Scripts.Tanks
 
 		public void Aim()
 		{
-			_animator.SetBool(AnimatorParam.IsAiming.ToString(), true);
+			_animator.SetBool(AnimatorParams.IsAiming, true);
 			_isInvincible = false;
 		}
 
 		public void CancelAim()
 		{
-			_animator.SetBool(AnimatorParam.IsAiming.ToString(), false);
+			_animator.SetBool(AnimatorParams.IsAiming, false);
 			_isInvincible = true;
 		}
 

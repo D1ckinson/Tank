@@ -1,5 +1,4 @@
 ﻿using System;
-using Animations;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -64,7 +63,7 @@ namespace Assets.Game.Scripts.Movements
 		{
 			if (_animator != null)
 			{
-				_animator.SetBool(AnimatorParam.IsWalked.ToString(), true);
+				_animator.SetBool(AnimatorParams.IsWalked, true);
 			}
 		}
 
@@ -72,7 +71,7 @@ namespace Assets.Game.Scripts.Movements
 		{
 			if (_animator != null)
 			{
-				_animator.SetBool(AnimatorParam.IsWalked.ToString(), false);
+				_animator.SetBool(AnimatorParams.IsWalked, false);
 			}
 		}
 
@@ -83,7 +82,7 @@ namespace Assets.Game.Scripts.Movements
 
 			if (_animator != null)
 			{
-				_animator.SetBool(AnimatorParam.IsWalked.ToString(), false);
+				_animator.SetBool(AnimatorParams.IsWalked, false);
 			}
 		}
 
@@ -98,7 +97,7 @@ namespace Assets.Game.Scripts.Movements
 
 			if (_animator != null)
 			{
-				_animator.SetBool(AnimatorParam.IsWalked.ToString(), HasArrived);
+				_animator.SetBool(AnimatorParams.IsWalked, HasArrived);
 			}
 		}
 

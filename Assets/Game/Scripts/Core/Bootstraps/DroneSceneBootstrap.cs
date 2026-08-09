@@ -1,5 +1,4 @@
-﻿using Animations;
-using Assets.Game.Scripts.Core.Base;
+﻿using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
@@ -45,7 +44,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			_operator = gameConfig.Operators[saveService.SkinIndex].Instantiate();
 			_operator.SetPositionAndRotation(_levelEnvironment.PlayerPoint);
-			_operator.Animator.SetBool(AnimatorParam.IsControllingDrone.ToString(), true);
+			_operator.Animator.SetBool(AnimatorParams.IsControllingDrone, true);
 
 			gameConfig.Glasses.Instantiate(_operator.GlassesPoint);
 			gameConfig.Controller.Instantiate(_operator.ControllerPoint);
