@@ -42,13 +42,26 @@ namespace Assets.Game.Scripts.Enemies
 				return;
 			}
 
+			if (_shooters[_currentShooterIndex] == null)
+			{
+				MoveToNextShooter();
+
+				return;
+			}
+
 			_shooters[_currentShooterIndex].StartShooting();
-			_isAttacking = false;
 		}
 
 		public override void StopShooting()
 		{
-			_shooters.ForEach(shooter => shooter.StopShooting());
+			foreach (Shooter shooter in _shooters)
+			{
+				if (shooter != null)
+				{
+					shooter.StopShooting();
+				}
+			}
+
 			_isAttacking = false;
 			_tankFired = false;
 		}
@@ -68,18 +81,7 @@ namespace Assets.Game.Scripts.Enemies
 		private void OnBurstEnd(Shooter shooter)
 		{
 			shooter.StopShooting();
-
-			_currentShooterIndex++;
-
-			if (_currentShooterIndex >= _shooters.Length)
-			{
-				_currentShooterIndex = 0;
-				_movement.StartMoving();
-
-				return;
-			}
-
-			_isAttacking = true;
+			MoveToNextShooter();
 		}
 
 		private void OnStoppedAtNode()
@@ -98,12 +100,30 @@ namespace Assets.Game.Scripts.Enemies
 			_isAttacking = true;
 		}
 
+		private void MoveToNextShooter()
+		{
+			_currentShooterIndex++;
+
+			if (_currentShooterIndex >= _shooters.Length)
+			{
+				_currentShooterIndex = 0;
+				_isAttacking = false;
+				_movement.StartMoving();
+			}
+		}
+
 		private void Cleanup()
 		{
 			Destroyed -= Cleanup;
-
 			_movement.StoppedAtNode -= OnStoppedAtNode;
-			_shooters.ForEach(shooter => shooter.BurstEnd -= OnBurstEnd);
+
+			foreach (Shooter shooter in _shooters)
+			{
+				if (shooter != null)
+				{
+					shooter.BurstEnd -= OnBurstEnd;
+				}
+			}
 		}
 	}
 }

@@ -10,6 +10,7 @@ namespace Assets.Game.Scripts.Enemies
 		[SerializeField] private Shooter[] _shooters;
 
 		private readonly List<Shooter> _aliveShooters = new();
+
 		private int _currentShooterIndex;
 		private bool _isAttacking;
 		private bool _tankFired;
