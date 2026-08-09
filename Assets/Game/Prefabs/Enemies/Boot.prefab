@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 2493728458104089607}
   - component: {fileID: 4031075043308204981}
   - component: {fileID: 1175342622397947753}
+  - component: {fileID: 6911838202913608826}
   m_Layer: 14
   m_Name: Boot
   m_TagString: Untagged
@@ -165,6 +166,8 @@ MonoBehaviour:
   _shootEffect: {fileID: 6819355542084135200}
   _rotator: {fileID: 2817152955267116099}
   _animator: {fileID: 2384713327077100273}
+  _audio: {fileID: 1944289231408952586}
+  _shootMaxRandomDelay: 0.2
   _shootDelay: 0.2
   _burstDelay: 3
   _shootCount: 4
@@ -218,6 +221,7 @@ MonoBehaviour:
   _deathEffects:
   - {fileID: 1097145706720402750}
   _movement: {fileID: 2910661766086717330}
+  _audio: {fileID: 6911838202913608826}
   _launchForce: 5
   _darknessFactor: 0.5
 --- !u!114 &2910661766086717330
@@ -298,7 +302,103 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -5844739401592513887, guid: 27a7e8258ea045b408a494045b2e87b4, type: 2}
-  m_audioClip: {fileID: 8300000, guid: 37c2d708f15507f4b892abd750abcba2, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 08370f00bb80de24eabac4e040781d77, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 16
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &6911838202913608826
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3153690583524925852}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 5062784526437014987, guid: 27a7e8258ea045b408a494045b2e87b4, type: 2}
+  m_audioClip: {fileID: 8300000, guid: cdec3696cd4d22d4788376594fb32ebd, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -308,7 +408,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 10
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -1252,6 +1352,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b01f208aa0132b419dc5a1a44305509, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!82 &1944289231408952586 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 3263940460728467527, guid: 7073707a4d893034f861234c769edff3, type: 3}
+  m_PrefabInstance: {fileID: 4012804365973828941}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1976151071209299975 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3232716617254278474, guid: 7073707a4d893034f861234c769edff3, type: 3}

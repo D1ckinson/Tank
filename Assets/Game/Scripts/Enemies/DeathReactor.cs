@@ -10,6 +10,7 @@ namespace Assets.Game.Scripts.Enemies
 		[SerializeField] private Renderer[] _renderersToDarken;
 		[SerializeField] private ParticleSystem[] _deathEffects;
 		[SerializeField] private Movement _movement;
+		[SerializeField] private AudioSource _audio;
 
 		[SerializeField][Min(0f)] private float _launchForce = 5f;
 		[SerializeField][Range(0f, 1f)] private float _darknessFactor = 0.5f;
@@ -71,6 +72,11 @@ namespace Assets.Game.Scripts.Enemies
 			if (_movement != null)
 			{
 				_movement.StopMoving();
+			}
+
+			if (_audio != null)
+			{
+				_audio.Play();
 			}
 		}
 	}

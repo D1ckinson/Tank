@@ -17,6 +17,8 @@ namespace Assets.Game.Scripts.Tanks
 		[SerializeField] private LayerMask _bulletLayer;
 		[SerializeField] private Animator _animator;
 		[SerializeField] private ParticleSystem _shootEffect;
+		[SerializeField] private AudioSource _shootSound;
+		[SerializeField] private AudioSource _specialShootSound;
 		[SerializeField] private Image[] _decals;
 		[SerializeField] private Transform[] _shootPoints;
 
@@ -104,7 +106,7 @@ namespace Assets.Game.Scripts.Tanks
 		public void Shoot()
 		{
 			ChargesCount++;
-			ExecuteShoot(_config.ShootCount, _bulletPool);
+			ExecuteShoot(_config.ShootCount, _bulletPool, _shootSound);
 		}
 
 		public void ShootStraight()
@@ -126,7 +128,7 @@ namespace Assets.Game.Scripts.Tanks
 		public void SpecialShoot()
 		{
 			ChargesCount = 0;
-			ExecuteShoot(_config.SpecialShootCount, _specialBulletPool);
+			ExecuteShoot(_config.SpecialShootCount, _specialBulletPool, _specialShootSound);
 		}
 
 		public void Aim()
@@ -181,7 +183,7 @@ namespace Assets.Game.Scripts.Tanks
 			_decals.ForEach(image => image.color = color);
 		}
 
-		private void ExecuteShoot(int count, Pool<Bullet> bulletsPool)
+		private void ExecuteShoot(int count, Pool<Bullet> bulletsPool, AudioSource audio)
 		{
 			if (_fireTime > Time.time)
 			{
@@ -193,10 +195,10 @@ namespace Assets.Game.Scripts.Tanks
 				StopCoroutine(_shootCoroutine);
 			}
 
-			_shootCoroutine = StartCoroutine(ShootSequence(count, bulletsPool));
+			_shootCoroutine = StartCoroutine(ShootSequence(count, bulletsPool, audio));
 		}
 
-		private IEnumerator ShootSequence(int count, Pool<Bullet> bulletsPool)
+		private IEnumerator ShootSequence(int count, Pool<Bullet> bulletsPool, AudioSource audio)
 		{
 			AmmoCount--;
 			Fired?.Invoke();
@@ -207,6 +209,7 @@ namespace Assets.Game.Scripts.Tanks
 				Bullet bullet = bulletsPool.Get(bulletPoint);
 
 				SendBullet(bullet);
+				audio.Play();
 
 				if (i < count - 1)
 				{

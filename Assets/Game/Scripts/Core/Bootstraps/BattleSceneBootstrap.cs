@@ -13,6 +13,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 {
 	public class BattleSceneBootstrap : MonoBehaviour
 	{
+		[SerializeField] private AudioSource _zoomIn;
+		[SerializeField] private AudioSource _zoomOut;
+
 		private GameDataHolder.GameData _gameData;
 		private LevelEnvironment _levelEnvironment;
 		private Tank _tank;
@@ -325,6 +328,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			_gameData.UiService.ShowZoomIn();
 			_tank.Aim();
+			_zoomIn.Play();
 		}
 
 		private void ZoomOut()
@@ -333,6 +337,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_gameData.UiService.ShowZoomOut();
 
 			_tank.CancelAim();
+			_zoomOut.Play();
 		}
 
 		private void OnTankDamage(float health, float maxHealth)

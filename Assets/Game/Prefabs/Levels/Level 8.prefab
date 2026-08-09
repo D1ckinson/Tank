@@ -2124,13 +2124,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <PlayerPoint>k__BackingField: {fileID: 5063528933892840844}
+  <DronePoint>k__BackingField: {fileID: 0}
   <OrbitCamera>k__BackingField: {fileID: 6488347987718248900}
   <Enemies>k__BackingField:
   - {fileID: 1488538907792788590}
+  - {fileID: 7092316623008170398}
+  - {fileID: 847140223223902373}
   - {fileID: 2562319679604707127}
   - {fileID: 7899510979936339425}
   - {fileID: 2717128106243392876}
-  - {fileID: 847140223223902373}
 --- !u!1 &6580346808311384531
 GameObject:
   m_ObjectHideFlags: 0
@@ -6006,6 +6008,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f08d9fcd534fdf14ab29cfaf31b4cf80, type: 3}
+--- !u!114 &7092316623008170398 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3169474064893557399, guid: f08d9fcd534fdf14ab29cfaf31b4cf80, type: 3}
+  m_PrefabInstance: {fileID: 5300951968398392073}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbca15c925c436846a645c47a2642baa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &7299254281150574147 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3232716617254278474, guid: f08d9fcd534fdf14ab29cfaf31b4cf80, type: 3}

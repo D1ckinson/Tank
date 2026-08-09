@@ -15,6 +15,7 @@ namespace Assets.Game.Scripts.MergeLogic
 	{
 		[SerializeField] private TMP_Text _levelText;
 		[SerializeField] private Transform _itemPoint;
+		[SerializeField] private AudioSource _audio;
 		[SerializeField] private MouseDragger _mouseDragger;
 		[SerializeField] private ParticleSystem _effect;
 		[SerializeField][Range(0.1f, 1f)] private float _modelScale = 0.5f;
@@ -104,6 +105,7 @@ namespace Assets.Game.Scripts.MergeLogic
 
 			SetView();
 			_effect.Play();
+			_audio.Play();
 
 			LevelRaised?.Invoke(TankLevel);
 		}

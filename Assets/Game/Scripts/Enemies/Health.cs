@@ -9,6 +9,7 @@ namespace Assets.Game.Scripts.Enemies
 	public class Health : MonoBehaviour, IDamageable
 	{
 		[SerializeField] private Bar _bar;
+		[SerializeField] private Transform _destroyObject;
 		[SerializeField] private DeathReactor _deathReactor;
 
 		[SerializeField][Min(1f)] private float _maxHealth = 1f;
@@ -56,7 +57,11 @@ namespace Assets.Game.Scripts.Enemies
 				_deathReactor.React();
 			}
 
-			Destroy(gameObject, _deathDelay);
+			GameObject destroyObject = _destroyObject == null 
+				? gameObject 
+				: _destroyObject.gameObject;
+
+			Destroy(destroyObject, _deathDelay);
 		}
 	}
 }

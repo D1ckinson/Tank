@@ -278,7 +278,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 5062784526437014987, guid: 27a7e8258ea045b408a494045b2e87b4, type: 2}
-  m_audioClip: {fileID: 8300000, guid: 592ea6267aa2fc84babcbd90a8cccc94, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 3c70fb1acaf113f459f77e4505af0110, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.7
   m_Pitch: 1
@@ -288,7 +288,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 6
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -381,6 +381,8 @@ MonoBehaviour:
   _shootEffect: {fileID: 5411438285410036715}
   _rotator: {fileID: 0}
   _animator: {fileID: 0}
+  _audio: {fileID: 8983049453682143510}
+  _shootMaxRandomDelay: 0.2
   _shootDelay: 0.1
   _burstDelay: 0.3
   _shootCount: 4
@@ -573,18 +575,18 @@ AudioSource:
   m_GameObject: {fileID: 3545839258697223484}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: -5844739401592513887, guid: 27a7e8258ea045b408a494045b2e87b4, type: 2}
-  m_audioClip: {fileID: 8300000, guid: 37c2d708f15507f4b892abd750abcba2, type: 3}
-  m_PlayOnAwake: 0
+  OutputAudioMixerGroup: {fileID: 5062784526437014987, guid: 27a7e8258ea045b408a494045b2e87b4, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 57f22d3d2afb89647a985036bb77f754, type: 3}
+  m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 10
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -670,17 +672,17 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 5062784526437014987, guid: 27a7e8258ea045b408a494045b2e87b4, type: 2}
-  m_audioClip: {fileID: 8300000, guid: 2cf8a2521b3d1ff4f8a7974ddc6d47d1, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0.7
-  m_Pitch: -0.6
-  Loop: 1
+  m_audioClip: {fileID: 8300000, guid: cdec3696cd4d22d4788376594fb32ebd, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 10
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -716,7 +718,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.93
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -819,6 +821,7 @@ MonoBehaviour:
   - {fileID: 2078052352276978411}
   - {fileID: 6479888406306720290}
   _movement: {fileID: 2586341703732019350}
+  _audio: {fileID: 7517026190145132412}
   _launchForce: 5
   _darknessFactor: 0.5
 --- !u!1 &3640627897005053466
@@ -984,7 +987,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 5062784526437014987, guid: 27a7e8258ea045b408a494045b2e87b4, type: 2}
-  m_audioClip: {fileID: 8300000, guid: 592ea6267aa2fc84babcbd90a8cccc94, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 4dac7641349c62f4490565540dcd2504, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.7
   m_Pitch: 1
@@ -994,7 +997,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 10
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -1087,6 +1090,8 @@ MonoBehaviour:
   _shootEffect: {fileID: 7203327248457756358}
   _rotator: {fileID: 0}
   _animator: {fileID: 0}
+  _audio: {fileID: 9139127042905360466}
+  _shootMaxRandomDelay: 0.2
   _shootDelay: 3
   _burstDelay: 3
   _shootCount: 2
@@ -1128,6 +1133,7 @@ MonoBehaviour:
   _deathEffects:
   - {fileID: 2078052352276978411}
   _movement: {fileID: 0}
+  _audio: {fileID: 0}
   _launchForce: 5
   _darknessFactor: 0.5
 --- !u!1 &5768617534133326604
@@ -1360,7 +1366,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 5062784526437014987, guid: 27a7e8258ea045b408a494045b2e87b4, type: 2}
-  m_audioClip: {fileID: 8300000, guid: 592ea6267aa2fc84babcbd90a8cccc94, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 4dac7641349c62f4490565540dcd2504, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.7
   m_Pitch: 1
@@ -1370,7 +1376,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 10
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -1463,6 +1469,8 @@ MonoBehaviour:
   _shootEffect: {fileID: 4553010436745570810}
   _rotator: {fileID: 0}
   _animator: {fileID: 0}
+  _audio: {fileID: 6430878066301220880}
+  _shootMaxRandomDelay: 0.2
   _shootDelay: 3
   _burstDelay: 3
   _shootCount: 2
@@ -1504,6 +1512,7 @@ MonoBehaviour:
   _deathEffects:
   - {fileID: 751084676904678965}
   _movement: {fileID: 0}
+  _audio: {fileID: 0}
   _launchForce: 5
   _darknessFactor: 0.5
 --- !u!1 &6249693719997511490
@@ -1656,6 +1665,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bar: {fileID: 1729555708326791083}
+  _destroyObject: {fileID: 7269357703615548100}
   _deathReactor: {fileID: 6360948202121903410}
   _maxHealth: 20
   _deathDelay: 2
@@ -2100,7 +2110,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 5062784526437014987, guid: 27a7e8258ea045b408a494045b2e87b4, type: 2}
-  m_audioClip: {fileID: 8300000, guid: 592ea6267aa2fc84babcbd90a8cccc94, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 3c70fb1acaf113f459f77e4505af0110, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.7
   m_Pitch: 1
@@ -2110,7 +2120,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 6
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -2203,6 +2213,8 @@ MonoBehaviour:
   _shootEffect: {fileID: 5141139359947275770}
   _rotator: {fileID: 0}
   _animator: {fileID: 0}
+  _audio: {fileID: 4641392753841581863}
+  _shootMaxRandomDelay: 0.2
   _shootDelay: 0.1
   _burstDelay: 0.3
   _shootCount: 4

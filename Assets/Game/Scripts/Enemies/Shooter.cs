@@ -3,6 +3,7 @@ using Animations;
 using Assets.Game.Scripts.Bullets;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Assets.Game.Scripts.Enemies
 {
@@ -13,7 +14,9 @@ namespace Assets.Game.Scripts.Enemies
 		[SerializeField] private ParticleSystem _shootEffect;
 		[SerializeField] private Rotator _rotator;
 		[SerializeField] private Animator _animator;
+		[SerializeField] private AudioSource _audio;
 
+		[SerializeField][Min(01f)] private float _shootMaxRandomDelay = 0.2f;
 		[SerializeField][Min(0.1f)] private float _shootDelay = 0.2f;
 		[SerializeField][Min(0.1f)] private float _burstDelay = 3f;
 		[SerializeField][Min(1)] private int _shootCount = 4;
@@ -69,7 +72,7 @@ namespace Assets.Game.Scripts.Enemies
 
 			if (_currentShootCount < _shootCount)
 			{
-				_nextTimeShoot = time + _shootDelay;
+				_nextTimeShoot = time + _shootDelay + Random.Range(0f, _shootMaxRandomDelay);
 
 				return;
 			}
@@ -119,6 +122,11 @@ namespace Assets.Game.Scripts.Enemies
 			}
 
 			_shootEffect.Play();
+
+			if (_audio != null)//
+			{
+				_audio.Play();
+			}
 
 			if (_bulletsPool == null || _shootPoint == null || _target == null)
 			{

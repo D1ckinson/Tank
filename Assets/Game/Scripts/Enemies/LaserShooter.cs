@@ -5,10 +5,11 @@ namespace Assets.Game.Scripts.Enemies
 {
 	public class LaserShooter : MonoBehaviour
 	{
-		[SerializeField] private LineRenderer _lineRenderer;
-		[SerializeField] private float _maxDistance = 50f;
-		[SerializeField] private float _damagePerSecond = 10f;
+		[SerializeField][Min(0.1f)] private float _maxDistance = 50f;
+		[SerializeField][Min(0.1f)] private float _damagePerSecond = 10f;
 		[SerializeField] private LayerMask _hitMask;
+		[SerializeField] private AudioSource _audio;
+		[SerializeField] private LineRenderer _lineRenderer;
 
 		private Transform _target;
 		private bool _isShooting;
@@ -45,6 +46,7 @@ namespace Assets.Game.Scripts.Enemies
 			{
 				_lineRenderer.SetPosition(0, transform.position);
 				_lineRenderer.SetPosition(1, transform.position + direction * _maxDistance);
+				_audio.Play();
 
 				return;
 			}
