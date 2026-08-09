@@ -5,9 +5,9 @@ namespace Assets.Game.Scripts.Tanks
 {
 	public interface IPlayer
 	{
-		public event Action Fired;
-		public event Action Revived;
+		event Action Fired;
+		event Action Revived;
 
-		public Transform Position { get; }
+		Transform Position { get; }
 	}
 }

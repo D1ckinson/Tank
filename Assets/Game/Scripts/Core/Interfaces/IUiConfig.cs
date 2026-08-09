@@ -4,7 +4,7 @@ namespace Assets.Game.Scripts.Core.Interfaces
 {
 	public interface IUiConfig
 	{
-		public T Get<T>()
-			where T : UiElement;
+		T Get<T>()
+		   where T : UiElement;
 	}
 }

@@ -4,6 +4,6 @@ namespace Assets.Game.Scripts.JuicyAnimation
 {
 	public interface IJuicyAnimatorData
 	{
-		public IReadOnlyDictionary<JuicyType, JuicySettings> Settings { get; }
+		IReadOnlyDictionary<JuicyType, JuicySettings> Settings { get; }
 	}
 }

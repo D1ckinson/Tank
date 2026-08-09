@@ -2,6 +2,6 @@
 {
 	public interface IAudioService
 	{
-		public void ToggleAudio(bool isOn);
+		void ToggleAudio(bool isOn);
 	}
 }
