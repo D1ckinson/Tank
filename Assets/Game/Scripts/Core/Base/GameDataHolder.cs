@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Assets.Game.Scripts.Core.Bootstraps;
 using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
@@ -28,12 +29,13 @@ namespace Assets.Game.Scripts.Core.Base
 			Data = new(gameConfig, uiConfig);
 		}
 
-		public class GameData : IUiServiceData, ICustomizationServiceData, ILevelRewardCalculatorData
+		public class GameData : IUiServiceData, ICustomizationServiceData, ILevelRewardCalculatorData, IUiBinderData
 		{
 			public const string VolumeId = "Volume";
 
 			public readonly LevelRewardCalculator LevelRewardCalculator;
 			public readonly JuicyAnimator JuicyAnimator;
+			public readonly UIBinder UiBinder;
 			public readonly IUiService UiService;
 			public readonly IGameConfig GameConfig;
 			public readonly IInputReader InputReader;
@@ -50,6 +52,8 @@ namespace Assets.Game.Scripts.Core.Base
 			public int GameLevel => SaveService.GameLevel;
 			public int TankPrice => GameConfig.TankPrice * (SpawnLevel + 1);
 			public int CurrentLevelIndexInBiome => GetCurrentLevelIndexInBiome();
+			private int TanksForFirstLevel => 8;
+			//private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
 			public float MoneyPerEnemy => GameConfig.MoneyPerEnemy;
 			public float MultiplierForLevel => GameConfig.MultiplierForLevel;
 			public float LevelProgressNormalized => GetLevelProgressNormalized();
@@ -67,9 +71,10 @@ namespace Assets.Game.Scripts.Core.Base
 
 			IReadOnlySaveService ICustomizationServiceData.SaveService => SaveService;
 			IGameConfig ICustomizationServiceData.GameConfig => GameConfig;
-
-			private int TanksForFirstLevel => 8;
-			//private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
+			IUiService IUiBinderData.UiService => UiService;
+			ISaveService IUiBinderData.SaveService => SaveService;
+			IInputReader IUiBinderData.InputReader => InputReader;
+			IAudioService IUiBinderData.AudioService => AudioService;
 
 			public GameData(IGameConfig gameConfig, IUiConfig uiConfig)
 			{
@@ -83,6 +88,7 @@ namespace Assets.Game.Scripts.Core.Base
 				AudioService = new AudioService(GameConfig.AudioMixer);
 				CustomizationService = new CustomizationService(this);
 
+				UiBinder = new(this);
 				LevelRewardCalculator = new(this);
 				JuicyAnimator = new(GameConfig);
 

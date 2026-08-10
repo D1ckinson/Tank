@@ -7,7 +7,6 @@ using Assets.Game.Scripts.Inputs;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
-using YG;
 
 namespace Assets.Game.Scripts.Core.Bootstraps
 {
@@ -80,6 +79,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_drone.Exploded += OnDronesExplode;
 
 			_glitchier.SetObjects(_drone.transform, dronePoint);
+
+			_gameData.UiBinder.Bind(SceneName.Drone, AddDrones);
 		}
 
 		private void OnDestroy()
@@ -99,55 +100,6 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				aimButton.PointerDown -= LaunchDrone;
 			}
 
-			BattleMenu battleMenu = uiService.GetWindow<BattleMenu>();
-
-			if (battleMenu != null)
-			{
-				battleMenu.SettingButton.Unsubscribe(OpenSettings);
-				battleMenu.RestartButton.Unsubscribe(OpenRestartWindow);
-			}
-
-			VictoryWindow victoryWindow = uiService.GetWindow<VictoryWindow>();
-
-			if (victoryWindow != null)
-			{
-				victoryWindow.AdRewardButton.Unsubscribe(Reward);
-				victoryWindow.ContinueButton.Unsubscribe(LoadMenu);
-				victoryWindow.SpeedometerContinueButton.Unsubscribe(LoadMenu);
-			}
-
-			LoseWindow loseWindow = uiService.GetWindow<LoseWindow>();
-
-			if (loseWindow != null)
-			{
-				loseWindow.ReturnButton.Unsubscribe(LoadMenu);
-				loseWindow.ContinueForAdButton.Unsubscribe(ShowReviveAd);
-			}
-
-			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
-
-			if (settingsWindow != null)
-			{
-				settingsWindow.ExitButton.Unsubscribe(CloseSettings);
-				settingsWindow.MuteToggle.Unsubscribe(_gameData.AudioService.ToggleAudio);
-			}
-
-			MenuWindow menuWindow = uiService.GetWindow<MenuWindow>();
-
-			if (menuWindow != null)
-			{
-				menuWindow.SettingsButton.Unsubscribe(OpenSettings);
-			}
-
-			RestartWindow restartWindow = uiService.GetWindow<RestartWindow>();
-
-			if (restartWindow != null)
-			{
-				restartWindow.YesButton.Unsubscribe(RestartLevel);
-				restartWindow.NoButton.Unsubscribe(CloseRestartWindow);
-				restartWindow.ExitButton.Unsubscribe(CloseRestartWindow);
-			}
-
 			foreach (Enemy enemy in _levelEnvironment.Enemies)
 			{
 				if (enemy != null)
@@ -155,6 +107,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 					enemy.Health.Died -= IncreaseEnemyCounter;
 				}
 			}
+
+			_gameData.UiBinder.Unbind();
 		}
 
 		private void CreateUi()
@@ -165,73 +119,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			int enemyCount = _levelEnvironment.Enemies.Length;
 
 			uiService.SetupDroneUI(enemyCount, _droneCount);
-			uiService.GetWindow<MenuWindow>().SettingsButton.Subscribe(OpenSettings);
 
 			AimButton aimButton = uiService.GetWindow<HudWindow>().AimButton;
 			aimButton.PointerDown += LaunchDrone;
-
-			BattleMenu battleMenu = uiService.GetWindow<BattleMenu>();
-			battleMenu.SettingButton.Subscribe(OpenSettings);
-			battleMenu.RestartButton.Subscribe(OpenRestartWindow);
-
-			RestartWindow restartWindow = uiService.GetWindow<RestartWindow>();
-			restartWindow.YesButton.Subscribe(RestartLevel);
-			restartWindow.NoButton.Subscribe(CloseRestartWindow);
-			restartWindow.ExitButton.Subscribe(CloseRestartWindow);
-
-			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
-			settingsWindow.MuteToggle.Subscribe(_gameData.AudioService.ToggleAudio);
-			settingsWindow.ExitButton.Subscribe(CloseSettings);
-		}
-
-		private void OpenSettings()
-		{
-			Time.timeScale = 0f;
-
-			_gameData.UiService.GetWindow<SettingsWindow>().Enable();
-			LockInput();
-		}
-
-		private void CloseSettings()
-		{
-			Time.timeScale = 1f;
-
-			_gameData.UiService.GetWindow<SettingsWindow>().Disable();
-			UnlockInput();
-		}
-
-		private void OpenRestartWindow()
-		{
-			Time.timeScale = 0f;
-
-			_gameData.UiService.GetWindow<RestartWindow>().Enable();
-			LockInput();
-		}
-
-		private void CloseRestartWindow()
-		{
-			Time.timeScale = 1f;
-
-			_gameData.UiService.GetWindow<RestartWindow>().Disable();
-			UnlockInput();
-		}
-
-		private void LockInput()
-		{
-			_gameData.InputReader.Disable();
-			_gameData.UiService.ToggleMenuButtons(false);
-		}
-
-		private void UnlockInput()
-		{
-			_gameData.InputReader.Enable();
-			_gameData.UiService.ToggleMenuButtons(true);
-		}
-
-		private void RestartLevel()
-		{
-			Time.timeScale = 1f;
-			SceneName.Drone.Load();
 		}
 
 		private void IncreaseEnemyCounter(Health health)
@@ -253,31 +143,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			IUiService uiService = _gameData.UiService;
 			uiService.ShowVictoryWindow(money, totalMoney, gameLevel, _levelParameter);
 
-			VictoryWindow victoryWindow = uiService.GetWindow<VictoryWindow>();
-			victoryWindow.AdRewardButton.Subscribe(Reward);
-			victoryWindow.ContinueButton.Subscribe(LoadMenu);
-			victoryWindow.SpeedometerContinueButton.Subscribe(LoadMenu);
-
 			_gameData.SaveService.AddMoney(money);
 			_gameData.SaveService.CompleteGameLevel();
-		}
-
-		private void Reward()
-		{
-			int money = _gameData.UiService.GetWindow<VictoryWindow>().RewardSpeedometer.Stop();
-			YG2.RewardedAdvShow(nameof(AddRewardMoney), AddRewardMoney);
-
-			void AddRewardMoney()
-			{
-				_gameData.SaveService.AddMoney(money);
-				LoadMenu();
-			}
-		}
-
-		private void LoadMenu()
-		{
-			//YG2.InterstitialAdvShow();
-			SceneName.Menu.Load();
 		}
 
 		private void LaunchDrone()
@@ -338,27 +205,12 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			uiService.ShowLoseWindow(money, _gameData.GameConfig.ReviveAdTime);
 			uiService.GetWindow<DroneHud>().Disable();
-
-			LoseWindow loseWindow = uiService.GetWindow<LoseWindow>();
-			loseWindow.ReturnButton.Subscribe(LoadMenu);
-			loseWindow.ContinueForAdButton.Subscribe(ShowReviveAd);
-		}
-
-		private void ShowReviveAd()
-		{
-			YG2.RewardedAdvShow(nameof(AddDrones), AddDrones);
 		}
 
 		private void AddDrones()
 		{
 			_droneCount = _gameData.GameConfig.DroneCount;
-			_gameData.InputReader.Enable();
-
-			IUiService uiService = _gameData.UiService;
-
-			uiService.ToggleMenuOptions(true);
-			uiService.GetWindow<LoseWindow>().Disable();
-			uiService.HideDroneHud(_droneCount);
+			_gameData.UiService.HideDroneHud(_droneCount);
 		}
 	}
 }
