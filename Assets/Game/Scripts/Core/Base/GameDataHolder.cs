@@ -52,7 +52,7 @@ namespace Assets.Game.Scripts.Core.Base
 			public int GameLevel => SaveService.GameLevel;
 			public int TankPrice => GameConfig.TankPrice * (SpawnLevel + 1);
 			public int CurrentLevelIndexInBiome => GetCurrentLevelIndexInBiome();
-			private int TanksForFirstLevel => 8;
+			private int TanksForFirstLevel => 4;
 			//private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
 			public float MoneyPerEnemy => GameConfig.MoneyPerEnemy;
 			public float MultiplierForLevel => GameConfig.MultiplierForLevel;
@@ -121,7 +121,7 @@ namespace Assets.Game.Scripts.Core.Base
 			{
 				int boughtCount = SaveService.BoughtTanksCount;
 				//int tanksForNextLevels = GameConfig.TanksForLevelUp;
-				int tanksForNextLevels = 8;
+				int tanksForNextLevels = 2;
 
 				if (boughtCount < TanksForFirstLevel)
 				{
