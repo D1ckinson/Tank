@@ -246,7 +246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _minSafeDistance: 10
-  _maxGlitchDistance: 80
+  _maxGlitchDistance: 90
   _glitchCurve:
     serializedVersion: 2
     m_Curve:
@@ -262,8 +262,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -274,10 +274,8 @@ MonoBehaviour:
   _maxScanLineJitter: 1
   _maxColorDrift: 0.8
   _maxHorizontalShake: 0.2
-  _maxDigitalIntensity: 0.2
   _postProcessing: {fileID: 583165562}
   _analogGlitch: {fileID: 1484798611}
-  _digitalGlitch: {fileID: 1484798610}
 --- !u!4 &340410052
 Transform:
   m_ObjectHideFlags: 0
@@ -355,7 +353,6 @@ GameObject:
   - component: {fileID: 1484798606}
   - component: {fileID: 1484798609}
   - component: {fileID: 1484798611}
-  - component: {fileID: 1484798610}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -497,20 +494,6 @@ MonoBehaviour:
   m_BeforeTransparentBundles: []
   m_BeforeStackBundles: []
   m_AfterStackBundles: []
---- !u!114 &1484798610
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1484798605}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a3a070408aa941ab83ae10be1708848, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _intensity: 0
-  _shader: {fileID: 4800000, guid: ba40dc630e1d9417cb9ea22586ece1e1, type: 3}
 --- !u!114 &1484798611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4010,6 +3993,7 @@ MonoBehaviour:
   _damage: 50
   _damageRadius: 5
   _lifeTime: 4
+  _leaner: {fileID: 9166457681681093413}
   <CameraPosition>k__BackingField: {fileID: 8077302216055211553}
 --- !u!114 &9166457681681093413
 MonoBehaviour:
