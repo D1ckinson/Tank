@@ -1,4 +1,5 @@
 ﻿using System;
+using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Interfaces;
 using UnityEngine;
 
@@ -10,6 +11,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		[SerializeField][Min(0.1f)] private float _damage = 50f;
 		[SerializeField][Min(0.1f)] private float _damageRadius = 5f;
 		[SerializeField][Min(0.1f)] private float _lifeTime = 4f;
+		[SerializeField] private TransformLeaner _leaner;
 
 		private Vector3 _defaultPosition;
 		private Camera _camera;
@@ -45,6 +47,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			float deltaTime = Time.deltaTime;
 
 			transform.position += _speed * deltaTime * transform.forward;
+			transform.rotation = _leaner.GetLeanedRotation(_camera.transform.rotation, deltaTime);
+
 			_deathTimer -= deltaTime;
 
 			if (_deathTimer <= 0f)
@@ -68,6 +72,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			IsFlying = true;
 			_deathTimer = _lifeTime;
+			_leaner.ResetLean(_camera.transform.eulerAngles.y);
 		}
 
 		private void Explode()
