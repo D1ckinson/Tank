@@ -13,11 +13,9 @@ namespace Assets.Game.Scripts.Core.Base
 		[SerializeField][Range(0.1f, 1f)] private float _maxScanLineJitter = 1f;
 		[SerializeField][Range(0.1f, 1f)] private float _maxColorDrift = 0.8f;
 		[SerializeField][Range(0.1f, 1f)] private float _maxHorizontalShake = 0.2f;
-		[SerializeField][Range(0.1f, 1f)] private float _maxDigitalIntensity = 0.2f;
 
 		[SerializeField] private Transform _postProcessing;
 		[SerializeField] private AnalogGlitch _analogGlitch;
-		[SerializeField] private DigitalGlitch _digitalGlitch;
 
 		private Transform _drone;
 		private Transform _controlPoint;
@@ -58,7 +56,6 @@ namespace Assets.Game.Scripts.Core.Base
 			_analogGlitch.scanLineJitter = value * _maxScanLineJitter;
 			_analogGlitch.colorDrift = value * _maxColorDrift;
 			_analogGlitch.horizontalShake = value * _maxHorizontalShake;
-			_digitalGlitch.intensity = value * _maxDigitalIntensity;
 		}
 	}
 }
