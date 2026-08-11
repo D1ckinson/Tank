@@ -17,6 +17,7 @@ namespace Assets.Game.Scripts.MergeLogic
 		public event Action<int> ItemIncreaseLevel;
 
 		[field: SerializeField] public TMP_Text TankLevelText { get; private set; }
+		[field: SerializeField] public MouseDownCallback MouseDownCallback { get; private set; }
 		[field: SerializeField] public TankPanel[] Panels { get; private set; }
 
 		public bool HasEmpty => Panels.Any(panel => panel.IsEmpty);

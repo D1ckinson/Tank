@@ -59,6 +59,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tankPoint: {fileID: 7472991451402102749}
   <TankLevelText>k__BackingField: {fileID: 2816864166429629910}
+  <MouseDownCallback>k__BackingField: {fileID: 6341332497607819290}
   <Panels>k__BackingField:
   - {fileID: 2958831732582786199}
   - {fileID: 5678726932283813281}
@@ -1203,13 +1204,57 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d2daaba2dfe73994c87ee104c80b6c61, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6341332497607819290}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d2daaba2dfe73994c87ee104c80b6c61, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2668190460302406839}
   m_SourcePrefab: {fileID: 100100000, guid: d2daaba2dfe73994c87ee104c80b6c61, type: 3}
 --- !u!4 &8223988742389342345 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d2daaba2dfe73994c87ee104c80b6c61, type: 3}
   m_PrefabInstance: {fileID: 8479085459812697954}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8748992816608049715 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d2daaba2dfe73994c87ee104c80b6c61, type: 3}
+  m_PrefabInstance: {fileID: 8479085459812697954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6341332497607819290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8748992816608049715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc7191d8a2f568b4e8420b3f6606fe55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!65 &2668190460302406839
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8748992816608049715}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.0039062, y: 4.1624584, z: 2.1648266}
+  m_Center: {x: 0, y: 2.029276, z: -0.08045945}
 --- !u!1001 &8722671102892972738
 PrefabInstance:
   m_ObjectHideFlags: 0

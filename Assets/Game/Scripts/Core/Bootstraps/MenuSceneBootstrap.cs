@@ -15,6 +15,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		[SerializeField] private CustomizationView _customizationView;
 
 		private GameDataHolder.GameData _gameData;
+		private Tank _tank;
 		private MergePanel _mergePanel;
 
 		private void Awake()
@@ -53,6 +54,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_mergePanel.PanelSetItem += SaveField;
 			_mergePanel.PanelCleaned += UpdateBuyButtonView;
 			_mergePanel.ItemIncreaseLevel += OnItemLevelIncrease;
+			_mergePanel.MouseDownCallback.Clicked += PlayShoot;
 
 			CreateUi();
 
@@ -96,6 +98,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				_mergePanel.PanelSetItem -= SaveField;
 				_mergePanel.PanelCleaned -= UpdateBuyButtonView;
 				_mergePanel.ItemIncreaseLevel -= OnItemLevelIncrease;
+				_mergePanel.MouseDownCallback.Clicked -= PlayShoot;
 			}
 		}
 
@@ -176,31 +179,31 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			UpdateTankView(true);
 		}
 
-		private void AnimateView(Tank tank)
+		private void AnimateView()
 		{
 			_gameData.JuicyAnimator.Drop(
-				tank.transform,
-				onComplete: () => _gameData.JuicyAnimator.Play(tank.transform, onComplete: PlayShoot));
+				_tank.transform,
+				onComplete: () => _gameData.JuicyAnimator.Play(_tank.transform, onComplete: PlayShoot));
+		}
 
-			void PlayShoot()
-			{
-				tank.ShootStraight();
-				tank.AnimateShoot();
-			}
+		void PlayShoot()
+		{
+			_tank.ShootStraight();
+			_tank.AnimateShoot();
 		}
 
 		private void UpdateTankView(bool isAnimated = false)
 		{
 			int tankLevel = _gameData.SaveService.TankLevel;
-			Tank tank = _gameData.TankFactory.Create(tankLevel);
+			_tank = _gameData.TankFactory.Create(tankLevel);
 
-			_gameData.CustomizationService.Customize(tank);
-			_mergePanel.SetCurrentTankView(tank.transform);
+			_gameData.CustomizationService.Customize(_tank);
+			_mergePanel.SetCurrentTankView(_tank.transform);
 			_mergePanel.TankLevelText.SetText(tankLevel);
 
 			if (isAnimated)
 			{
-				AnimateView(tank);
+				AnimateView();
 			}
 		}
 
