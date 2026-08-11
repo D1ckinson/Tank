@@ -1110,8 +1110,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _health: {fileID: 6449961447285971965}
   _deathReactor: {fileID: 7954417345162325949}
-  _value: 1
-  _damageMultiplier: 0.5
+  _value: 20
+  _damageMultiplier: 0.2
   _destroyDelay: 2
   _shouldDestroy: 1
 --- !u!114 &7954417345162325949
@@ -1489,8 +1489,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _health: {fileID: 6449961447285971965}
   _deathReactor: {fileID: 421675935632734662}
-  _value: 1
-  _damageMultiplier: 0.5
+  _value: 20
+  _damageMultiplier: 0.2
   _destroyDelay: 2
   _shouldDestroy: 1
 --- !u!114 &421675935632734662
@@ -1667,7 +1667,7 @@ MonoBehaviour:
   _bar: {fileID: 1729555708326791083}
   _destroyObject: {fileID: 7269357703615548100}
   _deathReactor: {fileID: 6360948202121903410}
-  _maxHealth: 20
+  _maxHealth: 80
   _deathDelay: 2
 --- !u!1 &6503304067174496046
 GameObject:

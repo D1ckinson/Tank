@@ -2982,8 +2982,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bar: {fileID: 8644768803384294097}
+  _destroyObject: {fileID: 0}
   _deathReactor: {fileID: 5903442735395024380}
-  _maxHealth: 20
+  _maxHealth: 50
   _deathDelay: 5
 --- !u!114 &5903442735395024380
 MonoBehaviour:
@@ -3863,6 +3864,7 @@ GameObject:
   - component: {fileID: 791037255621053126}
   - component: {fileID: 5305580112655379908}
   - component: {fileID: 5670305636437948741}
+  - component: {fileID: 1032367741615226504}
   m_Layer: 19
   m_Name: head
   m_TagString: Untagged
@@ -3980,6 +3982,24 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
+--- !u!114 &1032367741615226504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3279872298397870312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9eef0bf703c244041bd68827523e33fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _health: {fileID: 7938375936449385558}
+  _deathReactor: {fileID: 0}
+  _value: 100
+  _damageMultiplier: 0.5
+  _destroyDelay: 2
+  _shouldDestroy: 0
 --- !u!1 &3279872298397870314
 GameObject:
   m_ObjectHideFlags: 0
