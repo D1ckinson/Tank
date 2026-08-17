@@ -1,4 +1,5 @@
 ﻿using System;
+using Assets.Game.Scripts.Generated;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;

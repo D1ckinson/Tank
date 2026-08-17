@@ -27,7 +27,7 @@ namespace Assets.Game.Scripts.Enemies
 			}
 		}
 
-		public sealed override void StopShooting()
+		public sealed override void StopShoot()
 		{
 			_shooter.StopShooting();
 		}

@@ -30,7 +30,7 @@ namespace Assets.Game.Scripts.Enemies
 			{
 				if (shooter != null)
 				{
-					shooter.BurstEnd += OnBurstEnd;
+					shooter.BurstEnded += OnBurstEnd;
 					_aliveShooters.Add(shooter);
 				}
 			}
@@ -71,7 +71,7 @@ namespace Assets.Game.Scripts.Enemies
 			_isAttacking = false;
 		}
 
-		public override void StopShooting()
+		public override void StopShoot()
 		{
 			foreach (Shooter shooter in _aliveShooters)
 			{
@@ -123,7 +123,7 @@ namespace Assets.Game.Scripts.Enemies
 			}
 
 			_isDead = true;
-			StopShooting();
+			StopShoot();
 			_movement.StopMoving();
 		}
 
@@ -172,7 +172,7 @@ namespace Assets.Game.Scripts.Enemies
 			{
 				if (shooter != null)
 				{
-					shooter.BurstEnd -= OnBurstEnd;
+					shooter.BurstEnded -= OnBurstEnd;
 				}
 			}
 

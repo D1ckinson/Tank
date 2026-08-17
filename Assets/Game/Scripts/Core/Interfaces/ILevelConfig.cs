@@ -6,9 +6,9 @@ namespace Assets.Game.Scripts.Core.Interfaces
 	public interface ILevelConfig
 	{
 		LevelEnvironment Environment { get; }
-		
+
 		Biome Biome { get; }
-		
+
 		LevelParameter LevelParameter { get; }
 	}
 }

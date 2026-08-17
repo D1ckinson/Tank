@@ -162,15 +162,15 @@ namespace Assets.Game.Scripts.BuildingDestruction
 					removedCount++;
 				}
 
-				if (filter.TryGetComponent(out Rigidbody rb))
+				if (filter.TryGetComponent(out Rigidbody rigidbody))
 				{
 					if (Application.isPlaying)
 					{
-						Destroy(rb);
+						Destroy(rigidbody);
 					}
 					else
 					{
-						DestroyImmediate(rb);
+						DestroyImmediate(rigidbody);
 					}
 
 					removedCount++;

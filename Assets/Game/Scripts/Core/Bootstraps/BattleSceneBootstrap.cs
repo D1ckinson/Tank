@@ -3,6 +3,7 @@ using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.Enemies;
+using Assets.Game.Scripts.Generated;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
@@ -38,8 +39,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_tank = _gameData.TankFactory.Create(saveService.TankLevel);
 			_tank.SetPositionAndRotation(_levelEnvironment.PlayerPoint);
 			_tank.HealthChanged += OnTankDamage;
-			_tank.DamageReceived += ShowDamage;
-			_tank.StartReload += ViewReload;
+			_tank.DamageReceived += OnDamageReceive;
+			_tank.Reloading += OnReload;
 
 			_gameData.CustomizationService.Customize(_tank);
 
@@ -77,8 +78,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			{
 				AimButton aimButton = hudWindow.AimButton;
 
-				aimButton.PointerDown -= ZoomIn;
-				aimButton.PointerUp -= Fire;
+				aimButton.PointerPressed -= ZoomIn;
+				aimButton.PointerReleased -= Fire;
 			}
 
 			AimWindow aimWindow = uiService.GetWindow<AimWindow>();
@@ -91,22 +92,25 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			if (_tank != null)
 			{
 				_tank.HealthChanged -= OnTankDamage;
-				_tank.DamageReceived -= ShowDamage;
-				_tank.StartReload -= ViewReload;
+				_tank.DamageReceived -= OnDamageReceive;
+				_tank.Reloading -= OnReload;
 			}
 
-			foreach (Enemy enemy in _levelEnvironment.Enemies)
+			if (_levelEnvironment != null)
 			{
-				if (enemy != null)
+				foreach (Enemy enemy in _levelEnvironment.Enemies)
 				{
-					enemy.Health.Died -= IncreaseEnemyCounter;
+					if (enemy != null)
+					{
+						enemy.Health.Died -= IncreaseEnemyCounter;
+					}
 				}
 			}
 
 			_gameData.UiBinder.Unbind();
 		}
 
-		private void ShowDamage(Vector3 direction)
+		private void OnDamageReceive(Vector3 direction)
 		{
 			_gameData.UiService.GetWindow<AimWindow>().ScreenIndicator.OnDamage(direction);
 		}
@@ -122,8 +126,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			uiService.GetWindow<AimWindow>().BackButton.Subscribe(CancelFire);
 
 			AimButton aimButton = uiService.GetWindow<HudWindow>().AimButton;
-			aimButton.PointerDown += ZoomIn;
-			aimButton.PointerUp += Fire;
+			aimButton.PointerPressed += ZoomIn;
+			aimButton.PointerReleased += Fire;
 
 			_gameData.UiBinder.Bind(SceneName.Battle, _tank.Revive);
 		}
@@ -224,10 +228,10 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			int money = _gameData.LevelRewardCalculator.Calculate(_killCount);
 
 			_gameData.UiService.ShowLoseWindow(money, _gameData.GameConfig.ReviveAdTime);
-			_levelEnvironment.Enemies.ForEach(enemy => enemy.StopShooting());
+			_levelEnvironment.Enemies.ForEach(enemy => enemy.StopShoot());
 		}
 
-		private void ViewReload(float time)
+		private void OnReload(float time)
 		{
 			time.ThrowIfNegative();
 

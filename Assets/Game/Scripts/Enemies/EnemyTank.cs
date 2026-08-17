@@ -14,7 +14,15 @@ namespace Assets.Game.Scripts.Enemies
 			Health.Died += OnDie;
 		}
 
-		public override void StopShooting()
+		private void OnDestroy()
+		{
+			if (Health != null)
+			{
+				Health.Died -= OnDie;
+			}
+		}
+
+		public override void StopShoot()
 		{
 			_shooter.StopShooting();
 		}

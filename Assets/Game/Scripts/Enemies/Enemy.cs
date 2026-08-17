@@ -40,7 +40,7 @@ namespace Assets.Game.Scripts.Enemies
 			_player.Revived += OnTankFire;
 		}
 
-		public abstract void StopShooting();
+		public abstract void StopShoot();
 
 		protected abstract void OnTankFire();
 	}

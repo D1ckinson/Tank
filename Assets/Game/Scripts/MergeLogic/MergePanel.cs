@@ -12,16 +12,16 @@ namespace Assets.Game.Scripts.MergeLogic
 
 		private Transform _currentTankView;
 
-		public event Action PanelSetItem;
-		
+		public event Action PanelItemSet;
+
 		public event Action PanelCleaned;
-		
-		public event Action<int> ItemIncreaseLevel;
+
+		public event Action<int> ItemLevelIncreased;
 
 		[field: SerializeField] public TMP_Text TankLevelText { get; private set; }
-		
+
 		[field: SerializeField] public MouseDownCallback MouseDownCallback { get; private set; }
-		
+
 		[field: SerializeField] public TankPanel[] Panels { get; private set; }
 
 		public bool HasEmpty => Panels.Any(panel => panel.IsEmpty);
@@ -30,7 +30,7 @@ namespace Assets.Game.Scripts.MergeLogic
 		{
 			Panels.ForEach(panel => panel.ItemSet += NotifyItemSet);
 			Panels.ForEach(panel => panel.Cleaned += NotifyItemClean);
-			Panels.ForEach(panel => panel.ItemIncreaseLevel += NotifyItemIncreaseLevel);
+			Panels.ForEach(panel => panel.ItemLevelIncreased += NotifyItemIncreaseLevel);
 		}
 
 		private void OnDestroy()
@@ -41,13 +41,13 @@ namespace Assets.Game.Scripts.MergeLogic
 				{
 					panel.ItemSet -= NotifyItemSet;
 					panel.ItemSet -= NotifyItemClean;
-					panel.ItemIncreaseLevel -= NotifyItemIncreaseLevel;
+					panel.ItemLevelIncreased -= NotifyItemIncreaseLevel;
 				}
 			}
 
-			PanelSetItem = null;
+			PanelItemSet = null;
 			PanelCleaned = null;
-			ItemIncreaseLevel = null;
+			ItemLevelIncreased = null;
 		}
 
 		public void SetCurrentTankView(Transform transform)
@@ -68,12 +68,12 @@ namespace Assets.Game.Scripts.MergeLogic
 
 		private void NotifyItemSet()
 		{
-			PanelSetItem?.Invoke();
+			PanelItemSet?.Invoke();
 		}
 
 		private void NotifyItemIncreaseLevel(int level)
 		{
-			ItemIncreaseLevel?.Invoke(level);
+			ItemLevelIncreased?.Invoke(level);
 		}
 	}
 }

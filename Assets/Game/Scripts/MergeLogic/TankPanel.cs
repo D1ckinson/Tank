@@ -12,15 +12,15 @@ namespace Assets.Game.Scripts.MergeLogic
 		private Color _defaultColor;
 
 		public event Action ItemSet;
-		
+
 		public event Action Cleaned;
-		
-		public event Action<int> ItemIncreaseLevel;
+
+		public event Action<int> ItemLevelIncreased;
 
 		public MergeItem Item { get; private set; }
-		
+
 		public bool IsEmpty => Item == null;
-		
+
 		public Vector3 ItemPosition => _itemPoint.position;
 
 		private void Awake()
@@ -32,7 +32,7 @@ namespace Assets.Game.Scripts.MergeLogic
 		{
 			ItemSet = null;
 			Cleaned = null;
-			ItemIncreaseLevel = null;
+			ItemLevelIncreased = null;
 
 			UnsubscribeFromItem();
 		}
@@ -74,7 +74,7 @@ namespace Assets.Game.Scripts.MergeLogic
 
 		private void OnItemIncreaseLevel(int level)
 		{
-			ItemIncreaseLevel?.Invoke(level);
+			ItemLevelIncreased?.Invoke(level);
 		}
 
 		private void UnsubscribeFromItem()

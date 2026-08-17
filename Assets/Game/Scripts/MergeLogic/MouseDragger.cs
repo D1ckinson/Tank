@@ -19,9 +19,9 @@ namespace Assets.Game.Scripts.MergeLogic
 		private Collider _collider;
 		private bool _isDragging;
 
-		public event Action OnDragStart;
+		public event Action DragStarted;
 
-		public event Action OnDragEnd;
+		public event Action DragEnded;
 
 #if UNITY_EDITOR
 		private void OnValidate()
@@ -50,8 +50,8 @@ namespace Assets.Game.Scripts.MergeLogic
 
 		private void OnDestroy()
 		{
-			OnDragStart = null;
-			OnDragEnd = null;
+			DragStarted = null;
+			DragEnded = null;
 		}
 
 		private void OnMouseDown()
@@ -64,7 +64,7 @@ namespace Assets.Game.Scripts.MergeLogic
 			_isDragging = true;
 			_plane = new(Vector3.up, transform.position);
 			_collider.enabled = false;
-			OnDragStart?.Invoke();
+			DragStarted?.Invoke();
 		}
 
 		private void OnMouseDrag()
@@ -93,7 +93,7 @@ namespace Assets.Game.Scripts.MergeLogic
 
 			_isDragging = false;
 			_collider.enabled = true;
-			OnDragEnd?.Invoke();
+			DragEnded?.Invoke();
 		}
 	}
 }

@@ -53,16 +53,16 @@ namespace Assets.Game.Scripts.MergeLogic
 
 		private void Start()
 		{
-			_mouseDragger.OnDragStart += OnDragStart;
-			_mouseDragger.OnDragEnd += OnDragEnd;
+			_mouseDragger.DragStarted += OnDragStart;
+			_mouseDragger.DragEnded += OnDragEnd;
 		}
 
 		private void OnDestroy()
 		{
 			if (_mouseDragger != null)
 			{
-				_mouseDragger.OnDragStart -= OnDragStart;
-				_mouseDragger.OnDragEnd -= OnDragEnd;
+				_mouseDragger.DragStarted -= OnDragStart;
+				_mouseDragger.DragEnded -= OnDragEnd;
 			}
 
 			LevelRaised = null;

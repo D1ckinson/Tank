@@ -1,10 +1,9 @@
-﻿using System;
-using Assets.Scripts.Tools.Base;
+﻿using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Enemies
 {
-	public partial class MaterialReplacer : MonoBehaviour
+	public class MaterialReplacer : MonoBehaviour
 	{
 		[SerializeField] private RendererData[] _renderersData;
 
@@ -93,20 +92,6 @@ namespace Assets.Game.Scripts.Enemies
 
 				rendererData.Renderer.materials = currentMaterials;
 			}
-		}
-
-		[Serializable]
-		public class RendererData
-		{
-			public Renderer Renderer;
-			public MaterialReplacement[] Replacements;
-		}
-
-		[Serializable]
-		public class MaterialReplacement
-		{
-			public int MaterialIndex;
-			public MaterialType Type;
 		}
 	}
 }

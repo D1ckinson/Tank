@@ -2,6 +2,7 @@
 using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
+using Assets.Game.Scripts.Generated;
 using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
@@ -50,11 +51,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				tankPanel.SetItem(mergeItem);
 			}
 
-			_mergePanel.PanelSetItem += UpdateBuyButtonView;
-			_mergePanel.PanelSetItem += SaveField;
+			_mergePanel.PanelItemSet += UpdateBuyButtonView;
+			_mergePanel.PanelItemSet += SaveField;
 			_mergePanel.PanelCleaned += UpdateBuyButtonView;
-			_mergePanel.ItemIncreaseLevel += OnItemLevelIncrease;
-			_mergePanel.MouseDownCallback.Clicked += PlayShoot;
+			_mergePanel.ItemLevelIncreased += OnItemLevelIncrease;
+			_mergePanel.MouseDownCallback.Clicked += OnTankClick;
 
 			CreateUi();
 
@@ -89,16 +90,16 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			if (customizationWindow != null)
 			{
-				customizationWindow.BackButton.Subscribe(CloseCustomization);
+				customizationWindow.BackButton.Unsubscribe(CloseCustomization);
 			}
 
 			if (_mergePanel != null)
 			{
-				_mergePanel.PanelSetItem -= UpdateBuyButtonView;
-				_mergePanel.PanelSetItem -= SaveField;
+				_mergePanel.PanelItemSet -= UpdateBuyButtonView;
+				_mergePanel.PanelItemSet -= SaveField;
 				_mergePanel.PanelCleaned -= UpdateBuyButtonView;
-				_mergePanel.ItemIncreaseLevel -= OnItemLevelIncrease;
-				_mergePanel.MouseDownCallback.Clicked -= PlayShoot;
+				_mergePanel.ItemLevelIncreased -= OnItemLevelIncrease;
+				_mergePanel.MouseDownCallback.Clicked -= OnTankClick;
 			}
 		}
 
@@ -183,10 +184,10 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			_gameData.JuicyAnimator.Drop(
 				_tank.transform,
-				onComplete: () => _gameData.JuicyAnimator.Play(_tank.transform, onComplete: PlayShoot));
+				onComplete: () => _gameData.JuicyAnimator.Play(_tank.transform, onComplete: OnTankClick));
 		}
 
-		private void PlayShoot()
+		private void OnTankClick()
 		{
 			_tank.MenuShoot();
 		}

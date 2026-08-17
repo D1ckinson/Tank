@@ -3,6 +3,7 @@ using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.Enemies;
+using Assets.Game.Scripts.Generated;
 using Assets.Game.Scripts.Inputs;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
@@ -12,6 +13,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 {
 	public class DroneSceneBootstrap : MonoBehaviour
 	{
+		[SerializeField][Min(0.1f)] private float _droneSensitivity = 0.3f;
 		[SerializeField] private Drone _drone;
 		[SerializeField] private Glitchier _glitchier;
 
@@ -97,14 +99,17 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			if (hudWindow != null)
 			{
 				AimButton aimButton = hudWindow.AimButton;
-				aimButton.PointerDown -= LaunchDrone;
+				aimButton.PointerPressed -= LaunchDrone;
 			}
 
-			foreach (Enemy enemy in _levelEnvironment.Enemies)
+			if (_levelEnvironment != null)
 			{
-				if (enemy != null)
+				foreach (Enemy enemy in _levelEnvironment.Enemies)
 				{
-					enemy.Health.Died -= IncreaseEnemyCounter;
+					if (enemy != null)
+					{
+						enemy.Health.Died -= IncreaseEnemyCounter;
+					}
 				}
 			}
 
@@ -121,7 +126,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			uiService.SetupDroneUI(enemyCount, _droneCount);
 
 			AimButton aimButton = uiService.GetWindow<HudWindow>().AimButton;
-			aimButton.PointerDown += LaunchDrone;
+			aimButton.PointerPressed += LaunchDrone;
 		}
 
 		private void IncreaseEnemyCounter(Health health)
@@ -170,11 +175,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				return;
 			}
 
-			float rotX = -vector.y * 0.3f;
-			float rotY = vector.x * 0.3f;
+			float rotationX = -vector.y * _droneSensitivity;
+			float rotationY = vector.x * _droneSensitivity;
 
-			_drone.transform.Rotate(Vector3.up, rotY, Space.World);
-			_drone.transform.Rotate(Vector3.right, rotX, Space.Self);
+			_drone.transform.Rotate(Vector3.up, rotationY, Space.World);
+			_drone.transform.Rotate(Vector3.right, rotationX, Space.Self);
 		}
 
 		private void OnDronesExplode()
@@ -201,7 +206,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_gameData.InputReader.Disable();
 			int money = _gameData.LevelRewardCalculator.Calculate(_killCount);
 
-			_levelEnvironment.Enemies.ForEach(enemy => enemy.StopShooting());
+			_levelEnvironment.Enemies.ForEach(enemy => enemy.StopShoot());
 
 			uiService.ShowLoseWindow(money, _gameData.GameConfig.ReviveAdTime);
 			uiService.GetWindow<DroneHud>().Disable();

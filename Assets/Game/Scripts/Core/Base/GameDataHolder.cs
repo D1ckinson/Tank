@@ -68,57 +68,57 @@ namespace Assets.Game.Scripts.Core.Base
 
 				_biomeLevels = SetBiomeLevels();
 			}
-			
+
 			public int Money => SaveService.Money;
-			
+
 			public int SpawnLevel => GetSpawnLevel();
-			
+
 			public int GameLevel => SaveService.GameLevel;
-			
+
 			public int TankPrice => GameConfig.TankPrice * (SpawnLevel + 1);
-			
+
 			public int CurrentLevelIndexInBiome => GetCurrentLevelIndexInBiome();
-			
+
 			private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
-			
+
 			public float MoneyPerEnemy => GameConfig.MoneyPerEnemy;
-			
+
 			public float MultiplierForLevel => GameConfig.MultiplierForLevel;
-			
+
 			public float LevelProgressNormalized => GetLevelProgressNormalized();
-			
+
 			public Color ChargeIconColor => GameConfig.ChargeIconColor;
-			
+
 			public IUiConfig UiConfig { get; private set; }
-			
+
 			public Biome NextBiome => GetNextBiome();
-			
+
 			public Biome CurrentBiome => GetCurrentBiome();
-			
+
 			public ILevelConfig CurrentLevelConfigs => CurrentBiomeConfigs[CurrentLevelIndexInBiome];
-			
+
 			public Material[] EnemyMaterials => GameConfig.EnemyMaterials[CurrentBiome].ToArray();
-			
+
 			public ILevelConfig[] CurrentBiomeConfigs => _biomeLevels[GetCurrentBiome()];
-			
+
 			public IReadOnlyDictionary<Icon, Sprite> Icons => GameConfig.Icons;
-			
+
 			public IReadOnlyDictionary<Biome, Sprite> BiomeIcons => GameConfig.BiomeIcons;
-			
+
 			public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => GameConfig.LevelStatusIcons;
-			
+
 			public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => GameConfig.LevelParameterIcons;
 
 			IReadOnlySaveService ICustomizationServiceData.SaveService => SaveService;
-			
+
 			IGameConfig ICustomizationServiceData.GameConfig => GameConfig;
-			
+
 			IUiService IUiBinderData.UiService => UiService;
-			
+
 			ISaveService IUiBinderData.SaveService => SaveService;
-			
+
 			IInputReader IUiBinderData.InputReader => InputReader;
-			
+
 			IAudioService IUiBinderData.AudioService => AudioService;
 
 			public int GetTankLevelByIndex(int index)
@@ -174,7 +174,7 @@ namespace Assets.Game.Scripts.Core.Base
 					maxProgressValue = tanksForNextLevels;
 				}
 
-				return maxProgressValue == 0f ? 0f : currentProgress / maxProgressValue;
+				return maxProgressValue.Approximately(0f) ? 0f : currentProgress / maxProgressValue;
 			}
 
 			private Biome GetNextBiome()

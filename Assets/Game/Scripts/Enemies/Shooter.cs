@@ -1,5 +1,6 @@
 ﻿using System;
 using Assets.Game.Scripts.Bullets;
+using Assets.Game.Scripts.Generated;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -26,10 +27,9 @@ namespace Assets.Game.Scripts.Enemies
 		private float _nextTimeBurst;
 		private int _currentShootCount;
 		private int _currentBurstCount;
-
 		private Transform _target;
 
-		public event Action<Shooter> BurstEnd;
+		public event Action<Shooter> BurstEnded;
 
 		public bool IsShooting { get; private set; }
 
@@ -79,13 +79,13 @@ namespace Assets.Game.Scripts.Enemies
 			_currentBurstCount++;
 			_currentShootCount = 0;
 			_nextTimeBurst = time + _burstDelay;
-			BurstEnd?.Invoke(this);
+			BurstEnded?.Invoke(this);
 		}
 
 		private void OnDestroy()
 		{
 			_bulletsPool?.Dispose();
-			BurstEnd = null;
+			BurstEnded = null;
 		}
 
 		public void SetTarget(Transform target)

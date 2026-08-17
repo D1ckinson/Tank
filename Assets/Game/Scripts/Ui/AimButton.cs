@@ -9,24 +9,24 @@ namespace Assets.Game.Scripts.Ui
 	{
 		[SerializeField] private Image _image;
 
-		public event Action PointerDown;
+		public event Action PointerPressed;
 
-		public event Action PointerUp;
+		public event Action PointerReleased;
 
 		private void OnDestroy()
 		{
-			PointerDown = null;
-			PointerUp = null;
+			PointerPressed = null;
+			PointerReleased = null;
 		}
 
 		public void OnPointerDown(PointerEventData _)
 		{
-			PointerDown?.Invoke();
+			PointerPressed?.Invoke();
 		}
 
 		public void OnPointerUp(PointerEventData _)
 		{
-			PointerUp?.Invoke();
+			PointerReleased?.Invoke();
 		}
 
 		public void Show()

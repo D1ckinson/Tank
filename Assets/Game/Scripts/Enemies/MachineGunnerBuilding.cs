@@ -9,7 +9,7 @@ namespace Assets.Game.Scripts.Enemies
 
 		protected override void OnAwake()
 		{
-			_buildingNode.OnNodeDestroyed += Die;
+			_buildingNode.Destroying += Die;
 			Destroyed += Cleanup;
 		}
 
@@ -21,7 +21,7 @@ namespace Assets.Game.Scripts.Enemies
 		private void Cleanup()
 		{
 			Destroyed -= Cleanup;
-			_buildingNode.OnNodeDestroyed -= Die;
+			_buildingNode.Destroying -= Die;
 		}
 	}
 }

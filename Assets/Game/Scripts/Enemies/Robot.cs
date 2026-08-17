@@ -77,7 +77,7 @@ namespace Assets.Game.Scripts.Enemies
 			}
 		}
 
-		public override void StopShooting()
+		public override void StopShoot()
 		{
 			_laserShooter.StopShooting();
 			_tankFired = false;
@@ -109,7 +109,7 @@ namespace Assets.Game.Scripts.Enemies
 
 		private void OnDeath(Health _)
 		{
-			StopShooting();
+			StopShoot();
 			_movement.StopMoving();
 			_hitZone.isTrigger = true;
 			_animator.enabled = false;

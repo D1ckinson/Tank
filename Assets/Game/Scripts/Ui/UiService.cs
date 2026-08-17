@@ -182,8 +182,14 @@ namespace Assets.Game.Scripts.Ui
 			_adTween?.Kill();
 			_adTween = loseWindow.AdTimerOutline
 				.DOFillAmount(0f, reviveTime)
-				.OnUpdate(() => loseWindow.TimerText.SetText(Mathf.CeilToInt(reviveTime - _adTween.Elapsed())))
+				.OnUpdate(WriteTime)
 				.SetLink(loseWindow.gameObject);
+
+			void WriteTime()
+			{
+				int remainTime = Mathf.CeilToInt(reviveTime - _adTween.Elapsed());
+				loseWindow.TimerText.SetText(remainTime);
+			}
 		}
 
 		public void ShowVictoryWindow(int earnedMoney, int totalMoney, int level, LevelParameter parameter)

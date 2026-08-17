@@ -11,7 +11,7 @@ namespace Assets.Game.Scripts.BuildingDestruction
 		[SerializeField][Min(0.1f)] private float _destroyDelay = 5f;
 		[SerializeField] private bool _isGrounded = false;
 
-		public event Action<BuildingNode> OnNodeDestroyed;
+		public event Action<BuildingNode> Destroying;
 
 		public bool IsDestroyed { get; private set; } = false;
 
@@ -30,7 +30,7 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			{
 				if (neighbor != null)
 				{
-					neighbor.OnNodeDestroyed -= OnNeighborDestroyed;
+					neighbor.Destroying -= OnNeighborDestroyed;
 				}
 			}
 
@@ -130,13 +130,13 @@ namespace Assets.Game.Scripts.BuildingDestruction
 
 			List<BuildingNode> neighborsCopy = new(_neighbors);
 
-			OnNodeDestroyed?.Invoke(this);
+			Destroying?.Invoke(this);
 
 			foreach (BuildingNode neighbor in neighborsCopy)
 			{
 				if (neighbor != null && !neighbor.IsDestroyed)
 				{
-					neighbor.OnNodeDestroyed -= OnNeighborDestroyed;
+					neighbor.Destroying -= OnNeighborDestroyed;
 				}
 			}
 
@@ -175,7 +175,7 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			{
 				if (neighbor != null && neighbor != this)
 				{
-					neighbor.OnNodeDestroyed += OnNeighborDestroyed;
+					neighbor.Destroying += OnNeighborDestroyed;
 				}
 			}
 
@@ -186,7 +186,7 @@ namespace Assets.Game.Scripts.BuildingDestruction
 		{
 			if (_neighbors.Remove(destroyedNode))
 			{
-				destroyedNode.OnNodeDestroyed -= OnNeighborDestroyed;
+				destroyedNode.Destroying -= OnNeighborDestroyed;
 			}
 
 			if (HasPathToGround() == false)

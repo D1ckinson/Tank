@@ -2,6 +2,7 @@
 using System.Collections;
 using Assets.Game.Scripts.Bullets;
 using Assets.Game.Scripts.Core.Interfaces;
+using Assets.Game.Scripts.Generated;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 using UnityEngine.UI;
@@ -31,7 +32,7 @@ namespace Assets.Game.Scripts.Tanks
 		private Pool<Bullet> _specialBulletPool;
 		private Pool<Bullet> _menuBulletPool;
 
-		public event Action<float> StartReload;
+		public event Action<float> Reloading;
 
 		public event Action Fired;
 
@@ -85,7 +86,7 @@ namespace Assets.Game.Scripts.Tanks
 				StopCoroutine(_shootCoroutine);
 			}
 
-			StartReload = null;
+			Reloading = null;
 			Fired = null;
 			Revived = null;
 			HealthChanged = null;
@@ -250,7 +251,7 @@ namespace Assets.Game.Scripts.Tanks
 			_fireTime = Time.time + reloadTime;
 			AmmoCount = MaxAmmoCount;
 
-			StartReload?.Invoke(reloadTime);
+			Reloading?.Invoke(reloadTime);
 		}
 
 		private void SendBullet(Bullet bullet)

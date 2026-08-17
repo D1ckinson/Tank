@@ -1,6 +1,7 @@
 ﻿using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Configs;
 using Assets.Game.Scripts.Extensions;
+using Assets.Game.Scripts.Generated;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Core.Bootstraps

@@ -25,7 +25,7 @@ namespace Assets.Game.Scripts.Enemies
 			Health.Died += OnDeath;
 			_movement.StoppedAtNode += OnStoppedAtNode;
 
-			_shooters.ForEach(shooter => shooter.BurstEnd += OnBurstEnd);
+			_shooters.ForEach(shooter => shooter.BurstEnded += OnBurstEnd);
 		}
 
 		private void Update()
@@ -52,7 +52,7 @@ namespace Assets.Game.Scripts.Enemies
 			_shooters[_currentShooterIndex].StartShooting();
 		}
 
-		public override void StopShooting()
+		public override void StopShoot()
 		{
 			foreach (Shooter shooter in _shooters)
 			{
@@ -74,7 +74,7 @@ namespace Assets.Game.Scripts.Enemies
 
 		private void OnDeath(Health _)
 		{
-			StopShooting();
+			StopShoot();
 			_propellers.ForEach(propeller => propeller.Disable());
 		}
 
@@ -121,7 +121,7 @@ namespace Assets.Game.Scripts.Enemies
 			{
 				if (shooter != null)
 				{
-					shooter.BurstEnd -= OnBurstEnd;
+					shooter.BurstEnded -= OnBurstEnd;
 				}
 			}
 		}

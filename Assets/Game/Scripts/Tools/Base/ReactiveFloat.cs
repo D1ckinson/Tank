@@ -13,8 +13,8 @@ namespace Assets.Scripts.Tools.Base
         }
 
         public event Action Changed;
-        public event Action<float> ChangedCurrent;
-        public event Action<float, float> ChangedPreviousCurrent;
+        public event Action<float> ValueChanged;
+        public event Action<float, float> ValueChanging;
 
         public float Current => _value;
 
@@ -26,8 +26,8 @@ namespace Assets.Scripts.Tools.Base
             if (_value.Approximately(previous) == false)
             {
                 Changed?.Invoke();
-                ChangedCurrent?.Invoke(_value);
-                ChangedPreviousCurrent?.Invoke(previous, _value);
+                ValueChanged?.Invoke(_value);
+                ValueChanging?.Invoke(previous, _value);
             }
         }
     }
