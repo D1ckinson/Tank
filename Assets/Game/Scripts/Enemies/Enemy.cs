@@ -11,12 +11,13 @@ namespace Assets.Game.Scripts.Enemies
 
 		private IPlayer _player;
 
+		protected event Action Destroyed;
+
 		[field: SerializeField] public MaterialReplacer[] MaterialReplacers { get; private set; }
+
 		[field: SerializeField] public Health Health { get; private set; }
 
 		public Transform TankPosition => _player == null ? transform : _player.Position;
-
-		protected event Action Destroyed;
 
 		private void OnDestroy()
 		{

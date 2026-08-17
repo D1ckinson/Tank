@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Enemies
 {
-	public class MaterialReplacer : MonoBehaviour
+	public partial class MaterialReplacer : MonoBehaviour
 	{
 		[SerializeField] private RendererData[] _renderersData;
 
@@ -34,7 +34,7 @@ namespace Assets.Game.Scripts.Enemies
 						rendererData.Replacements[i] = new MaterialReplacement
 						{
 							MaterialIndex = i,
-							Type = MaterialType.None
+							Type = MaterialType.None,
 						};
 					}
 				}
@@ -107,13 +107,6 @@ namespace Assets.Game.Scripts.Enemies
 		{
 			public int MaterialIndex;
 			public MaterialType Type;
-		}
-
-		public enum MaterialType
-		{
-			None,
-			Main,
-			Additional,
 		}
 	}
 }

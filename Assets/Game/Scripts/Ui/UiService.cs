@@ -303,7 +303,6 @@ namespace Assets.Game.Scripts.Ui
 			if (parent != null)
 			{
 				uiElement = _data.UiConfig.Get<T>().Instantiate(parent, isActive);
-
 			}
 			else
 			{

@@ -7,7 +7,9 @@ namespace Assets.Game.Scripts.Core.Interfaces
 	public interface ILevelSetterData
 	{
 		ILevelConfig[] LevelConfigs { get; }
+		
 		IReadOnlyDictionary<Biome, Material> Skyboxes { get; }
+		
 		IReadOnlyDictionary<Biome, Color> FogColors { get; }
 	}
 }

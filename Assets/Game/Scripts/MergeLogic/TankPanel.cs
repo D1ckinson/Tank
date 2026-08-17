@@ -12,11 +12,15 @@ namespace Assets.Game.Scripts.MergeLogic
 		private Color _defaultColor;
 
 		public event Action ItemSet;
+		
 		public event Action Cleaned;
+		
 		public event Action<int> ItemIncreaseLevel;
 
 		public MergeItem Item { get; private set; }
+		
 		public bool IsEmpty => Item == null;
+		
 		public Vector3 ItemPosition => _itemPoint.position;
 
 		private void Awake()

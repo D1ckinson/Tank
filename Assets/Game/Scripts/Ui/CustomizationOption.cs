@@ -14,7 +14,9 @@ namespace Assets.Game.Scripts.Ui
 		public bool CanHighlight = true;
 
 		[field: SerializeField] public Transform LockView { get; private set; }
+		
 		[field: SerializeField] public Button Button { get; private set; }
+		
 		[field: SerializeField] public Button AdUnlockButton { get; private set; }
 
 		private void OnDestroy()

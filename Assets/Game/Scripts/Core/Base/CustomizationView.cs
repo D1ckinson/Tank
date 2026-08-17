@@ -7,6 +7,7 @@ using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 using UnityEngine.UI;
+using YG;
 
 namespace Assets.Game.Scripts.Core.Base
 {
@@ -133,8 +134,7 @@ namespace Assets.Game.Scripts.Core.Base
 
 				void ShowUnlockSkinAd()
 				{
-					//YG2.RewardedAdvShow(nameof(UnlockSkin), UnlockSkin);
-					UnlockSkin();
+					YG2.RewardedAdvShow(nameof(UnlockSkin), UnlockSkin);
 				}
 			}
 
@@ -194,8 +194,7 @@ namespace Assets.Game.Scripts.Core.Base
 
 				void ShowUnlockDecalAd()
 				{
-					//YG2.RewardedAdvShow(nameof(UnlockDecal), UnlockDecal);
-					UnlockDecal();
+					YG2.RewardedAdvShow(nameof(UnlockDecal), UnlockDecal);
 				}
 			}
 
@@ -256,8 +255,7 @@ namespace Assets.Game.Scripts.Core.Base
 
 				void ShowUnlockPaintAd()
 				{
-					//YG2.RewardedAdvShow(nameof(UnlockPaint), UnlockPaint);
-					UnlockPaint();
+					YG2.RewardedAdvShow(nameof(UnlockPaint), UnlockPaint);
 				}
 			}
 

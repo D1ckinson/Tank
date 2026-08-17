@@ -122,7 +122,7 @@ namespace Assets.Game.Scripts.Enemies
 
 			_shootEffect.Play();
 
-			if (_audio != null)//
+			if (_audio != null)
 			{
 				_audio.Play();
 			}

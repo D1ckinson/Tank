@@ -15,6 +15,7 @@ MonoBehaviour:
   <Tank>k__BackingField: {fileID: 4562107206664540133, guid: 69015384c6a9b1e4db636bb8e7a5d2ba, type: 3}
   <Bullet>k__BackingField: {fileID: 2145279220104640991, guid: 47184fe28e8e1c649854503930da970a, type: 3}
   <SpecialBullet>k__BackingField: {fileID: 2145279220104640991, guid: 47184fe28e8e1c649854503930da970a, type: 3}
+  <MenuBullet>k__BackingField: {fileID: 2145279220104640991, guid: 420e30d6d7cd4384a99a7833c13ce0c5, type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: 7cdb7ae226ef82e4d8749799735ed264, type: 3}
   <Name>k__BackingField: ARCHER
   <ShootCount>k__BackingField: 1

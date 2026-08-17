@@ -10,7 +10,9 @@ namespace Assets.Game.Scripts.Ui
 	public class BuyTankButton : NotificationButton
 	{
 		[field: SerializeField] public TMP_Text LevelNumber { get; private set; }
+		
 		[field: SerializeField] public Slider LevelProgressBar { get; private set; }
+		
 		[field: SerializeField] public TMP_Text PriceText { get; private set; }
 
 #if UNITY_EDITOR

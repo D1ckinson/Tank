@@ -8,15 +8,20 @@ namespace Assets.Game.Scripts.Movements
 	{
 		[field: Header("Spline Settings")]
 		[field: SerializeField] public Spline Spline { get; private set; }
+
 		[field: SerializeField][field: Min(0f)] public float NodeStopTime { get; private set; } = 1f;
 
 		[field: Header("Speed Control")]
 		[field: SerializeField][field: Min(0.1f)] public float MinSpeed { get; private set; } = 1f;
+
 		[field: SerializeField][field: Range(0f, 0.5f)] public float SlowdownRange { get; private set; } = 0.3f;
 
 		public float SplineRate { get; private set; }
+
 		public int NodeLastIndex { get; private set; }
+
 		public float StopTimer { get; private set; }
+
 		public int CurrentNodeIndex { get; private set; }
 
 		protected virtual void Update()

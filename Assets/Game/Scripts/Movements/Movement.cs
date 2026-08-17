@@ -12,14 +12,19 @@ namespace Assets.Game.Scripts.Movements
 		[SerializeField] private Animator _animator;
 
 		public event Action StartedMoving;
+
 		public event Action StoppedMoving;
+
 		public event Action ArrivedAtTarget;
 
 		[field: SerializeField] public float MoveSpeed { get; private set; } = 3f;
 
 		public bool IsMoving { get; private set; }
+
 		public Vector3 MoveDirection { get; private set; }
+
 		public bool HasArrived { get; private set; }
+
 		public float SqrStopDistance { get; private set; }
 
 		private void Start()

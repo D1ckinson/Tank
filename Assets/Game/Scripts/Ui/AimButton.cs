@@ -10,6 +10,7 @@ namespace Assets.Game.Scripts.Ui
 		[SerializeField] private Image _image;
 
 		public event Action PointerDown;
+
 		public event Action PointerUp;
 
 		private void OnDestroy()

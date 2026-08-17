@@ -57,8 +57,8 @@ namespace Assets.Game.Scripts.Enemies
 				_deathReactor.React();
 			}
 
-			GameObject destroyObject = _destroyObject == null 
-				? gameObject 
+			GameObject destroyObject = _destroyObject == null
+				? gameObject
 				: _destroyObject.gameObject;
 
 			Destroy(destroyObject, _deathDelay);

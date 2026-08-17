@@ -32,36 +32,65 @@ namespace Assets.Game.Scripts.Core.Configs
 		[SerializeField] private SerializedDictionary<JuicyType, JuicySettings> _juicyAnimationSettings;
 
 		[field: SerializeField][field: Min(1)] public int TankPrice { get; private set; } = 1000;
+
 		[field: SerializeField][field: Min(1)] public int DroneCount { get; private set; } = 10;
+
 		[field: SerializeField][field: Min(1)] public int TanksForLevelUp { get; private set; } = 17;
+
 		[field: SerializeField][field: Min(0.1f)] public float ReviveAdTime { get; private set; } = 7f;
+
 		[field: SerializeField][field: Min(0.1f)] public float MoneyPerEnemy { get; private set; } = 1000f;
+
 		[field: SerializeField][field: Min(0.1f)] public float MultiplierForLevel { get; private set; } = 0.2f;
+
 		[field: SerializeField] public Color ChargeIconColor { get; private set; }
+
 		[field: SerializeField] public Transform Glasses { get; private set; }
+
 		[field: SerializeField] public Transform Controller { get; private set; }
+
 		[field: SerializeField] public Sprite NoPaintIcon { get; private set; }
+
 		[field: SerializeField] public MergeItem MergeItem { get; private set; }
+
 		[field: SerializeField] public MergePanel MergePanel { get; private set; }
+
 		[field: SerializeField] public AudioMixer AudioMixer { get; private set; }
+
 		[field: SerializeField] public Tank[] Tanks { get; private set; }
+
 		[field: SerializeField] public Sprite[] Decals { get; private set; }
+
 		[field: SerializeField] public Texture[] Paints { get; private set; }
+
 		[field: SerializeField] public DroneOperator[] Operators { get; private set; }
+
 		[field: SerializeField] public Sprite[] SkinIcons { get; private set; }
+
 		[field: SerializeField] public Biome[] BiomeOrder { get; private set; }
+
 		[field: SerializeField] public Material[] TankMaterials { get; private set; }
+
 		[field: SerializeField] public TankConfig[] TankConfigs { get; private set; }
 
 		public ILevelConfig[] LevelConfigs => _levelConfigs;
+
 		public IReadOnlyDictionary<Icon, Sprite> Icons => _icons;
+
 		public IReadOnlyDictionary<Biome, Color> FogColors => _fogColors;
+
 		public IReadOnlyDictionary<Biome, Material> Skyboxes => _skyboxes;
+
 		public IReadOnlyDictionary<Biome, Sprite> BiomeIcons => _biomeIcons;
+
 		public IReadOnlyDictionary<Biome, Material[]> EnemyMaterials => _enemyMaterials;
+
 		public IReadOnlyDictionary<Biome, Transform> MenuEnvironment => _menuEnvironment;
+
 		public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => _levelStatusIcons;
+
 		public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => _levelParameterIcons;
+
 		public IReadOnlyDictionary<JuicyType, JuicySettings> Settings => _juicyAnimationSettings;
 
 #if UNITY_EDITOR

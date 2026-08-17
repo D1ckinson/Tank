@@ -20,6 +20,7 @@ namespace Assets.Game.Scripts.MergeLogic
 		private bool _isDragging;
 
 		public event Action OnDragStart;
+
 		public event Action OnDragEnd;
 
 #if UNITY_EDITOR

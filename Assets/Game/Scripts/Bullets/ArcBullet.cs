@@ -47,10 +47,12 @@ namespace Assets.Game.Scripts.Bullets
 
 		private void Strike()
 		{
-			Collider[] colliders = Physics.OverlapSphere(transform.position, DamageRadius);
+			int count = Physics.OverlapSphereNonAlloc(transform.position, DamageRadius, Colliders);
 
-			foreach (Collider collider in colliders)
+			for (int i = 0; i < count; i++)
 			{
+				Collider collider = Colliders[i];
+
 				if (collider.TryGetComponent(out IDamageable damageable))
 				{
 					damageable.TakeDamage(Damage, transform.position);

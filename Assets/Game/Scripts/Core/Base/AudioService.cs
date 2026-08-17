@@ -6,8 +6,8 @@ namespace Assets.Game.Scripts.Core.Base
 {
 	public class AudioService : IAudioService
 	{
-		const float MaxAudio = 20f;
-		const float MinAudio = -80f;
+		private const float MaxAudio = 20f;
+		private const float MinAudio = -80f;
 
 		private readonly AudioMixer _audioMixer;
 

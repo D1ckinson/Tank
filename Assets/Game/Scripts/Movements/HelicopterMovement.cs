@@ -34,8 +34,7 @@ namespace Assets.Game.Scripts.Movements
 			transform.rotation = Quaternion.RotateTowards(
 				transform.rotation,
 				targetRotation,
-				_rotationSpeed * Time.deltaTime
-			);
+				_rotationSpeed * Time.deltaTime);
 		}
 
 		protected override void OnStoppedAtNode()

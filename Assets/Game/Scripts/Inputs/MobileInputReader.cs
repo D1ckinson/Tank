@@ -9,8 +9,6 @@ namespace Assets.Game.Scripts.Inputs
 	{
 		private readonly InputMap _inputMap;
 
-		public event Action<Vector2> Move;
-
 		public MobileInputReader(InputMap inputMap)
 		{
 			_inputMap = inputMap.ThrowIfNull();
@@ -18,6 +16,8 @@ namespace Assets.Game.Scripts.Inputs
 			_inputMap.Player.Delta.performed += OnDeltaPerformed;
 			_inputMap.Player.Delta.canceled += OnDeltaPerformed;
 		}
+
+		public event Action<Vector2> Move;
 
 		public void Enable()
 		{

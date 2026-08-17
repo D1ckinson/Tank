@@ -6,15 +6,15 @@ namespace Assets.Game.Scripts.Enemies
 {
 	public class Submarine : Enemy
 	{
+		private readonly List<Shooter> _aliveShooters = new();
+
 		[SerializeField] private SplineMovement _movement;
 		[SerializeField] private Shooter[] _shooters;
 
-		private readonly List<Shooter> _aliveShooters = new();
-
 		private int _currentShooterIndex;
-		private bool _isAttacking;
-		private bool _tankFired;
 		private bool _isDead;
+		private bool _tankFired;
+		private bool _isAttacking;
 
 		private void Awake()
 		{

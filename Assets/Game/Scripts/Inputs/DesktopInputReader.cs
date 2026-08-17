@@ -12,8 +12,6 @@ namespace Assets.Game.Scripts.Inputs
 		private bool _isClicked;
 		private Vector2 _cursorPosition;
 
-		public event Action<Vector2> Move;
-
 		public DesktopInputReader(InputMap inputMap)
 		{
 			_inputMap = inputMap.ThrowIfNull();
@@ -22,6 +20,8 @@ namespace Assets.Game.Scripts.Inputs
 			_inputMap.Player.Click.canceled += OnClickCanceled;
 			_inputMap.Player.Delta.performed += OnDeltaPerformed;
 		}
+
+		public event Action<Vector2> Move;
 
 		public void Enable()
 		{

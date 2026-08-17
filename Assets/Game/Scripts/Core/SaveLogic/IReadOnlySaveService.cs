@@ -2,17 +2,28 @@
 {
 	public interface IReadOnlySaveService
 	{
-		int BoughtTanksCount { get; }
-		int DecalIndex { get; }
-		bool[] DecalLocks { get; }
-		int GameLevel { get; }
-		int MaxTankLevel { get; }
-		int[] MergeGridLevels { get; }
 		int Money { get; }
-		int PaintIndex { get; }
-		bool[] PaintLocks { get; }
+
 		int SkinIndex { get; }
-		bool[] SkinLocks { get; }
+
+		int GameLevel { get; }
+
 		int TankLevel { get; }
+
+		int DecalIndex { get; }
+
+		int PaintIndex { get; }
+
+		int MaxTankLevel { get; }
+
+		int BoughtTanksCount { get; }
+
+		bool[] SkinLocks { get; }
+
+		bool[] PaintLocks { get; }
+
+		bool[] DecalLocks { get; }
+
+		int[] MergeGridLevels { get; }
 	}
 }

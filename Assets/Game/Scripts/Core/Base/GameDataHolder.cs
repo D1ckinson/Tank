@@ -47,35 +47,6 @@ namespace Assets.Game.Scripts.Core.Base
 
 			private readonly Dictionary<Biome, ILevelConfig[]> _biomeLevels;
 
-			public int Money => SaveService.Money;
-			public int SpawnLevel => GetSpawnLevel();
-			public int GameLevel => SaveService.GameLevel;
-			public int TankPrice => GameConfig.TankPrice * (SpawnLevel + 1);
-			public int CurrentLevelIndexInBiome => GetCurrentLevelIndexInBiome();
-			private int TanksForFirstLevel => 4;
-			//private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
-			public float MoneyPerEnemy => GameConfig.MoneyPerEnemy;
-			public float MultiplierForLevel => GameConfig.MultiplierForLevel;
-			public float LevelProgressNormalized => GetLevelProgressNormalized();
-			public Color ChargeIconColor => GameConfig.ChargeIconColor;
-			public IUiConfig UiConfig { get; private set; }
-			public Biome NextBiome => GetNextBiome();
-			public Biome CurrentBiome => GetCurrentBiome();
-			public ILevelConfig CurrentLevelConfigs => CurrentBiomeConfigs[CurrentLevelIndexInBiome];
-			public Material[] EnemyMaterials => GameConfig.EnemyMaterials[CurrentBiome].ToArray();
-			public ILevelConfig[] CurrentBiomeConfigs => _biomeLevels[GetCurrentBiome()];
-			public IReadOnlyDictionary<Icon, Sprite> Icons => GameConfig.Icons;
-			public IReadOnlyDictionary<Biome, Sprite> BiomeIcons => GameConfig.BiomeIcons;
-			public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => GameConfig.LevelStatusIcons;
-			public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => GameConfig.LevelParameterIcons;
-
-			IReadOnlySaveService ICustomizationServiceData.SaveService => SaveService;
-			IGameConfig ICustomizationServiceData.GameConfig => GameConfig;
-			IUiService IUiBinderData.UiService => UiService;
-			ISaveService IUiBinderData.SaveService => SaveService;
-			IInputReader IUiBinderData.InputReader => InputReader;
-			IAudioService IUiBinderData.AudioService => AudioService;
-
 			public GameData(IGameConfig gameConfig, IUiConfig uiConfig)
 			{
 				GameConfig = gameConfig.ThrowIfNull();
@@ -97,6 +68,58 @@ namespace Assets.Game.Scripts.Core.Base
 
 				_biomeLevels = SetBiomeLevels();
 			}
+			
+			public int Money => SaveService.Money;
+			
+			public int SpawnLevel => GetSpawnLevel();
+			
+			public int GameLevel => SaveService.GameLevel;
+			
+			public int TankPrice => GameConfig.TankPrice * (SpawnLevel + 1);
+			
+			public int CurrentLevelIndexInBiome => GetCurrentLevelIndexInBiome();
+			
+			private int TanksForFirstLevel => GameConfig.TanksForLevelUp * 2;
+			
+			public float MoneyPerEnemy => GameConfig.MoneyPerEnemy;
+			
+			public float MultiplierForLevel => GameConfig.MultiplierForLevel;
+			
+			public float LevelProgressNormalized => GetLevelProgressNormalized();
+			
+			public Color ChargeIconColor => GameConfig.ChargeIconColor;
+			
+			public IUiConfig UiConfig { get; private set; }
+			
+			public Biome NextBiome => GetNextBiome();
+			
+			public Biome CurrentBiome => GetCurrentBiome();
+			
+			public ILevelConfig CurrentLevelConfigs => CurrentBiomeConfigs[CurrentLevelIndexInBiome];
+			
+			public Material[] EnemyMaterials => GameConfig.EnemyMaterials[CurrentBiome].ToArray();
+			
+			public ILevelConfig[] CurrentBiomeConfigs => _biomeLevels[GetCurrentBiome()];
+			
+			public IReadOnlyDictionary<Icon, Sprite> Icons => GameConfig.Icons;
+			
+			public IReadOnlyDictionary<Biome, Sprite> BiomeIcons => GameConfig.BiomeIcons;
+			
+			public IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons => GameConfig.LevelStatusIcons;
+			
+			public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => GameConfig.LevelParameterIcons;
+
+			IReadOnlySaveService ICustomizationServiceData.SaveService => SaveService;
+			
+			IGameConfig ICustomizationServiceData.GameConfig => GameConfig;
+			
+			IUiService IUiBinderData.UiService => UiService;
+			
+			ISaveService IUiBinderData.SaveService => SaveService;
+			
+			IInputReader IUiBinderData.InputReader => InputReader;
+			
+			IAudioService IUiBinderData.AudioService => AudioService;
 
 			public int GetTankLevelByIndex(int index)
 			{
@@ -120,8 +143,7 @@ namespace Assets.Game.Scripts.Core.Base
 			private int GetSpawnLevel()
 			{
 				int boughtCount = SaveService.BoughtTanksCount;
-				//int tanksForNextLevels = GameConfig.TanksForLevelUp;
-				int tanksForNextLevels = 2;
+				int tanksForNextLevels = GameConfig.TanksForLevelUp;
 
 				if (boughtCount < TanksForFirstLevel)
 				{

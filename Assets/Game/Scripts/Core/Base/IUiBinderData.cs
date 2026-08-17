@@ -8,8 +8,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 	public interface IUiBinderData
 	{
 		IUiService UiService { get; }
+
 		ISaveService SaveService { get; }
+
 		IInputReader InputReader { get; }
+
 		IAudioService AudioService { get; }
 	}
 }

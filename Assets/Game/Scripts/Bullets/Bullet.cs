@@ -6,19 +6,23 @@ namespace Assets.Game.Scripts.Bullets
 {
 	public abstract class Bullet : MonoBehaviour
 	{
+		[SerializeField][Min(0.1f)] private float _lifeTime = 3f;
+		[SerializeField][Min(1)] private int _hitCount = 10;
 		[SerializeField] private LayerMask _bulletLayer;
 		[SerializeField] private Transform _model;
 		[SerializeField] private ParticleSystem _effect;
-		[SerializeField][Min(2f)] private float _lifeTime = 3f;
 
 		private Coroutine _waitEffectRoutine;
 		private Coroutine _disableRoutine;
 
 		[field: SerializeField][field: Min(0.1f)] public float FlySpeed { get; private set; } = 5f;
+
 		[field: SerializeField][field: Min(0.1f)] public float Damage { get; private set; } = 10f;
+
 		[field: SerializeField][field: Min(0.1f)] public float DamageRadius { get; private set; } = 5f;
 
 		public LayerMask MaskToHit { get; private set; }
+		public Collider[] Colliders { get; private set; }
 
 #if UNITY_EDITOR
 		private void OnDrawGizmos()
@@ -30,6 +34,7 @@ namespace Assets.Game.Scripts.Bullets
 		private void Awake()
 		{
 			MaskToHit = ~_bulletLayer;
+			Colliders = new Collider[_hitCount];
 			OnAwake();
 		}
 

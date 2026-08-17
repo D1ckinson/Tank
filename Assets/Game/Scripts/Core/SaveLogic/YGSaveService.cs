@@ -16,16 +16,27 @@ namespace Assets.Game.Scripts.Core.SaveLogic
 		}
 
 		public int Money => _saves.Money;
+
 		public int GameLevel => _saves.GameLevel;
+
 		public int TankLevel => _saves.TankLevel;
+
 		public int SkinIndex => _saves.SkinIndex;
+
 		public int PaintIndex => _saves.PaintIndex;
+
 		public int DecalIndex => _saves.DecalIndex;
+
 		public int MaxTankLevel => _saves.MaxTankLevel;
+
 		public int BoughtTanksCount => _saves.BoughtTanksCount;
+
 		public int[] MergeGridLevels => _saves.MergeGridLevels.ToArray();
+
 		public bool[] SkinLocks => _saves.SkinLocks.ToArray();
+
 		public bool[] DecalLocks => _saves.DecalLocks.ToArray();
+
 		public bool[] PaintLocks => _saves.PaintLocks.ToArray();
 
 		public void CompleteGameLevel()
@@ -128,24 +139,5 @@ namespace Assets.Game.Scripts.Core.SaveLogic
 
 			YG2.SaveProgress();
 		}
-	}
-}
-
-namespace YG
-{
-	public partial class SavesYG
-	{
-		public int GameLevel;
-		public int TankLevel;
-		public int SkinIndex;
-		public int MaxTankLevel;
-		public int BoughtTanksCount;
-		public int Money = 1000000;
-		public int PaintIndex = -1;
-		public int DecalIndex = -1;
-		public int[] MergeGridLevels = new int[] { -1, -1, -1, -1, -1, -1, -1, -1, -1, };
-		public bool[] SkinLocks = new bool[7];
-		public bool[] DecalLocks = new bool[15];
-		public bool[] PaintLocks = new bool[15];
 	}
 }

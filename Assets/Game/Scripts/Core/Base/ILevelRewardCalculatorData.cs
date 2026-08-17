@@ -3,7 +3,9 @@
 	public interface ILevelRewardCalculatorData
 	{
 		float MoneyPerEnemy { get; }
+
 		float MultiplierForLevel { get; }
+
 		int GameLevel { get; }
 	}
 }

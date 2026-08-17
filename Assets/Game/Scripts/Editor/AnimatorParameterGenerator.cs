@@ -29,7 +29,7 @@ namespace Assets.Game.Scripts.Editor
 
 			if (GUILayout.Button("...", GUILayout.Width(30)))
 			{
-				string folder = EditorUtility.OpenFolderPanel("Select Search Folder", _searchPath, "");
+				string folder = EditorUtility.OpenFolderPanel("Select Search Folder", _searchPath, string.Empty);
 
 				if (string.IsNullOrEmpty(folder) == false)
 				{
@@ -43,7 +43,7 @@ namespace Assets.Game.Scripts.Editor
 
 			if (GUILayout.Button("...", GUILayout.Width(30)))
 			{
-				string folder = EditorUtility.OpenFolderPanel("Select Output Folder", _outputPath, "");
+				string folder = EditorUtility.OpenFolderPanel("Select Output Folder", _outputPath, string.Empty);
 
 				if (string.IsNullOrEmpty(folder) == false)
 				{
@@ -171,7 +171,7 @@ namespace Assets.Game.Scripts.Editor
 		{
 			if (absolutePath.StartsWith(Application.dataPath))
 			{
-				return "Assets" + absolutePath.Substring(Application.dataPath.Length);
+				return "Assets" + absolutePath[Application.dataPath.Length..];
 			}
 
 			return "Assets";

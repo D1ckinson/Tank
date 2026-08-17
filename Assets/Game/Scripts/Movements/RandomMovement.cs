@@ -72,8 +72,7 @@ namespace Assets.Game.Scripts.Movements
 			_currentTarget = new Vector3(
 				_origin.x + randomOffset.x,
 				_origin.y,
-				_origin.z + randomOffset.y
-			);
+				_origin.z + randomOffset.y);
 
 			StartMoveAnimation();
 		}

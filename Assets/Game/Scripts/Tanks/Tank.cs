@@ -30,9 +30,12 @@ namespace Assets.Game.Scripts.Tanks
 		private WaitForSeconds _shootDelay;
 		private Pool<Bullet> _bulletPool;
 		private Pool<Bullet> _specialBulletPool;
+		private Pool<Bullet> _menuBulletPool;
 
 		public event Action<float> StartReload;
+
 		public event Action Fired;
+
 		public event Action Revived;
 
 		/// <summary>
@@ -43,15 +46,23 @@ namespace Assets.Game.Scripts.Tanks
 		public event Action<Vector3> DamageReceived;
 
 		[field: SerializeField][field: Min(0.1f)] public float MaxHealth { get; private set; } = 100f;
+
 		[field: SerializeField] public TankMaterialApplier MaterialApplier { get; private set; }
+
 		[field: SerializeField] public Transform DecalParent { get; private set; }
 
 		public float Health { get; private set; }
+
 		public int ChargesCount { get; private set; }
+
 		public int AmmoCount { get; private set; }
+
 		public bool IsSpecialShootReady => ChargesCount >= ShootsToCharge;
+
 		public int MaxAmmoCount => _config != null ? _config.AmmoCount : 1;
+
 		public int ShootsToCharge => _config != null ? _config.ShootsToCharge : 1;
+
 		public Transform Position => transform;
 
 		private void Awake()
@@ -92,41 +103,56 @@ namespace Assets.Game.Scripts.Tanks
 			AmmoCount = MaxAmmoCount;
 		}
 
-		public void AnimateShoot()
-		{
-			_animator.SetTrigger(AnimatorParams.Shoot);
-
-			if (_shootEffect != null)
-			{
-				_shootEffect.Play();
-			}
-		}
-
 		public void Shoot()
 		{
 			ChargesCount++;
+			AmmoCount--;
 			ExecuteShoot(_config.ShootCount, _bulletPool, _shootSound);
 		}
 
-		public void ShootStraight()
+		public void MenuShoot()
 		{
 			if (_fireTime > Time.time)
 			{
 				return;
 			}
 
-			Transform bulletPoint = _shootPoints[0];
-			Bullet bullet = _bulletPool.Get(bulletPoint);
+			if (_shootCoroutine != null)
+			{
+				StopCoroutine(_shootCoroutine);
+			}
 
-			Vector3 forwardDirection = transform.forward;
-			Vector3 targetPoint = transform.position + forwardDirection * _maxShootDistance;
+			_shootCoroutine = StartCoroutine(MenuShootSequence());
+		}
 
-			bullet.Fly(targetPoint);
+		private IEnumerator MenuShootSequence()
+		{
+			_menuBulletPool ??= new(_config.MenuBullet.Instantiate, 1);
+
+			for (int i = 0; i < _shootPoints.Length; i++)
+			{
+				Transform point = _shootPoints[i];
+				Bullet bullet = _menuBulletPool.Get(point);
+				Vector3 targetPoint = transform.position + transform.forward * _maxShootDistance;
+
+				bullet.Fly(targetPoint);
+
+				_animator.SetTrigger(AnimatorParams.Shoot);
+				_shootEffect.transform.position = point.position;
+				_shootEffect.Play();
+				_shootSound.Play();
+
+				if (i < _shootPoints.Length - 1)
+				{
+					yield return _shootDelay;
+				}
+			}
 		}
 
 		public void SpecialShoot()
 		{
 			ChargesCount = 0;
+			AmmoCount--;
 			ExecuteShoot(_config.SpecialShootCount, _specialBulletPool, _specialShootSound);
 		}
 
@@ -199,7 +225,6 @@ namespace Assets.Game.Scripts.Tanks
 
 		private IEnumerator ShootSequence(int count, Pool<Bullet> bulletsPool, AudioSource audio)
 		{
-			AmmoCount--;
 			Fired?.Invoke();
 
 			for (int i = 0; i < count; i++)

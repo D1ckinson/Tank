@@ -6,6 +6,7 @@ namespace Assets.Game.Scripts.Core.Base
 	public interface ICustomizationServiceData
 	{
 		IReadOnlySaveService SaveService { get; }
+
 		IGameConfig GameConfig { get; }
 	}
 }

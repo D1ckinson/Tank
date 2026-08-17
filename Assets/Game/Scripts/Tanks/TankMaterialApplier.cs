@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Tanks
@@ -93,12 +92,5 @@ namespace Assets.Game.Scripts.Tanks
 				}
 			}
 		}
-	}
-
-	[Serializable]
-	public class TankMaterialData
-	{
-		public Renderer Renderer;
-		public int[] MaterialIndices;
 	}
 }

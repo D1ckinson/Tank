@@ -16,6 +16,9 @@ namespace Assets.Game.Scripts.Tanks
 		public Bullet SpecialBullet { get; private set; }
 
 		[field: SerializeField]
+		public Bullet MenuBullet { get; private set; }
+
+		[field: SerializeField]
 		public Sprite Icon { get; private set; }
 
 		[field: SerializeField]

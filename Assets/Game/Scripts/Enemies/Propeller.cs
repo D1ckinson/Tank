@@ -4,8 +4,8 @@ namespace Assets.Game.Scripts.Enemies
 {
 	public class Propeller : MonoBehaviour
 	{
+		[SerializeField][Min(0.1f)] private float _rotationSpeed = 90f;
 		[SerializeField] private Vector3 _rotateDirection;
-		[SerializeField][Min(0.1f)] float _rotationSpeed = 90f;
 
 		private bool _enabled = true;
 

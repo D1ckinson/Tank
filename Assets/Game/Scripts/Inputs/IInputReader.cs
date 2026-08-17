@@ -8,6 +8,7 @@ namespace Assets.Game.Scripts.Inputs
 		event Action<Vector2> Move;
 
 		void Enable();
+
 		void Disable();
 	}
 }

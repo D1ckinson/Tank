@@ -186,10 +186,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				onComplete: () => _gameData.JuicyAnimator.Play(_tank.transform, onComplete: PlayShoot));
 		}
 
-		void PlayShoot()
+		private void PlayShoot()
 		{
-			_tank.ShootStraight();
-			_tank.AnimateShoot();
+			_tank.MenuShoot();
 		}
 
 		private void UpdateTankView(bool isAnimated = false)

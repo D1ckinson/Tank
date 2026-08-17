@@ -15,6 +15,7 @@ MonoBehaviour:
   <Tank>k__BackingField: {fileID: 8611767396056641971, guid: 64bdfd1708b53a541a21ebad7aca690e, type: 3}
   <Bullet>k__BackingField: {fileID: 6437081044197953604, guid: a60b898d5c7db1d48acccbc0a8de8164, type: 3}
   <SpecialBullet>k__BackingField: {fileID: 6437081044197953604, guid: df34c88c92f73e940b503a5255acd7e1, type: 3}
+  <MenuBullet>k__BackingField: {fileID: 6437081044197953604, guid: c80ef3ae2eb46c143a21ce3a477b42ba, type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: 87589807af4d06a46960ef975b350600, type: 3}
   <Name>k__BackingField: "\u0421RUSHER"
   <ShootCount>k__BackingField: 1

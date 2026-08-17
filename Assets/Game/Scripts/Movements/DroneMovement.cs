@@ -79,8 +79,7 @@ namespace Assets.Game.Scripts.Movements
 			Vector3 idleOffset = new(
 				Mathf.Sin(Time.time * _wobbleFrequencyX + _wobbleOffsetX) * wobbleStrength,
 				Mathf.Sin(Time.time * _wobbleFrequencyY + _wobbleOffsetX) * wobbleStrength * 0.5f,
-				Mathf.Cos(Time.time * _wobbleFrequencyZ + _wobbleOffsetZ) * wobbleStrength
-			);
+				Mathf.Cos(Time.time * _wobbleFrequencyZ + _wobbleOffsetZ) * wobbleStrength);
 
 			Vector3 idlePosition = _arrivalPosition + idleOffset;
 			transform.position = Vector3.Lerp(flyPosition, idlePosition, progress);

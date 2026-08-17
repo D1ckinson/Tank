@@ -14,7 +14,9 @@ namespace Assets.Game.Scripts.BuildingDestruction
 		public event Action<BuildingNode> OnNodeDestroyed;
 
 		public bool IsDestroyed { get; private set; } = false;
+
 		public bool IsGrounded { get; private set; } = false;
+
 		public IReadOnlyList<BuildingNode> Neighbors => _neighbors;
 
 		private void Start()
