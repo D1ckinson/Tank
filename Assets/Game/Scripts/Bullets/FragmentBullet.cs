@@ -1,5 +1,4 @@
-﻿using Assets.Game.Scripts.Core.Interfaces;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Assets.Game.Scripts.Bullets
 {
@@ -27,6 +26,8 @@ namespace Assets.Game.Scripts.Bullets
 			}
 
 			Explode();
+			_rigidbody.velocity = Vector3.zero;
+			_rigidbody.isKinematic = true;
 		}
 
 		private void OnDestroy()
@@ -51,24 +52,6 @@ namespace Assets.Game.Scripts.Bullets
 		private void EnableCollider()
 		{
 			_collider.enabled = true;
-		}
-
-		private void Explode()
-		{
-			Collider[] colliders = Physics.OverlapSphere(transform.position, DamageRadius);
-
-			foreach (Collider collider in colliders)
-			{
-				if (collider.TryGetComponent(out IDamageable damageable))
-				{
-					damageable.TakeDamage(Damage, transform.position);
-				}
-			}
-
-			ShowHitEffect();
-
-			_rigidbody.velocity = Vector3.zero;
-			_rigidbody.isKinematic = true;
 		}
 	}
 }

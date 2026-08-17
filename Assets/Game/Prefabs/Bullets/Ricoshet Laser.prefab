@@ -87,7 +87,7 @@ TrailRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6e427b0cda916f1459f7ff2969aa9db4, type: 2}
+  - {fileID: 2100000, guid: a6a4fefda2dae47419094ca4e7a85700, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -108,7 +108,7 @@ TrailRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Time: 0.3
+  m_Time: 0.7
   m_PreviewTimeScale: 1
   m_Parameters:
     serializedVersion: 3
@@ -118,7 +118,7 @@ TrailRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.8
+        value: 0.2
         inSlope: 0.059660837
         outSlope: 0.059660837
         tangentMode: 0
@@ -127,10 +127,10 @@ TrailRenderer:
         outWeight: 0.29216456
       - serializedVersion: 3
         time: 1
-        value: 0
-        inSlope: -2.2642062
+        value: 0.2
+        inSlope: -0
         outSlope: 0
-        tangentMode: 1
+        tangentMode: 5
         weightedMode: 2
         inWeight: 0.15602803
         outWeight: 0
@@ -164,11 +164,11 @@ TrailRenderer:
       atime6: 0
       atime7: 0
       m_Mode: 0
-      m_ColorSpace: -1
+      m_ColorSpace: 0
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-    numCornerVertices: 0
-    numCapVertices: 0
+    numCornerVertices: 4
+    numCapVertices: 4
     alignment: 0
     textureMode: 0
     textureScale: {x: 1, y: 1}
@@ -178,7 +178,7 @@ TrailRenderer:
   m_MaskInteraction: 0
   m_Autodestruct: 0
   m_Emitting: 1
-  m_ApplyActiveColorSpace: 1
+  m_ApplyActiveColorSpace: 0
 --- !u!114 &2624300318050273034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,12 +191,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72b00b5387a14504a8ca1253f3412eb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _lifeTime: 3
+  _hitCount: 10
   _bulletLayer:
     serializedVersion: 2
     m_Bits: 128
   _model: {fileID: 770835442300671077}
   _effect: {fileID: 437380597419282355}
-  _lifeTime: 3
   <FlySpeed>k__BackingField: 1000
   <Damage>k__BackingField: 10
   <DamageRadius>k__BackingField: 2

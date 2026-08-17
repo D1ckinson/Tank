@@ -1,21 +1,12 @@
-﻿using Assets.Game.Scripts.Core.Interfaces;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Assets.Game.Scripts.Bullets
 {
 	public class TankBullet : StraightBullet
 	{
-		protected override void OnHit(RaycastHit _)
+		protected override void HitTarget(RaycastHit _)
 		{
-			Collider[] colliders = Physics.OverlapSphere(transform.position, DamageRadius);
-
-			foreach (Collider collider in colliders)
-			{
-				if (collider.TryGetComponent(out IDamageable damageable))
-				{
-					damageable.TakeDamage(Damage, transform.position);
-				}
-			}
+			Explode();
 		}
 	}
 }

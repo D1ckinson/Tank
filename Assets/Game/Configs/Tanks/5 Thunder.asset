@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: 5 Thunder
   m_EditorClassIdentifier: 
   <Tank>k__BackingField: {fileID: 2702435650622196186, guid: 4603ef3b9d024fa4bbcb00ba278571a4, type: 3}
-  <Bullet>k__BackingField: {fileID: 6437081044197953604, guid: a60b898d5c7db1d48acccbc0a8de8164, type: 3}
-  <SpecialBullet>k__BackingField: {fileID: 6437081044197953604, guid: df34c88c92f73e940b503a5255acd7e1, type: 3}
+  <Bullet>k__BackingField: {fileID: 6437081044197953604, guid: 0694e2fab23a28b4ba27521a119a1f80, type: 3}
+  <SpecialBullet>k__BackingField: {fileID: 6437081044197953604, guid: 0694e2fab23a28b4ba27521a119a1f80, type: 3}
   <MenuBullet>k__BackingField: {fileID: 6437081044197953604, guid: fa0528aa1988ff441a161eece020b0c2, type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: 2e209fc4fea16a64b82b4e165d819d57, type: 3}
   <Name>k__BackingField: THUNDER

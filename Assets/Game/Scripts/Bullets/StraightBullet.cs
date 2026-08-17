@@ -25,7 +25,7 @@ namespace Assets.Game.Scripts.Bullets
 			transform.position = hit.point;
 			_direction = Vector3.zero;
 
-			OnHit(hit);
+			HitTarget(hit);
 			ShowHitEffect();
 		}
 
@@ -35,6 +35,6 @@ namespace Assets.Game.Scripts.Bullets
 			transform.rotation = Quaternion.LookRotation(_direction);
 		}
 
-		protected abstract void OnHit(RaycastHit hit);
+		protected abstract void HitTarget(RaycastHit hit);
 	}
 }

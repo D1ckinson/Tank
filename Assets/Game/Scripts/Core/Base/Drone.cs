@@ -11,10 +11,12 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		[SerializeField][Min(0.1f)] private float _damage = 50f;
 		[SerializeField][Min(0.1f)] private float _damageRadius = 5f;
 		[SerializeField][Min(0.1f)] private float _lifeTime = 4f;
+		[SerializeField][Min(1)] private int _hitCount = 10;
 		[SerializeField] private TransformLeaner _leaner;
 
 		private Vector3 _defaultPosition;
 		private Camera _camera;
+		private Collider[] _colliders;
 		private float _deathTimer;
 
 		public event Action Exploded;
@@ -29,6 +31,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			Gizmos.DrawWireSphere(transform.position, _damageRadius);
 		}
 #endif
+
+		private void Awake()
+		{
+			_colliders = new Collider[_hitCount];
+		}
 
 		private void Start()
 		{
@@ -77,11 +84,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void Explode()
 		{
-			Collider[] colliders = Physics.OverlapSphere(transform.position, _damageRadius);
+			int count = Physics.OverlapSphereNonAlloc(transform.position, _damageRadius, _colliders);
 
-			foreach (Collider collider in colliders)
+			for (int i = 0; i < count; i++)
 			{
-				if (collider.TryGetComponent(out IDamageable damageable))
+				if (_colliders[i].TryGetComponent(out IDamageable damageable))
 				{
 					damageable.TakeDamage(_damage, transform.position);
 				}

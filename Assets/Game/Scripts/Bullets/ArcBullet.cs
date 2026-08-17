@@ -1,5 +1,4 @@
-﻿using Assets.Game.Scripts.Core.Interfaces;
-using DG.Tweening;
+﻿using DG.Tweening;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Bullets
@@ -31,7 +30,7 @@ namespace Assets.Game.Scripts.Bullets
 			_flyTween = transform.DOJump(to, _arcHeight, 1, duration)
 				.SetEase(_flyEase)
 				.OnUpdate(RotateTowardsTarget)
-				.OnComplete(Strike);
+				.OnComplete(() => Explode());
 		}
 
 		private void RotateTowardsTarget()
@@ -43,23 +42,6 @@ namespace Assets.Game.Scripts.Bullets
 				Quaternion targetRotation = Quaternion.LookRotation(direction);
 				transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 15f * Time.deltaTime);
 			}
-		}
-
-		private void Strike()
-		{
-			int count = Physics.OverlapSphereNonAlloc(transform.position, DamageRadius, Colliders);
-
-			for (int i = 0; i < count; i++)
-			{
-				Collider collider = Colliders[i];
-
-				if (collider.TryGetComponent(out IDamageable damageable))
-				{
-					damageable.TakeDamage(Damage, transform.position);
-				}
-			}
-
-			ShowHitEffect();
 		}
 	}
 }

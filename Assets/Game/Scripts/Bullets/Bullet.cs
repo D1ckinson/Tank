@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -68,6 +69,26 @@ namespace Assets.Game.Scripts.Bullets
 
 		protected virtual void OnAwake()
 		{
+		}
+
+		protected void Explode(bool isEffectShow = true)
+		{
+			int count = Physics.OverlapSphereNonAlloc(transform.position, DamageRadius, Colliders);
+
+			for (int i = 0; i < count; i++)
+			{
+				Collider collider = Colliders[i];
+
+				if (collider.TryGetComponent(out IDamageable damageable))
+				{
+					damageable.TakeDamage(Damage, transform.position);
+				}
+			}
+
+			if (isEffectShow)
+			{
+				ShowHitEffect();
+			}
 		}
 
 		private IEnumerator WaitEffectEnd()

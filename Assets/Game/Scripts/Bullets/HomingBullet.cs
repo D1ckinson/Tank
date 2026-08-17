@@ -1,13 +1,13 @@
-﻿using Assets.Game.Scripts.Core.Interfaces;
-using Assets.Game.Scripts.Enemies;
+﻿using Assets.Game.Scripts.Enemies;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Bullets
 {
 	public class HomingBullet : Bullet
 	{
-		[Header("Homing Settings")]
 		[SerializeField][Min(0.1f)] private float _homingSpeed = 5f;
+		[SerializeField][Min(0.1f)] private float _brakingSensitivity = 2f;
+		[SerializeField][Range(0.1f, 0.9f)] private float _minSpeedPercent = 0.3f;
 
 		private Vector3 _direction;
 		private Transform _target;
@@ -19,20 +19,30 @@ namespace Assets.Game.Scripts.Bullets
 				return;
 			}
 
+			float speed = FlySpeed;
+
 			if (_target != null)
 			{
-				Vector3 targetDirection = (_target.position - transform.position).normalized;
+				Vector3 toTarget = _target.position - transform.position;
+				Vector3 targetDirection = toTarget.normalized;
+
+				float dot = Vector3.Dot(_direction, targetDirection);
+
+				float angleDeviation = Mathf.Clamp01((1f - dot) / 2f);
+				float brakingFactor = Mathf.Pow(angleDeviation, _brakingSensitivity);
+
+				speed = Mathf.Lerp(FlySpeed, FlySpeed * _minSpeedPercent, brakingFactor);
+
 				_direction = Vector3.Lerp(_direction, targetDirection, _homingSpeed * Time.deltaTime).normalized;
 				transform.rotation = Quaternion.LookRotation(_direction);
 			}
 
-			float distance = FlySpeed * Time.deltaTime;
+			float distance = speed * Time.deltaTime;
 
 			if (Physics.Raycast(transform.position, _direction, out RaycastHit hit, distance, MaskToHit))
 			{
 				transform.position = hit.point;
-				OnHit();
-				ShowHitEffect();
+				Explode();
 				_direction = Vector3.zero;
 
 				return;
@@ -57,19 +67,6 @@ namespace Assets.Game.Scripts.Bullets
 			transform.rotation = Quaternion.LookRotation(_direction);
 
 			_target = null;
-		}
-
-		private void OnHit()
-		{
-			Collider[] colliders = Physics.OverlapSphere(transform.position, DamageRadius);
-
-			foreach (Collider collider in colliders)
-			{
-				if (collider.TryGetComponent(out IDamageable damageable))
-				{
-					damageable.TakeDamage(Damage, transform.position);
-				}
-			}
 		}
 	}
 }

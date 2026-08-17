@@ -5,9 +5,12 @@ namespace Assets.Game.Scripts.Enemies
 {
 	public class Barrel : MonoBehaviour
 	{
+		[SerializeField][Min(0.1f)] private float _damage = 10f;
+		[SerializeField][Min(0.1f)] private float _damageRadius = 5f;
+		[SerializeField][Min(1)] private int _hitCount = 10;
 		[SerializeField] private Health _health;
-		[SerializeField] private float _damage = 10f;
-		[SerializeField] private float _damageRadius = 5f;
+
+		private Collider[] _colliders;
 
 #if UNITY_EDITOR
 		private void OnDrawGizmos()
@@ -15,6 +18,11 @@ namespace Assets.Game.Scripts.Enemies
 			Gizmos.DrawWireSphere(transform.position, _damageRadius);
 		}
 #endif
+
+		private void Awake()
+		{
+			_colliders = new Collider[_hitCount];
+		}
 
 		private void Start()
 		{
@@ -31,10 +39,12 @@ namespace Assets.Game.Scripts.Enemies
 
 		private void Explode(Health _)
 		{
-			Collider[] colliders = Physics.OverlapSphere(transform.position, _damageRadius);
+			int count = Physics.OverlapSphereNonAlloc(transform.position, _damageRadius, _colliders);
 
-			foreach (Collider collider in colliders)
+			for (int i = 0; i < count; i++)
 			{
+				Collider collider = _colliders[i];
+
 				if (collider.gameObject == gameObject)
 				{
 					return;

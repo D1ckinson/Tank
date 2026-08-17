@@ -5,7 +5,7 @@ namespace Assets.Game.Scripts.Bullets
 {
 	public class SoldierBullet : StraightBullet
 	{
-		protected override void OnHit(RaycastHit hit)
+		protected override void HitTarget(RaycastHit hit)
 		{
 			if (hit.collider.gameObject.TryGetComponent(out IDamageable damageable))
 			{

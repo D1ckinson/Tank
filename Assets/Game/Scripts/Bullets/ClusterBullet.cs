@@ -1,5 +1,4 @@
-﻿using Assets.Game.Scripts.Core.Interfaces;
-using Assets.Scripts.Tools.Base;
+﻿using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Bullets
@@ -19,28 +18,15 @@ namespace Assets.Game.Scripts.Bullets
 			_fragmentPool?.Dispose();
 		}
 
-		protected override void OnHit(RaycastHit hit)
+		protected override void HitTarget(RaycastHit hit)
 		{
-			DealDamage();
+			Explode();
 			SpawnFragments(hit.point);
 		}
 
 		protected override void OnAwake()
 		{
 			_fragmentPool = new(_fragmentBullet.Instantiate);
-		}
-
-		private void DealDamage()
-		{
-			Collider[] colliders = Physics.OverlapSphere(transform.position, DamageRadius);
-
-			foreach (Collider collider in colliders)
-			{
-				if (collider.TryGetComponent(out IDamageable damageable))
-				{
-					damageable.TakeDamage(Damage, transform.position);
-				}
-			}
 		}
 
 		private void SpawnFragments(Vector3 hitPoint)
