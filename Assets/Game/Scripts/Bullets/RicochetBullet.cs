@@ -5,6 +5,7 @@ namespace Assets.Game.Scripts.Bullets
 	public class RicochetBullet : Bullet
 	{
 		[SerializeField][Min(1)] private int _maxRicochets = 3;
+		[SerializeField][Min(0.1f)] private float _startOffset = 2f;
 		[SerializeField][Min(0.1f)] private float _searchRadius = 10f;
 		[SerializeField][Min(0.1f)] private float _arriveDistance = 0.3f;
 
@@ -27,7 +28,12 @@ namespace Assets.Game.Scripts.Bullets
 				transform.rotation = Quaternion.LookRotation(_direction);
 			}
 
-			transform.position = Vector3.MoveTowards(transform.position, _targetPosition, FlySpeed * Time.deltaTime);
+			Vector3 position = Vector3.MoveTowards(
+				transform.position,
+				_targetPosition,
+				FlySpeed * Time.deltaTime);
+
+			transform.position = position;
 
 			if (Vector3.Distance(transform.position, _targetPosition) <= _arriveDistance)
 			{
@@ -61,7 +67,13 @@ namespace Assets.Game.Scripts.Bullets
 			Vector3 randomDirection = Random.insideUnitSphere.normalized;
 			randomDirection.y = 0;
 
-			if (Physics.Raycast(transform.position + randomDirection * 2f, randomDirection, out RaycastHit randomHit, _searchRadius))
+			bool isHit = Physics.Raycast(
+				transform.position + randomDirection * _startOffset,
+				randomDirection,
+				out RaycastHit randomHit,
+				_searchRadius);
+
+			if (isHit)
 			{
 				_target = null;
 				_targetPosition = randomHit.point;

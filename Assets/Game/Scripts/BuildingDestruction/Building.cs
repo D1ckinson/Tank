@@ -43,7 +43,6 @@ namespace Assets.Game.Scripts.BuildingDestruction
 				if (filter.TryGetComponent<BuildingFoundation>(out _))
 				{
 					foundationCollider = meshCollider;
-					Debug.Log($"✅ Найден фундамент: {filter.gameObject.name}");
 				}
 				else
 				{
@@ -82,12 +81,14 @@ namespace Assets.Game.Scripts.BuildingDestruction
 
 				if (foundationCollider != null)
 				{
-					bool isGrounded = AreCollidersTouching(currentCollider, foundationCollider, _contactThreshold);
+					bool isGrounded = AreCollidersTouching(
+						currentCollider,
+						foundationCollider,
+						_contactThreshold);
 
 					if (isGrounded)
 					{
 						currentNode.SetGrounded(true);
-						Debug.Log($"✅ {currentNode.name} заземлен!");
 					}
 				}
 
@@ -96,7 +97,9 @@ namespace Assets.Game.Scripts.BuildingDestruction
 					BuildingNode otherNode = nodesToBake[j];
 
 					if (otherNode == null
-						|| colliderMap.TryGetValue(otherNode.gameObject, out Collider neighborCollider) == false)
+						|| colliderMap.TryGetValue(
+							otherNode.gameObject,
+							out Collider neighborCollider) == false)
 					{
 						continue;
 					}
@@ -110,7 +113,6 @@ namespace Assets.Game.Scripts.BuildingDestruction
 			}
 
 			int groundedCount = nodesToBake.Count(node => node != null && node.IsGrounded);
-			Debug.Log($"[Building] Граф построен! Нод: {nodesToBake.Count}, заземлено: {groundedCount}");
 
 			CheckOrphans(nodesToBake);
 		}
@@ -131,8 +133,6 @@ namespace Assets.Game.Scripts.BuildingDestruction
 					DestroyImmediate(node);
 				}
 			}
-
-			Debug.Log($"Удалено {nodes.Length} компонентов BuildingNode");
 		}
 
 		[ContextMenu("Удалить физику (Colliders + Rigidbodies)")]
@@ -176,8 +176,6 @@ namespace Assets.Game.Scripts.BuildingDestruction
 					removedCount++;
 				}
 			}
-
-			Debug.Log($"Удалено {removedCount} компонентов физики");
 		}
 
 		private bool AreCollidersTouching(Collider colliderA, Collider colliderB, float threshold)
@@ -217,7 +215,9 @@ namespace Assets.Game.Scripts.BuildingDestruction
 
 			if (orphanCount > 0)
 			{
-				Debug.LogWarning($"Найдено {orphanCount} сирот! Попробуйте увеличить contactThreshold (сейчас {_contactThreshold})");
+				Debug.LogWarning(
+					$"Найдено {orphanCount} сирот!" +
+					$" Попробуйте увеличить contactThreshold (сейчас {_contactThreshold})");
 			}
 		}
 	}
