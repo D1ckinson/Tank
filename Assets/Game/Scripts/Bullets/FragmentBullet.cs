@@ -9,8 +9,6 @@ namespace Assets.Game.Scripts.Bullets
 		[SerializeField] private Rigidbody _rigidbody;
 		[SerializeField] private Collider _collider;
 
-		private bool _hasExploded;
-
 #if UNITY_EDITOR
 		private void OnValidate()
 		{
@@ -23,7 +21,7 @@ namespace Assets.Game.Scripts.Bullets
 
 		private void OnCollisionEnter(Collision collision)
 		{
-			if (_hasExploded || collision.collider.isTrigger)
+			if (collision.collider.isTrigger)
 			{
 				return;
 			}
@@ -57,13 +55,6 @@ namespace Assets.Game.Scripts.Bullets
 
 		private void Explode()
 		{
-			if (_hasExploded)
-			{
-				return;
-			}
-
-			_hasExploded = true;
-
 			Collider[] colliders = Physics.OverlapSphere(transform.position, DamageRadius);
 
 			foreach (Collider collider in colliders)

@@ -14,6 +14,7 @@ namespace Assets.Game.Scripts.Bullets
 
 		private Coroutine _waitEffectRoutine;
 		private Coroutine _disableRoutine;
+		private WaitForSeconds _wait;
 
 		[field: SerializeField][field: Min(0.1f)] public float FlySpeed { get; private set; } = 5f;
 
@@ -35,6 +36,8 @@ namespace Assets.Game.Scripts.Bullets
 		{
 			MaskToHit = ~_bulletLayer;
 			Colliders = new Collider[_hitCount];
+			_wait = new(_lifeTime);
+
 			OnAwake();
 		}
 
@@ -80,7 +83,7 @@ namespace Assets.Game.Scripts.Bullets
 
 		private IEnumerator DisableRoutine()
 		{
-			yield return new WaitForSeconds(_lifeTime);
+			yield return _wait;
 
 			this.Disable();
 			_model.Enable();

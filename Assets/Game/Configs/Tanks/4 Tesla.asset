@@ -15,6 +15,7 @@ MonoBehaviour:
   <Tank>k__BackingField: {fileID: 6704292750211879176, guid: af0b5f84d14d0a041b3bfb760a1d4af3, type: 3}
   <Bullet>k__BackingField: {fileID: 6437081044197953604, guid: 94b397963316da742bc6f96213a033ff, type: 3}
   <SpecialBullet>k__BackingField: {fileID: 2775003116846399329, guid: 7612b23e7f833e341997f1f67f8698d7, type: 3}
+  <MenuBullet>k__BackingField: {fileID: 5289141574498289894, guid: b0aa26198af416a4781046dd80d4e291, type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: 9c4cc700996dfe540942fb7d27b81b89, type: 3}
   <Name>k__BackingField: TESLA
   <ShootCount>k__BackingField: 1

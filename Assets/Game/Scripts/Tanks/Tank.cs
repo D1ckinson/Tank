@@ -10,8 +10,7 @@ namespace Assets.Game.Scripts.Tanks
 {
 	public class Tank : MonoBehaviour, IDamageable, IPlayer
 	{
-		private const float ShootDelay = 0.2f;
-
+		[SerializeField][Min(0.1f)] private float _shootDelay = 0.2f;
 		[SerializeField][Min(0.1f)] private float _maxShootDistance = 500f;
 		[SerializeField] private LayerMask _bulletLayer;
 		[SerializeField] private Animator _animator;
@@ -27,7 +26,7 @@ namespace Assets.Game.Scripts.Tanks
 		private Camera _camera;
 		private TankConfig _config;
 		private Coroutine _shootCoroutine;
-		private WaitForSeconds _shootDelay;
+		private WaitForSeconds _shootWait;
 		private Pool<Bullet> _bulletPool;
 		private Pool<Bullet> _specialBulletPool;
 		private Pool<Bullet> _menuBulletPool;
@@ -70,7 +69,7 @@ namespace Assets.Game.Scripts.Tanks
 			Health = MaxHealth;
 			SetDecal();
 
-			_shootDelay = new(ShootDelay);
+			_shootWait = new(_shootDelay);
 			_maskToHit = ~_bulletLayer;
 		}
 
@@ -129,9 +128,9 @@ namespace Assets.Game.Scripts.Tanks
 		{
 			_menuBulletPool ??= new(_config.MenuBullet.Instantiate, 1);
 
-			for (int i = 0; i < _shootPoints.Length; i++)
+			for (int i = 0; i < _config.SpecialShootCount; i++)
 			{
-				Transform point = _shootPoints[i];
+				Transform point = _shootPoints.GetCyclic(i);
 				Bullet bullet = _menuBulletPool.Get(point);
 				Vector3 targetPoint = transform.position + transform.forward * _maxShootDistance;
 
@@ -142,10 +141,7 @@ namespace Assets.Game.Scripts.Tanks
 				_shootEffect.Play();
 				_shootSound.Play();
 
-				if (i < _shootPoints.Length - 1)
-				{
-					yield return _shootDelay;
-				}
+				yield return _shootWait;
 			}
 		}
 
@@ -237,7 +233,7 @@ namespace Assets.Game.Scripts.Tanks
 
 				if (i < count - 1)
 				{
-					yield return _shootDelay;
+					yield return _shootWait;
 				}
 			}
 
