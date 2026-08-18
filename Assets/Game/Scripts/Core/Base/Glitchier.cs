@@ -15,10 +15,15 @@ namespace Assets.Game.Scripts.Core.Base
 		[SerializeField][Range(0.1f, 1f)] private float _maxHorizontalShake = 0.2f;
 
 		[SerializeField] private Transform _postProcessing;
-		[SerializeField] private AnalogGlitch _analogGlitch;
 
+		private AnalogGlitch _analogGlitch;
 		private Transform _drone;
 		private Transform _controlPoint;
+
+		private void Start()
+		{
+			_analogGlitch = Camera.main.gameObject.AddComponent<AnalogGlitch>();
+		}
 
 		private void OnEnable()
 		{
@@ -53,6 +58,11 @@ namespace Assets.Game.Scripts.Core.Base
 
 		private void ApplyGlitch(float value)
 		{
+			if (_analogGlitch == null)
+			{
+				return;
+			}
+
 			_analogGlitch.scanLineJitter = value * _maxScanLineJitter;
 			_analogGlitch.colorDrift = value * _maxColorDrift;
 			_analogGlitch.horizontalShake = value * _maxHorizontalShake;

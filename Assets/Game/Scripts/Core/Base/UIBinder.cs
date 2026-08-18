@@ -1,5 +1,4 @@
 ﻿using System;
-using Assets.Game.Scripts.Generated;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
@@ -10,20 +9,22 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 	public class UIBinder
 	{
 		private IUiBinderData _data;
-		private SceneName _scene;
+		private Action _reloadAction;
 		private Action _reviveAction;
+		private Action _setMenuState;
 
-		public void Init(IUiBinderData data)
+		public void Init(IUiBinderData data, Action setMenuState)
 		{
 			_data = data.ThrowIfNull();
+			_setMenuState = setMenuState.ThrowIfNull();
 		}
 
-		public void Bind(SceneName scene, Action reviveAction)
+		public void Bind(Action reloadAction, Action reviveAction)
 		{
 			UiElementFactory elementFactory = _data.UiElementFactory;
 
 			_reviveAction = reviveAction.ThrowIfNull();
-			_scene = scene;
+			_reloadAction = reloadAction;
 
 			MenuWindow menuWindow = elementFactory.Get<MenuWindow>();
 
@@ -172,13 +173,13 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private void RestartLevel()
 		{
 			Time.timeScale = 1f;
-			_scene.Load();
+			_reloadAction?.Invoke();
 		}
 
 		private void LoadMenu()
 		{
 			YG2.InterstitialAdvShow();
-			SceneName.Menu.Load();
+			_setMenuState?.Invoke();
 		}
 
 		private void Reward()

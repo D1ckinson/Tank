@@ -130,12 +130,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64948457e89ef3a498c8e9bb8e59d080, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _lifeTime: 0.1
+  _hitCount: 20
   _bulletLayer:
     serializedVersion: 2
     m_Bits: 4294967295
   _model: {fileID: 770835442300671077}
   _effect: {fileID: 146329262093619325}
-  _lifeTime: 0.1
   <FlySpeed>k__BackingField: 150
   <Damage>k__BackingField: 10
   <DamageRadius>k__BackingField: 2

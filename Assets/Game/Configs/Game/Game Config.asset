@@ -118,6 +118,7 @@ MonoBehaviour:
   <TanksForLevelUp>k__BackingField: 18
   <ReviveAdTime>k__BackingField: 7
   <MoneyPerEnemy>k__BackingField: 1000
+  <DroneSensitivity>k__BackingField: 0.3
   <MultiplierForLevel>k__BackingField: 0.2
   <ChargeIconColor>k__BackingField: {r: 0.25882354, g: 0.5803922, b: 1, a: 1}
   <Glasses>k__BackingField: {fileID: 1673735542878098694, guid: da5576ed9e6e50947a4af5b78d614ce5, type: 3}
@@ -126,6 +127,11 @@ MonoBehaviour:
   <MergeItem>k__BackingField: {fileID: 6070556825159037575, guid: c4c4598410520954ea0e5cdddb7ca094, type: 3}
   <MergePanel>k__BackingField: {fileID: 1304101394511491795, guid: 31320687e6ef73e4689792225f1899d9, type: 3}
   <AudioMixer>k__BackingField: {fileID: 24100000, guid: 27a7e8258ea045b408a494045b2e87b4, type: 2}
+  <ZoomInSound>k__BackingField: {fileID: 3730227577386747905, guid: 0c15606c74d549740ad180faf23ef874, type: 3}
+  <ZoomOutSound>k__BackingField: {fileID: 4256483652928656612, guid: d2ff2f4c86aede546938fba308f6a252, type: 3}
+  <CustomizationView>k__BackingField: {fileID: 987417642426477285, guid: 504df33c5da7df64ab673abdd45257fd, type: 3}
+  <Drone>k__BackingField: {fileID: 3749900990928219931, guid: d365b5b13c09a0a46be1b9251e81ca63, type: 3}
+  <Glitchier>k__BackingField: {fileID: 8264703729053163048, guid: 73bca2a72747503459f9b087162d2ed1, type: 3}
   <Tanks>k__BackingField:
   - {fileID: 4177030344112816276, guid: 7003a0c28ed131a478b0f72c7c26bd39, type: 3}
   - {fileID: 8611767396056641971, guid: 64bdfd1708b53a541a21ebad7aca690e, type: 3}

@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _lifeTime: 7
-  _hitCount: 10
+  _hitCount: 20
   _bulletLayer:
     serializedVersion: 2
     m_Bits: 128

@@ -51,6 +51,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bar: {fileID: 0}
+  _destroyObject: {fileID: 0}
   _deathReactor: {fileID: 4687105806379844558}
   _maxHealth: 1
   _deathDelay: 1
@@ -66,9 +67,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1618ecf0e115f8241b9953b01be1e235, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _health: {fileID: 5051708692074525838}
   _damage: 10
   _damageRadius: 3
+  _hitCount: 20
+  _health: {fileID: 5051708692074525838}
 --- !u!114 &4687105806379844558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,6 +90,7 @@ MonoBehaviour:
   _deathEffects:
   - {fileID: 182041658449959593}
   _movement: {fileID: 0}
+  _audio: {fileID: 0}
   _launchForce: 5
   _darknessFactor: 0.5
 --- !u!65 &8867002231391569862

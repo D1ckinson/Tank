@@ -24,12 +24,12 @@ namespace Assets.Game.Scripts.StateMachineLogic.Base
 			return this;
 		}
 
-		public void SetState<T>()
+		public void SetState<T>(bool isForce = false)
 			where T : State
 		{
 			State state = _states[typeof(T)];
 
-			if (_current == state)
+			if (_current == state && isForce == false)
 			{
 				return;
 			}

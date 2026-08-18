@@ -34,3 +34,6 @@
 + удалить MaterialChanger скрипт
 + удалить ResetProgressButton скрипт
 + удалить ClearLevelButton скрипт
+
+удалить бутстрапы и GameDataHolder
+возможно выделить общий стейт на все GameState

@@ -41,6 +41,8 @@ namespace Assets.Game.Scripts.Core.Configs
 
 		[field: SerializeField][field: Min(0.1f)] public float MoneyPerEnemy { get; private set; } = 1000f;
 
+		[field: SerializeField][field: Min(0.1f)] public float DroneSensitivity { get; private set; } = 0.3f;
+
 		[field: SerializeField][field: Min(0.1f)] public float MultiplierForLevel { get; private set; } = 0.2f;
 
 		[field: SerializeField] public Color ChargeIconColor { get; private set; }
@@ -56,6 +58,16 @@ namespace Assets.Game.Scripts.Core.Configs
 		[field: SerializeField] public MergePanel MergePanel { get; private set; }
 
 		[field: SerializeField] public AudioMixer AudioMixer { get; private set; }
+
+		[field: SerializeField] public AudioSource ZoomInSound { get; private set; }
+
+		[field: SerializeField] public AudioSource ZoomOutSound { get; private set; }
+
+		[field: SerializeField] public CustomizationView CustomizationView { get; private set; }
+
+		[field: SerializeField] public Drone Drone { get; private set; }
+
+		[field: SerializeField] public Glitchier Glitchier { get; private set; }
 
 		[field: SerializeField] public Tank[] Tanks { get; private set; }
 

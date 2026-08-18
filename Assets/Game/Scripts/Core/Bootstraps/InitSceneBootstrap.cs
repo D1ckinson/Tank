@@ -3,9 +3,10 @@ using Assets.Game.Scripts.Core.Configs;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.Extensions;
-using Assets.Game.Scripts.Generated;
 using Assets.Game.Scripts.Inputs;
 using Assets.Game.Scripts.JuicyAnimation;
+using Assets.Game.Scripts.StateMachineLogic.Base;
+using Assets.Game.Scripts.StateMachineLogic.GameStates;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using UnityEngine;
@@ -27,8 +28,6 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		public void Start()
 		{
-			GameDataHolder dataHolder = new GameObject(nameof(GameDataHolder)).AddComponent<GameDataHolder>();
-
 			ISaveService saveService = new YGSaveService();
 			ILevelSetter levelSetter = new LevelSetter(_gameConfig);
 			ITankFactory tankFactory = new TankFactory(_gameConfig);
@@ -75,7 +74,6 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				droneUiService,
 				gameOverUiService);
 
-			uIBinder.Init(data);
 			uiHelper.Init(data);
 			tankUiService.Init(data);
 			menuUiService.Init(data);
@@ -84,10 +82,14 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			gameOverUiService.Init(data);
 			customizationService.Init(data);
 
-			dataHolder.Init(data);
-			DontDestroyOnLoad(dataHolder);
+			StateMachine gameStateMachine = new();
+			gameStateMachine.Add(new MenuState(data, gameStateMachine));
+			gameStateMachine.Add(new TankState(data, gameStateMachine));
+			gameStateMachine.Add(new DroneState(data, gameStateMachine));
 
-			SceneName.Menu.Load();
+			uIBinder.Init(data, () => gameStateMachine.SetState<MenuState>());
+
+			gameStateMachine.SetState<MenuState>();
 		}
 	}
 }

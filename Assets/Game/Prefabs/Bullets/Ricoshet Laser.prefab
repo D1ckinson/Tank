@@ -192,7 +192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _lifeTime: 3
-  _hitCount: 10
+  _hitCount: 20
   _bulletLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -202,6 +202,7 @@ MonoBehaviour:
   <Damage>k__BackingField: 10
   <DamageRadius>k__BackingField: 2
   _maxRicochets: 3
+  _startOffset: 1
   _searchRadius: 15
   _arriveDistance: 0.3
 --- !u!1 &7955351357267932171

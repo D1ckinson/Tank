@@ -22,9 +22,13 @@ namespace Assets.Game.Scripts.Core.Interfaces
 
 		float MoneyPerEnemy { get; }
 
+		float DroneSensitivity { get; }
+
 		float MultiplierForLevel { get; }
 
 		Color ChargeIconColor { get; }
+
+		Drone Drone { get; }
 
 		Transform Glasses { get; }
 
@@ -32,11 +36,19 @@ namespace Assets.Game.Scripts.Core.Interfaces
 
 		MergeItem MergeItem { get; }
 
+		Glitchier Glitchier { get; }
+
 		Transform Controller { get; }
 
 		MergePanel MergePanel { get; }
 
 		AudioMixer AudioMixer { get; }
+
+		AudioSource ZoomInSound { get; }
+
+		AudioSource ZoomOutSound { get; }
+
+		CustomizationView CustomizationView { get; }
 
 		Tank[] Tanks { get; }
 

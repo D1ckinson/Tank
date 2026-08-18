@@ -1,71 +1,50 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Assets.Game.Scripts.Core.Base;
+using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
-using Assets.Game.Scripts.Generated;
 using Assets.Game.Scripts.MergeLogic;
+using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
 using Assets.Scripts.Tools.Base;
-using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.Scripting;
 
-namespace Assets.Game.Scripts.Core.Bootstraps
+namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 {
-	public class MenuSceneBootstrap : MonoBehaviour
+	[Preserve]
+	public class MenuState : State, IDisposable
 	{
-		[SerializeField] private CustomizationView _customizationView;
+		private readonly GameData _gameData;
+		private readonly StateMachine _stateMachine;
 
-		private GameData _gameData;
 		private Tank _tank;
 		private MergePanel _mergePanel;
+		private CustomizationView _customizationView;
 
-		private void Awake()
+		public MenuState(GameData gameData, StateMachine stateMachine)
 		{
-			_gameData = FindObjectOfType<GameDataHolder>().Data;
+			_gameData = gameData.ThrowIfNull();
+			_stateMachine = stateMachine.ThrowIfNull();
 		}
 
-		private void Start()
+		public override void Enter()
 		{
-			IGameConfig gameConfig = _gameData.GameConfig;
-			ISaveService saveService = _gameData.SaveService;
+			SceneName.Menu.Load();
+			SceneManager.sceneLoaded += OnSceneLoad;
+		}
 
-			gameConfig.MenuEnvironment[_gameData.BiomeService.CurrentBiome].Instantiate();
-			_mergePanel = gameConfig.MergePanel.Instantiate();
+		public override void Exit()
+		{
+			SceneManager.sceneLoaded -= OnSceneLoad;
 
-			int tankLevel;
-			int[] mergeGridLevels = saveService.MergeGridLevels;
-
-			for (int i = 0; i < mergeGridLevels.Length; i++)
+			if (_gameData == null || _gameData.UiElementFactory == null)
 			{
-				tankLevel = saveService.MergeGridLevels[i];
-
-				if (tankLevel < 0)
-				{
-					continue;
-				}
-
-				MergeItem mergeItem = gameConfig.MergeItem.Instantiate();
-				TankPanel tankPanel = _mergePanel.Panels[i];
-
-				mergeItem.Init(gameConfig.Tanks, tankLevel, tankPanel);
-				tankPanel.SetItem(mergeItem);
+				return;
 			}
 
-			_mergePanel.PanelItemSet += UpdateBuyButtonView;
-			_mergePanel.PanelItemSet += SaveField;
-			_mergePanel.PanelCleaned += UpdateBuyButtonView;
-			_mergePanel.ItemLevelIncreased += OnItemLevelIncrease;
-			_mergePanel.MouseDownCallback.Clicked += OnTankClick;
-
-			CreateUi();
-
-			_customizationView.Init(_gameData);
-
-			UpdateTankView();
-		}
-
-		private void OnDestroy()
-		{
 			UiElementFactory elementFactory = _gameData.UiElementFactory;
 
 			MenuWindow menuWindow = elementFactory.Get<MenuWindow>();
@@ -103,6 +82,54 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			}
 		}
 
+		public void Dispose()
+		{
+			Exit();
+		}
+
+		private void OnSceneLoad(Scene _, LoadSceneMode _1)
+		{
+			SceneManager.sceneLoaded -= OnSceneLoad;
+
+			IGameConfig gameConfig = _gameData.GameConfig;
+			ISaveService saveService = _gameData.SaveService;
+			_customizationView = _gameData.GameConfig.CustomizationView.Instantiate();
+
+			gameConfig.MenuEnvironment[_gameData.BiomeService.CurrentBiome].Instantiate();
+			_mergePanel = gameConfig.MergePanel.Instantiate();
+
+			int tankLevel;
+			int[] mergeGridLevels = saveService.MergeGridLevels;
+
+			for (int i = 0; i < mergeGridLevels.Length; i++)
+			{
+				tankLevel = saveService.MergeGridLevels[i];
+
+				if (tankLevel < 0)
+				{
+					continue;
+				}
+
+				MergeItem mergeItem = gameConfig.MergeItem.Instantiate();
+				TankPanel tankPanel = _mergePanel.Panels[i];
+
+				mergeItem.Init(gameConfig.Tanks, tankLevel, tankPanel);
+				tankPanel.SetItem(mergeItem);
+			}
+
+			_mergePanel.PanelItemSet += UpdateBuyButtonView;
+			_mergePanel.PanelItemSet += SaveField;
+			_mergePanel.PanelCleaned += UpdateBuyButtonView;
+			_mergePanel.ItemLevelIncreased += OnItemLevelIncrease;
+			_mergePanel.MouseDownCallback.Clicked += OnTankClick;
+
+			CreateUi();
+
+			_customizationView.Init(_gameData);
+
+			UpdateTankView();
+		}
+
 		private void CreateUi()
 		{
 			_gameData.MenuUiService.CreateMenuUI(_mergePanel.HasEmpty);
@@ -126,12 +153,12 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			switch (_gameData.BiomeService.CurrentLevelConfig.LevelParameter)
 			{
-				case Enums.LevelParameter.Drone:
-					SceneName.Drone.Load();
+				case LevelParameter.Drone:
+					_stateMachine.SetState<DroneState>();
 					break;
 
 				default:
-					SceneName.Battle.Load();
+					_stateMachine.SetState<TankState>();
 					break;
 			}
 		}
