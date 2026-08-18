@@ -70,9 +70,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private void OnDestroy()
 		{
 			_gameData.InputReader.Disable();
-			IUiService uiService = _gameData.UiService;
+			UiElementFactory elementFactory = _gameData.UiElementFactory;
 
-			HudWindow hudWindow = uiService.GetWindow<HudWindow>();
+			HudWindow hudWindow = elementFactory.Get<HudWindow>();
 
 			if (hudWindow != null)
 			{
@@ -82,7 +82,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				aimButton.PointerReleased -= Fire;
 			}
 
-			AimWindow aimWindow = uiService.GetWindow<AimWindow>();
+			AimWindow aimWindow = elementFactory.Get<AimWindow>();
 
 			if (aimWindow != null)
 			{
@@ -112,7 +112,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void OnDamageReceive(Vector3 direction)
 		{
-			_gameData.UiService.GetWindow<AimWindow>().ScreenIndicator.OnDamage(direction);
+			_gameData.UiElementFactory.Get<AimWindow>().ScreenIndicator.OnDamage(direction);
 		}
 
 		private void CreateUi()
@@ -123,9 +123,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			int enemyCount = _levelEnvironment.Enemies.Length;
 
 			uiService.SetupTankUI(_tank.MaxAmmoCount, _tank.ShootsToCharge, enemyCount);
-			uiService.GetWindow<AimWindow>().BackButton.Subscribe(CancelFire);
 
-			AimButton aimButton = uiService.GetWindow<HudWindow>().AimButton;
+			UiElementFactory elementFactory = _gameData.UiElementFactory;
+			elementFactory.Get<AimWindow>().BackButton.Subscribe(CancelFire);
+
+			AimButton aimButton = elementFactory.Get<HudWindow>().AimButton;
 			aimButton.PointerPressed += ZoomIn;
 			aimButton.PointerReleased += Fire;
 
@@ -143,7 +145,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			health.Died -= IncreaseEnemyCounter;
 
 			_killCount++;
-			_gameData.UiService.GetWindow<HudWindow>().KillCountText.SetText(_killCount);
+			_gameData.UiElementFactory.Get<HudWindow>().KillCountText.SetText(_killCount);
 
 			if (_killCount == _levelEnvironment.Enemies.Length)
 			{
@@ -174,18 +176,17 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				return;
 			}
 
-			IUiService uiService = _gameData.UiService;
-
 			if (_tank.IsSpecialShootReady)
 			{
 				_tank.SpecialShoot();
-				uiService.GetWindow<AimWindow>().SuperShootView.Unhighlight();
+				_gameData.UiElementFactory.Get<AimWindow>().SuperShootView.Unhighlight();
 			}
 			else
 			{
 				_tank.Shoot();
 			}
 
+			IUiService uiService = _gameData.UiService;
 			uiService.UpdateAmmoView(_tank.AmmoCount);
 			uiService.UpdateChargeView(_tank.ChargesCount);
 
@@ -213,7 +214,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void OnTankDamage(float health, float maxHealth)
 		{
-			_gameData.UiService.GetWindow<HudWindow>().HealthBar.value = health / maxHealth;
+			_gameData.UiElementFactory.Get<HudWindow>().HealthBar.value = health / maxHealth;
 
 			if (health <= 0f)
 			{
@@ -237,10 +238,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			ZoomOut();
 
-			IUiService uiService = _gameData.UiService;
-
-			uiService.ShowReload(time);
-			uiService.GetWindow<AimWindow>().SuperShootView.Highlight();
+			_gameData.UiService.ShowReload(time);
+			_gameData.UiElementFactory.Get<AimWindow>().SuperShootView.Highlight();
 		}
 	}
 }

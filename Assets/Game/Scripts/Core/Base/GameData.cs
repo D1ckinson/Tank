@@ -43,7 +43,9 @@ namespace Assets.Game.Scripts.Core.Base
 			JuicyAnimator juicyAnimator,
 			IInputReader inputReader,
 			IBiomeService biomeService,
-			ITankEconomyService tankEconomyService)
+			ITankEconomyService tankEconomyService,
+			UiElementFactory elementFactory,
+			BattleUiController battleUiController)
 		{
 			GameConfig = gameConfig.ThrowIfNull();
 			UiConfig = uiConfig.ThrowIfNull();
@@ -59,6 +61,8 @@ namespace Assets.Game.Scripts.Core.Base
 			InputReader = inputReader.ThrowIfNull();
 			BiomeService = biomeService.ThrowIfNull();
 			TankEconomyService = tankEconomyService.ThrowIfNull();
+			UiElementFactory = elementFactory.ThrowIfNull();
+			BattleUiController = battleUiController.ThrowIfNull();
 		}
 
 		public int Money => SaveService.Money;
@@ -83,11 +87,13 @@ namespace Assets.Game.Scripts.Core.Base
 
 		public IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons => GameConfig.LevelParameterIcons;
 
+		public UiElementFactory UiElementFactory { get; }
+
+		public BattleUiController BattleUiController { get; }
+
 		IReadOnlySaveService ICustomizationServiceData.SaveService => SaveService;
 
 		IGameConfig ICustomizationServiceData.GameConfig => GameConfig;
-
-		IUiService IUiBinderData.UiService => UiService;
 
 		ISaveService IUiBinderData.SaveService => SaveService;
 

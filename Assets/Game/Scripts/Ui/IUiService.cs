@@ -6,11 +6,6 @@ namespace Assets.Game.Scripts.Ui
 	{
 		void CreateMenuUI(bool hasEmptyPanel);
 
-		void DisableAll();
-
-		T GetWindow<T>()
-			where T : UiElement;
-
 		void HideDroneHud(int droneCount);
 
 		void SetupDroneUI(int enemyCount, int droneCount);
@@ -28,10 +23,6 @@ namespace Assets.Game.Scripts.Ui
 		void ShowZoomIn();
 
 		void ShowZoomOut();
-
-		void ToggleMenuButtons(bool isActive);
-
-		void ToggleMenuOptions(bool isActive);
 
 		void ToggleMenuSettings(bool isActive);
 

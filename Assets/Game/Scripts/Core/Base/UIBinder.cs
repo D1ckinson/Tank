@@ -20,19 +20,19 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		public void Bind(SceneName scene, Action reviveAction)
 		{
-			IUiService uiService = _data.UiService;
+			UiElementFactory elementFactory = _data.UiElementFactory;
 
 			_reviveAction = reviveAction.ThrowIfNull();
 			_scene = scene;
 
-			MenuWindow menuWindow = uiService.GetWindow<MenuWindow>();
+			MenuWindow menuWindow = elementFactory.Get<MenuWindow>();
 
 			if (menuWindow != null)
 			{
 				menuWindow.SettingsButton.Subscribe(OpenSettings);
 			}
 
-			BattleMenu battleMenu = uiService.GetWindow<BattleMenu>();
+			BattleMenu battleMenu = elementFactory.Get<BattleMenu>();
 
 			if (battleMenu != null)
 			{
@@ -40,7 +40,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				battleMenu.RestartButton.Subscribe(OpenRestartWindow);
 			}
 
-			RestartWindow restartWindow = uiService.GetWindow<RestartWindow>();
+			RestartWindow restartWindow = elementFactory.Get<RestartWindow>();
 
 			if (restartWindow != null)
 			{
@@ -49,7 +49,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				restartWindow.ExitButton.Subscribe(CloseRestartWindow);
 			}
 
-			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
+			SettingsWindow settingsWindow = elementFactory.Get<SettingsWindow>();
 
 			if (settingsWindow != null)
 			{
@@ -57,7 +57,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				settingsWindow.MuteToggle.Subscribe(_data.AudioService.ToggleAudio);
 			}
 
-			VictoryWindow victoryWindow = uiService.GetWindow<VictoryWindow>();
+			VictoryWindow victoryWindow = elementFactory.Get<VictoryWindow>();
 
 			if (victoryWindow != null)
 			{
@@ -66,7 +66,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				victoryWindow.SpeedometerContinueButton.Subscribe(LoadMenu);
 			}
 
-			LoseWindow loseWindow = uiService.GetWindow<LoseWindow>();
+			LoseWindow loseWindow = elementFactory.Get<LoseWindow>();
 
 			if (loseWindow != null)
 			{
@@ -77,16 +77,16 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		public void Unbind()
 		{
-			IUiService uiService = _data.UiService;
+			UiElementFactory elementFactory = _data.UiElementFactory;
 
-			MenuWindow menuWindow = uiService.GetWindow<MenuWindow>();
+			MenuWindow menuWindow = elementFactory.Get<MenuWindow>();
 
 			if (menuWindow != null)
 			{
 				menuWindow.SettingsButton.Unsubscribe(OpenSettings);
 			}
 
-			BattleMenu battleMenu = uiService.GetWindow<BattleMenu>();
+			BattleMenu battleMenu = elementFactory.Get<BattleMenu>();
 
 			if (battleMenu != null)
 			{
@@ -94,7 +94,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				battleMenu.RestartButton.Unsubscribe(OpenRestartWindow);
 			}
 
-			RestartWindow restartWindow = uiService.GetWindow<RestartWindow>();
+			RestartWindow restartWindow = elementFactory.Get<RestartWindow>();
 
 			if (restartWindow != null)
 			{
@@ -103,7 +103,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				restartWindow.ExitButton.Unsubscribe(CloseRestartWindow);
 			}
 
-			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
+			SettingsWindow settingsWindow = elementFactory.Get<SettingsWindow>();
 
 			if (settingsWindow != null)
 			{
@@ -111,7 +111,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				settingsWindow.MuteToggle.Unsubscribe(_data.AudioService.ToggleAudio);
 			}
 
-			VictoryWindow victoryWindow = uiService.GetWindow<VictoryWindow>();
+			VictoryWindow victoryWindow = elementFactory.Get<VictoryWindow>();
 
 			if (victoryWindow != null)
 			{
@@ -120,7 +120,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				victoryWindow.SpeedometerContinueButton.Unsubscribe(LoadMenu);
 			}
 
-			LoseWindow loseWindow = uiService.GetWindow<LoseWindow>();
+			LoseWindow loseWindow = elementFactory.Get<LoseWindow>();
 
 			if (loseWindow != null)
 			{
@@ -132,41 +132,41 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private void OpenSettings()
 		{
 			Time.timeScale = 0f;
-			_data.UiService.GetWindow<SettingsWindow>().Enable();
+			_data.UiElementFactory.Get<SettingsWindow>().Enable();
 			LockInput();
 		}
 
 		private void CloseSettings()
 		{
 			Time.timeScale = 1f;
-			_data.UiService.GetWindow<SettingsWindow>().Disable();
+			_data.UiElementFactory.Get<SettingsWindow>().Disable();
 			UnlockInput();
 		}
 
 		private void OpenRestartWindow()
 		{
 			Time.timeScale = 0f;
-			_data.UiService.GetWindow<RestartWindow>().Enable();
+			_data.UiElementFactory.Get<RestartWindow>().Enable();
 			LockInput();
 		}
 
 		private void CloseRestartWindow()
 		{
 			Time.timeScale = 1f;
-			_data.UiService.GetWindow<RestartWindow>().Disable();
+			_data.UiElementFactory.Get<RestartWindow>().Disable();
 			UnlockInput();
 		}
 
 		private void LockInput()
 		{
 			_data.InputReader.Disable();
-			_data.UiService.ToggleMenuButtons(false);
+			_data.BattleUiController.ToggleMenuButtons(false);
 		}
 
 		private void UnlockInput()
 		{
 			_data.InputReader.Enable();
-			_data.UiService.ToggleMenuButtons(true);
+			_data.BattleUiController.ToggleMenuButtons(true);
 		}
 
 		private void RestartLevel()
@@ -183,13 +183,13 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void Reward()
 		{
-			int money = _data.UiService.GetWindow<VictoryWindow>().RewardSpeedometer.Stop();
+			int money = _data.UiElementFactory.Get<VictoryWindow>().RewardSpeedometer.Stop();
 			YG2.RewardedAdvShow(nameof(AddRewardMoney), AddRewardMoney);
 		}
 
 		private void AddRewardMoney()
 		{
-			int money = _data.UiService.GetWindow<VictoryWindow>().RewardSpeedometer.Stop();
+			int money = _data.UiElementFactory.Get<VictoryWindow>().RewardSpeedometer.Stop();
 			_data.SaveService.AddMoney(money);
 			LoadMenu();
 		}
@@ -202,8 +202,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private void Revive()
 		{
 			_data.InputReader.Enable();
-			_data.UiService.ToggleMenuOptions(true);
-			_data.UiService.GetWindow<LoseWindow>().Disable();
+			_data.BattleUiController.ToggleMenuOptions(true);
+			_data.UiElementFactory.Get<LoseWindow>().Disable();
 			_reviveAction?.Invoke();
 		}
 	}

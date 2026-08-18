@@ -33,7 +33,7 @@ namespace Assets.Game.Scripts.Core.Base
 				return;
 			}
 
-			CustomizationWindow customizationWindow = _gameData.UiService.GetWindow<CustomizationWindow>();
+			CustomizationWindow customizationWindow = _gameData.UiElementFactory.Get<CustomizationWindow>();
 
 			if (customizationWindow != null)
 			{
@@ -53,7 +53,7 @@ namespace Assets.Game.Scripts.Core.Base
 			_gameData = gameData.ThrowIfNull();
 			IUiConfig uiConfig = _gameData.UiConfig;
 
-			CustomizationWindow customizationWindow = _gameData.UiService.GetWindow<CustomizationWindow>();
+			CustomizationWindow customizationWindow = _gameData.UiElementFactory.Get<CustomizationWindow>();
 			customizationWindow.TabsController.TabClicked += OnTabClick;
 
 			FillTankOptions(
@@ -327,7 +327,7 @@ namespace Assets.Game.Scripts.Core.Base
 			TankConfig tankConfig = _gameData.GameConfig.TankConfigs.GetCyclic(tankLevel);
 			_tank = tankConfig.Tank.Instantiate(_tankPoint);
 
-			CustomizationWindow customizationWindow = _gameData.UiService.GetWindow<CustomizationWindow>();
+			CustomizationWindow customizationWindow = _gameData.UiElementFactory.Get<CustomizationWindow>();
 			customizationWindow.TankLevelText.SetText(tankLevel);
 			customizationWindow.TankNameText.SetText(tankConfig.Name);
 		}
@@ -366,7 +366,7 @@ namespace Assets.Game.Scripts.Core.Base
 
 		private void OnTabClick(CustomizationTab tab)
 		{
-			CustomizationWindow window = _gameData.UiService.GetWindow<CustomizationWindow>();
+			CustomizationWindow window = _gameData.UiElementFactory.Get<CustomizationWindow>();
 
 			foreach (KeyValuePair<CustomizationTab, Transform> pair in window.ContentScrolls)
 			{

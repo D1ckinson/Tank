@@ -92,9 +92,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			inputReader.Move -= RotateDrone;
 
 			_drone.Exploded -= OnDronesExplode;
-			IUiService uiService = _gameData.UiService;
 
-			HudWindow hudWindow = uiService.GetWindow<HudWindow>();
+			HudWindow hudWindow = _gameData.UiElementFactory.Get<HudWindow>();
 
 			if (hudWindow != null)
 			{
@@ -120,12 +119,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			_levelParameter = _gameData.BiomeService.CurrentLevelConfig.LevelParameter;
 
-			IUiService uiService = _gameData.UiService;
 			int enemyCount = _levelEnvironment.Enemies.Length;
 
-			uiService.SetupDroneUI(enemyCount, _droneCount);
+			_gameData.UiService.SetupDroneUI(enemyCount, _droneCount);
 
-			AimButton aimButton = uiService.GetWindow<HudWindow>().AimButton;
+			AimButton aimButton = _gameData.UiElementFactory.Get<HudWindow>().AimButton;
 			aimButton.PointerPressed += LaunchDrone;
 		}
 
@@ -134,7 +132,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			health.Died -= IncreaseEnemyCounter;
 
 			_killCount++;
-			_gameData.UiService.GetWindow<HudWindow>().KillCountText.SetText(_killCount);
+			_gameData.UiElementFactory.Get<HudWindow>().KillCountText.SetText(_killCount);
 		}
 
 		private void ShowVictoryWindow()
@@ -209,7 +207,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_levelEnvironment.Enemies.ForEach(enemy => enemy.StopShoot());
 
 			uiService.ShowLoseWindow(money, _gameData.GameConfig.ReviveAdTime);
-			uiService.GetWindow<DroneHud>().Disable();
+			_gameData.UiElementFactory.Get<DroneHud>().Disable();
 		}
 
 		private void AddDrones()

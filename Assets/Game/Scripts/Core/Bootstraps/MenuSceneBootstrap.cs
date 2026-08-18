@@ -66,9 +66,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void OnDestroy()
 		{
-			IUiService uiService = _gameData.UiService;
+			UiElementFactory elementFactory = _gameData.UiElementFactory;
 
-			MenuWindow menuWindow = uiService.GetWindow<MenuWindow>();
+			MenuWindow menuWindow = elementFactory.Get<MenuWindow>();
 
 			if (menuWindow != null)
 			{
@@ -78,7 +78,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				menuWindow.CustomizationMenuButton.Button.Unsubscribe(OpenCustomization);
 			}
 
-			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
+			SettingsWindow settingsWindow = elementFactory.Get<SettingsWindow>();
 
 			if (settingsWindow != null)
 			{
@@ -86,7 +86,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				settingsWindow.MuteToggle.Unsubscribe(_gameData.AudioService.ToggleAudio);
 			}
 
-			CustomizationWindow customizationWindow = uiService.GetWindow<CustomizationWindow>();
+			CustomizationWindow customizationWindow = elementFactory.Get<CustomizationWindow>();
 
 			if (customizationWindow != null)
 			{
@@ -105,21 +105,20 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void CreateUi()
 		{
-			IUiService uiService = _gameData.UiService;
+			_gameData.UiService.CreateMenuUI(_mergePanel.HasEmpty);
+			UiElementFactory elementFactory = _gameData.UiElementFactory;
 
-			uiService.CreateMenuUI(_mergePanel.HasEmpty);
-
-			MenuWindow menuWindow = uiService.GetWindow<MenuWindow>();
+			MenuWindow menuWindow = elementFactory.Get<MenuWindow>();
 			menuWindow.FightButton.Subscribe(LoadBattleScene);
 			menuWindow.BuyTankButton.Button.Subscribe(BuyTank);
 			menuWindow.SettingsButton.Subscribe(OpenSettings);
 			menuWindow.CustomizationMenuButton.Button.Subscribe(OpenCustomization);
 
-			SettingsWindow settingsWindow = uiService.GetWindow<SettingsWindow>();
+			SettingsWindow settingsWindow = elementFactory.Get<SettingsWindow>();
 			settingsWindow.ExitButton.Subscribe(CloseSettings);
 			settingsWindow.MuteToggle.Subscribe(_gameData.AudioService.ToggleAudio);
 
-			CustomizationWindow customizationWindow = uiService.GetWindow<CustomizationWindow>();
+			CustomizationWindow customizationWindow = elementFactory.Get<CustomizationWindow>();
 			customizationWindow.BackButton.Subscribe(CloseCustomization);
 		}
 
@@ -224,20 +223,20 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void OpenCustomization()
 		{
-			IUiService uiService = _gameData.UiService;
+			UiElementFactory elementFactory = _gameData.UiElementFactory;
 
 			_customizationView.UpdateView();
-			uiService.GetWindow<MenuWindow>().Disable();
-			uiService.GetWindow<CustomizationWindow>().Enable();
+			elementFactory.Get<MenuWindow>().Disable();
+			elementFactory.Get<CustomizationWindow>().Enable();
 		}
 
 		private void CloseCustomization()
 		{
-			IUiService uiService = _gameData.UiService;
+			UiElementFactory elementFactory = _gameData.UiElementFactory;
 
 			UpdateTankView();
-			uiService.GetWindow<MenuWindow>().Enable();
-			uiService.GetWindow<CustomizationWindow>().Disable();
+			elementFactory.Get<MenuWindow>().Enable();
+			elementFactory.Get<CustomizationWindow>().Disable();
 		}
 	}
 }

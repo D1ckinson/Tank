@@ -7,7 +7,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 {
 	public interface IUiBinderData
 	{
-		IUiService UiService { get; }
+		UiElementFactory UiElementFactory { get; }
+
+		BattleUiController BattleUiController { get; }
 
 		ISaveService SaveService { get; }
 

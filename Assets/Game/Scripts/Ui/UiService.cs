@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Enums;
@@ -13,8 +12,6 @@ namespace Assets.Game.Scripts.Ui
 {
 	public class UiService : IUiService
 	{
-		private readonly Dictionary<Type, UiElement> _uiElements;
-
 		private IUiServiceData _data;
 		private IconContainer[] _bulletIcons;
 		private IconContainer[] _chargeIcons;
@@ -23,34 +20,19 @@ namespace Assets.Game.Scripts.Ui
 		private Tween _reloadTween;
 		private Tween _adTween;
 
-		public UiService()
-		{
-			_uiElements = new();
-		}
-
 		public void Init(IUiServiceData data)
 		{
 			_data = data.ThrowIfNull();
 		}
 
-		public T GetWindow<T>()
-			where T : UiElement
-		{
-			if (_uiElements.TryGetValue(typeof(T), out UiElement element))
-			{
-				return element as T;
-			}
-
-			return default;
-		}
-
 		public void CreateMenuUI(bool hasEmptyPanel)
 		{
-			MenuCanvas menuCanvas = Create<MenuCanvas>();
+			UiElementFactory elementFactory = _data.UiElementFactory;
+			MenuCanvas menuCanvas = elementFactory.Create<MenuCanvas>();
 
-			Create<MenuWindow>(menuCanvas.MenuContainer);
-			Create<SettingsWindow>(menuCanvas.SettingsContainer, false);
-			Create<CustomizationWindow>(menuCanvas.CustomizationContainer, false);
+			elementFactory.Create<MenuWindow>(menuCanvas.MenuContainer);
+			elementFactory.Create<SettingsWindow>(menuCanvas.SettingsContainer, false);
+			elementFactory.Create<CustomizationWindow>(menuCanvas.CustomizationContainer, false);
 
 			SetMenuWindowView();
 			UpdateBuyButtonView(hasEmptyPanel);
@@ -58,9 +40,10 @@ namespace Assets.Game.Scripts.Ui
 
 		public void ToggleMenuSettings(bool isActive)
 		{
-			GetWindow<SettingsWindow>().SetActive(isActive);
+			UiElementFactory elementFactory = _data.UiElementFactory;
+			elementFactory.Get<SettingsWindow>().SetActive(isActive);
 
-			MenuWindow menuWindow = GetWindow<MenuWindow>();
+			MenuWindow menuWindow = elementFactory.Get<MenuWindow>();
 			menuWindow.FightButton.SetActive(isActive == false);
 			menuWindow.BuyTankButton.SetActive(isActive == false);
 			menuWindow.SettingsButton.SetActive(isActive == false);
@@ -72,7 +55,7 @@ namespace Assets.Game.Scripts.Ui
 			int price = _data.TankEconomyService.TankPrice;
 			bool canBuy = hasEmptyPanel && money >= price;
 
-			MenuWindow menuWindow = GetWindow<MenuWindow>();
+			MenuWindow menuWindow = _data.UiElementFactory.Get<MenuWindow>();
 			menuWindow.MoneyCountText.SetText(money);
 
 			BuyTankButton buyTankButton = menuWindow.BuyTankButton;
@@ -90,8 +73,9 @@ namespace Assets.Game.Scripts.Ui
 
 			CreateBattleUI();
 
-			AimWindow aimWindow = GetWindow<AimWindow>();
-			HudWindow hudWindow = GetWindow<HudWindow>();
+			UiElementFactory elementFactory = _data.UiElementFactory;
+			AimWindow aimWindow = elementFactory.Get<AimWindow>();
+			HudWindow hudWindow = elementFactory.Get<HudWindow>();
 
 			_bulletIcons = CreateIconGroup(maxAmmoCount, Icon.Bullet, aimWindow.BulletsIconsGroup, Color.white);
 			_chargeIcons = CreateIconGroup(shootsToCharge, Icon.Charge, aimWindow.ChargeIconsGroup, _data.ChargeIconColor);
@@ -106,10 +90,11 @@ namespace Assets.Game.Scripts.Ui
 		public void SetupDroneUI(int enemyCount, int droneCount)
 		{
 			BattleCanvas battleCanvas = CreateBattleUI();
+			UiElementFactory elementFactory = _data.UiElementFactory;
 
-			Create<DroneHud>(battleCanvas.DroneHudContainer, false);
+			elementFactory.Create<DroneHud>(battleCanvas.DroneHudContainer, false);
 
-			HudWindow hudWindow = GetWindow<HudWindow>();
+			HudWindow hudWindow = elementFactory.Get<HudWindow>();
 			hudWindow.HealthBar.Disable();
 			hudWindow.KillCountText.SetText(0);
 			hudWindow.EnemiesCountText.SetText(enemyCount);
@@ -149,7 +134,7 @@ namespace Assets.Game.Scripts.Ui
 
 		public void ShowReload(float reloadTime)
 		{
-			HudWindow hudWindow = GetWindow<HudWindow>();
+			HudWindow hudWindow = _data.UiElementFactory.Get<HudWindow>();
 
 			hudWindow.AimButton.Disable();
 			hudWindow.ReloadView.Enable();
@@ -176,8 +161,8 @@ namespace Assets.Game.Scripts.Ui
 
 		public void ShowLoseWindow(int money, float reviveTime)
 		{
-			ToggleMenuOptions(false);
-			LoseWindow loseWindow = GetWindow<LoseWindow>();
+			_data.BattleUiController.ToggleMenuOptions(false);
+			LoseWindow loseWindow = _data.UiElementFactory.Get<LoseWindow>();
 
 			loseWindow.Enable();
 			loseWindow.MoneyCountText.SetText(money);
@@ -198,8 +183,8 @@ namespace Assets.Game.Scripts.Ui
 
 		public void ShowVictoryWindow(int earnedMoney, int totalMoney, int level, LevelParameter parameter)
 		{
-			ToggleMenuOptions(false);
-			VictoryWindow victoryWindow = GetWindow<VictoryWindow>();
+			_data.BattleUiController.ToggleMenuOptions(false);
+			VictoryWindow victoryWindow = _data.UiElementFactory.Get<VictoryWindow>();
 
 			victoryWindow.LevelNumberText.SetText(level);
 			victoryWindow.MoneyCountText.SetText(totalMoney);
@@ -216,26 +201,15 @@ namespace Assets.Game.Scripts.Ui
 			victoryWindow.Enable();
 		}
 
-		public void ToggleMenuButtons(bool isActive)
-		{
-			GetWindow<MenuWindow>().SettingsButton.SetActive(isActive);
-
-			BattleMenu battleMenu = GetWindow<BattleMenu>();
-
-			if (battleMenu != null)
-			{
-				battleMenu.RestartButton.SetActive(isActive);
-				battleMenu.SettingButton.SetActive(isActive);
-			}
-		}
-
 		public void ShowZoomIn()
 		{
-			GetWindow<AimWindow>().Enable();
-			GetWindow<MenuWindow>().Disable();
-			GetWindow<BattleMenu>().Disable();
+			UiElementFactory elementFactory = _data.UiElementFactory;
 
-			HudWindow hudWindow = GetWindow<HudWindow>();
+			elementFactory.Get<AimWindow>().Enable();
+			elementFactory.Get<MenuWindow>().Disable();
+			elementFactory.Get<BattleMenu>().Disable();
+
+			HudWindow hudWindow = elementFactory.Get<HudWindow>();
 			hudWindow.HealthBar.Enable();
 			hudWindow.KillCountView.Enable();
 			hudWindow.AimButton.Hide();
@@ -243,57 +217,26 @@ namespace Assets.Game.Scripts.Ui
 
 		public void ShowZoomOut()
 		{
-			GetWindow<AimWindow>().Disable();
-			GetWindow<HudWindow>().AimButton.Show();
-			GetWindow<BattleMenu>().Enable();
-		}
-
-		public void ToggleMenuOptions(bool isActive)
-		{
-			HudWindow hudWindow = GetWindow<HudWindow>();
-			BattleMenu battleMenu = GetWindow<BattleMenu>();
-
-			if (hudWindow != null)
-			{
-				hudWindow.SetActive(isActive);
-			}
-
-			if (battleMenu != null)
-			{
-				battleMenu.SetActive(isActive);
-			}
-		}
-
-		public void DisableAll()
-		{
-			foreach (UiElement element in _uiElements.Values)
-			{
-				if (element != null)
-				{
-					element.Disable();
-				}
-			}
-
-			BattleCanvas battleCanvas = GetWindow<BattleCanvas>();
-
-			if (battleCanvas != null)
-			{
-				battleCanvas.Enable();
-			}
+			UiElementFactory elementFactory = _data.UiElementFactory;
+			elementFactory.Get<AimWindow>().Disable();
+			elementFactory.Get<HudWindow>().AimButton.Show();
+			elementFactory.Get<BattleMenu>().Enable();
 		}
 
 		public void ShowDroneHud()
 		{
-			DisableAll();
-			GetWindow<DroneHud>().Enable();
+			UiElementFactory elementFactory = _data.UiElementFactory;
+			elementFactory.DisableAll();
+			elementFactory.Get<DroneHud>().Enable();
 		}
 
 		public void HideDroneHud(int droneCount)
 		{
-			GetWindow<DroneHud>().Disable();
-			GetWindow<BattleMenu>().Enable();
+			UiElementFactory elementFactory = _data.UiElementFactory;
+			elementFactory.Get<DroneHud>().Disable();
+			elementFactory.Get<BattleMenu>().Enable();
 
-			HudWindow hudWindow = GetWindow<HudWindow>();
+			HudWindow hudWindow = elementFactory.Get<HudWindow>();
 			hudWindow.KillCountView.Enable();
 			hudWindow.Enable();
 
@@ -305,46 +248,21 @@ namespace Assets.Game.Scripts.Ui
 			}
 		}
 
-		private T Create<T>(Transform parent = null, bool isActive = true)
-			where T : UiElement
-		{
-			T uiElement;
-
-			if (parent != null)
-			{
-				uiElement = _data.UiConfig.Get<T>().Instantiate(parent, isActive);
-			}
-			else
-			{
-				uiElement = _data.UiConfig.Get<T>().Instantiate(isActive);
-			}
-
-			Type type = typeof(T);
-
-			if (_uiElements.TryGetValue(type, out UiElement previous) && previous != null)
-			{
-				previous.DestroyGameObject();
-			}
-
-			_uiElements[type] = uiElement;
-
-			return uiElement;
-		}
-
 		private BattleCanvas CreateBattleUI()
 		{
-			BattleCanvas battleCanvas = Create<BattleCanvas>();
-			HudWindow hudWindow = Create<HudWindow>(battleCanvas.HudContainer);
-			MenuWindow menuWindow = Create<MenuWindow>(battleCanvas.MenuContainer);
+			UiElementFactory elementFactory = _data.UiElementFactory;
+			BattleCanvas battleCanvas = elementFactory.Create<BattleCanvas>();
+			HudWindow hudWindow = elementFactory.Create<HudWindow>(battleCanvas.HudContainer);
+			MenuWindow menuWindow = elementFactory.Create<MenuWindow>(battleCanvas.MenuContainer);
 
 			SetMenuWindowView();
 
-			Create<AimWindow>(battleCanvas.AimContainer, false);
-			Create<BattleMenu>(battleCanvas.BattleMenuContainer, false);
-			Create<LoseWindow>(battleCanvas.LoseWindowContainer, false);
-			Create<SettingsWindow>(battleCanvas.SettingsContainer, false);
-			Create<RestartWindow>(battleCanvas.RestartWindowContainer, false);
-			Create<VictoryWindow>(battleCanvas.VictoryWindowContainer, false);
+			elementFactory.Create<AimWindow>(battleCanvas.AimContainer, false);
+			elementFactory.Create<BattleMenu>(battleCanvas.BattleMenuContainer, false);
+			elementFactory.Create<LoseWindow>(battleCanvas.LoseWindowContainer, false);
+			elementFactory.Create<SettingsWindow>(battleCanvas.SettingsContainer, false);
+			elementFactory.Create<RestartWindow>(battleCanvas.RestartWindowContainer, false);
+			elementFactory.Create<VictoryWindow>(battleCanvas.VictoryWindowContainer, false);
 
 			menuWindow.FightButton.Disable();
 			menuWindow.BuyTankButton.Disable();
@@ -378,7 +296,7 @@ namespace Assets.Game.Scripts.Ui
 
 		private void SetMenuWindowView()
 		{
-			MenuWindow menuWindow = GetWindow<MenuWindow>();
+			MenuWindow menuWindow = _data.UiElementFactory.Get<MenuWindow>();
 			menuWindow.MoneyCountText.SetText(_data.Money);
 			menuWindow.CurrentBiomeIcon.sprite = _data.BiomeIcons[_data.BiomeService.CurrentBiome];
 			menuWindow.NextBiomeIcon.sprite = _data.BiomeIcons[_data.BiomeService.NextBiome];

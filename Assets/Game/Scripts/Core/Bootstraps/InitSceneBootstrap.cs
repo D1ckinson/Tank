@@ -38,9 +38,12 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			UIBinder uIBinder = new();
 			UiService uiService = new();
-			JuicyAnimator juicyAnimator = new(_gameConfig);
 			LevelRewardCalculator rewardCalculator = new();
 			CustomizationService customizationService = new();
+
+			JuicyAnimator juicyAnimator = new(_gameConfig);
+			UiElementFactory elementFactory = new(_uiConfig);
+			BattleUiController battleUiController = new(elementFactory);
 
 			InputMap inputMap = new();
 			IInputReader inputReader = YG2.envir.isDesktop ?
@@ -61,7 +64,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				juicyAnimator,
 				inputReader,
 				biomeService,
-				tankEconomyService);
+				tankEconomyService,
+				elementFactory,
+				battleUiController);
 
 			uIBinder.Init(data);
 			uiService.Init(data);
