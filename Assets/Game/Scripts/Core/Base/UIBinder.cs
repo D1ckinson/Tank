@@ -9,12 +9,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 {
 	public class UIBinder
 	{
-		private readonly IUiBinderData _data;
-
+		private IUiBinderData _data;
 		private SceneName _scene;
 		private Action _reviveAction;
 
-		public UIBinder(IUiBinderData data)
+		public void Init(IUiBinderData data)
 		{
 			_data = data.ThrowIfNull();
 		}

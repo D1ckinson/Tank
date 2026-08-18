@@ -6,9 +6,9 @@ namespace Assets.Game.Scripts.Core.Base
 {
 	public class CustomizationService : ICustomizationService
 	{
-		private readonly ICustomizationServiceData _data;
+		private ICustomizationServiceData _data;
 
-		public CustomizationService(ICustomizationServiceData data)
+		public void Init(ICustomizationServiceData data)
 		{
 			_data = data.ThrowIfNull();
 		}

@@ -14,8 +14,8 @@ namespace Assets.Game.Scripts.Ui
 	public class UiService : IUiService
 	{
 		private readonly Dictionary<Type, UiElement> _uiElements;
-		private readonly IUiServiceData _data;
 
+		private IUiServiceData _data;
 		private IconContainer[] _bulletIcons;
 		private IconContainer[] _chargeIcons;
 		private IconContainer[] _droneIcons;
@@ -23,10 +23,14 @@ namespace Assets.Game.Scripts.Ui
 		private Tween _reloadTween;
 		private Tween _adTween;
 
-		public UiService(IUiServiceData data)
+		public UiService()
+		{
+			_uiElements = new();
+		}
+
+		public void Init(IUiServiceData data)
 		{
 			_data = data.ThrowIfNull();
-			_uiElements = new();
 		}
 
 		public T GetWindow<T>()
@@ -65,7 +69,7 @@ namespace Assets.Game.Scripts.Ui
 		public void UpdateBuyButtonView(bool hasEmptyPanel)
 		{
 			int money = _data.Money;
-			int price = _data.TankPrice;
+			int price = _data.TankEconomyService.TankPrice;
 			bool canBuy = hasEmptyPanel && money >= price;
 
 			MenuWindow menuWindow = GetWindow<MenuWindow>();
@@ -75,8 +79,8 @@ namespace Assets.Game.Scripts.Ui
 			buyTankButton.PriceText.SetText(price);
 			buyTankButton.Button.interactable = canBuy;
 			buyTankButton.Notification.SetActive(canBuy);
-			buyTankButton.LevelNumber.SetText(_data.SpawnLevel);
-			buyTankButton.LevelProgressBar.value = _data.LevelProgressNormalized;
+			buyTankButton.LevelNumber.SetText(_data.TankEconomyService.SpawnLevel);
+			buyTankButton.LevelProgressBar.value = _data.TankEconomyService.LevelProgressNormalized;
 		}
 
 		public void SetupTankUI(int maxAmmoCount, int shootsToCharge, int enemyCount)
@@ -376,11 +380,11 @@ namespace Assets.Game.Scripts.Ui
 		{
 			MenuWindow menuWindow = GetWindow<MenuWindow>();
 			menuWindow.MoneyCountText.SetText(_data.Money);
-			menuWindow.CurrentBiomeIcon.sprite = _data.BiomeIcons[_data.CurrentBiome];
-			menuWindow.NextBiomeIcon.sprite = _data.BiomeIcons[_data.NextBiome];
+			menuWindow.CurrentBiomeIcon.sprite = _data.BiomeIcons[_data.BiomeService.CurrentBiome];
+			menuWindow.NextBiomeIcon.sprite = _data.BiomeIcons[_data.BiomeService.NextBiome];
 
-			int levelIndex = _data.CurrentLevelIndexInBiome;
-			ILevelConfig[] levelConfigs = _data.CurrentBiomeConfigs;
+			int levelIndex = _data.BiomeService.CurrentLevelIndexInBiome;
+			ILevelConfig[] levelConfigs = _data.BiomeService.CurrentBiomeConfigs;
 
 			IReadOnlyDictionary<LevelStatus, Sprite> levelStatusIcons = _data.LevelStatusIcons;
 			IReadOnlyDictionary<LevelParameter, Sprite> levelParameterIcons = _data.LevelParameterIcons;

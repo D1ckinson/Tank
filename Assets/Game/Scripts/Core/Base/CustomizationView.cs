@@ -19,7 +19,7 @@ namespace Assets.Game.Scripts.Core.Base
 
 		private Tank _tank;
 		private Transform _operator;
-		private GameDataHolder.GameData _gameData;
+		private GameData _gameData;
 
 		private CustomizationOption[] _tankOptions;
 		private CustomizationOption[] _skinOptions;
@@ -48,7 +48,7 @@ namespace Assets.Game.Scripts.Core.Base
 			_gameData.JuicyAnimator.Cleanup();
 		}
 
-		public void Init(GameDataHolder.GameData gameData)
+		public void Init(GameData gameData)
 		{
 			_gameData = gameData.ThrowIfNull();
 			IUiConfig uiConfig = _gameData.UiConfig;
@@ -289,7 +289,7 @@ namespace Assets.Game.Scripts.Core.Base
 
 				void SetTankLevel()
 				{
-					int tankLevel = _gameData.GetTankLevelByIndex(index);
+					int tankLevel = _gameData.TankEconomyService.GetTankLevelByIndex(index);
 					_gameData.SaveService.SaveTankLevel(tankLevel);
 
 					UpdateView();

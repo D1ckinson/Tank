@@ -15,7 +15,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 	{
 		[SerializeField] private CustomizationView _customizationView;
 
-		private GameDataHolder.GameData _gameData;
+		private GameData _gameData;
 		private Tank _tank;
 		private MergePanel _mergePanel;
 
@@ -29,7 +29,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			IGameConfig gameConfig = _gameData.GameConfig;
 			ISaveService saveService = _gameData.SaveService;
 
-			gameConfig.MenuEnvironment[_gameData.CurrentBiome].Instantiate();
+			gameConfig.MenuEnvironment[_gameData.BiomeService.CurrentBiome].Instantiate();
 			_mergePanel = gameConfig.MergePanel.Instantiate();
 
 			int tankLevel;
@@ -125,7 +125,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void LoadBattleScene()
 		{
-			switch (_gameData.CurrentLevelConfigs.LevelParameter)
+			switch (_gameData.BiomeService.CurrentLevelConfig.LevelParameter)
 			{
 				case Enums.LevelParameter.Drone:
 					SceneName.Drone.Load();
@@ -152,11 +152,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			}
 
 			MergeItem item = _gameData.GameConfig.MergeItem.Instantiate();
-			item.Init(_gameData.GameConfig.Tanks, _gameData.SpawnLevel, panel);
+			item.Init(_gameData.GameConfig.Tanks, _gameData.TankEconomyService.SpawnLevel, panel);
 			panel.SetItem(item);
 
 			ISaveService saveService = _gameData.SaveService;
-			saveService.SpendMoney(_gameData.TankPrice);
+			saveService.SpendMoney(_gameData.TankEconomyService.TankPrice);
 			saveService.IncreaseBoughtTanksCount();
 			saveService.SaveField(_mergePanel.Panels);
 

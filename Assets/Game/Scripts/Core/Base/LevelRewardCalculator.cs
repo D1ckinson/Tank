@@ -4,9 +4,9 @@ namespace Assets.Game.Scripts.Core.Base
 {
 	public class LevelRewardCalculator
 	{
-		private readonly ILevelRewardCalculatorData _data;
+		private ILevelRewardCalculatorData _data;
 
-		public LevelRewardCalculator(ILevelRewardCalculatorData data)
+		public void Init(ILevelRewardCalculatorData data)
 		{
 			_data = data.ThrowIfNull();
 		}

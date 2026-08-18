@@ -9,23 +9,13 @@ namespace Assets.Game.Scripts.Core.Interfaces
 	{
 		int Money { get; }
 
-		int TankPrice { get; }
-
-		int SpawnLevel { get; }
-
-		int CurrentLevelIndexInBiome { get; }
-
-		float LevelProgressNormalized { get; }
-
 		Color ChargeIconColor { get; }
 
 		IUiConfig UiConfig { get; }
 
-		Biome NextBiome { get; }
+		IBiomeService BiomeService { get; }
 
-		Biome CurrentBiome { get; }
-
-		ILevelConfig[] CurrentBiomeConfigs { get; }
+		ITankEconomyService TankEconomyService { get; }
 
 		IReadOnlyDictionary<Icon, Sprite> Icons { get; }
 

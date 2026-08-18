@@ -1,8 +1,15 @@
 ﻿using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Configs;
+using Assets.Game.Scripts.Core.Interfaces;
+using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.Extensions;
 using Assets.Game.Scripts.Generated;
+using Assets.Game.Scripts.Inputs;
+using Assets.Game.Scripts.JuicyAnimation;
+using Assets.Game.Scripts.Tanks;
+using Assets.Game.Scripts.Ui;
 using UnityEngine;
+using YG;
 
 namespace Assets.Game.Scripts.Core.Bootstraps
 {
@@ -18,16 +25,52 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		}
 #endif
 
-		public void Awake()
+		public void Start()
 		{
 			GameDataHolder dataHolder = new GameObject(nameof(GameDataHolder)).AddComponent<GameDataHolder>();
 
-			dataHolder.Init(_gameConfig, _uiConfig);
-			DontDestroyOnLoad(dataHolder);
-		}
+			ISaveService saveService = new YGSaveService();
+			ILevelSetter levelSetter = new LevelSetter(_gameConfig);
+			ITankFactory tankFactory = new TankFactory(_gameConfig);
+			IAudioService audioService = new AudioService(_gameConfig.AudioMixer);
+			IBiomeService biomeService = new BiomeService(_gameConfig, saveService);
+			ITankEconomyService tankEconomyService = new TankEconomyService(_gameConfig, saveService);
 
-		private void Start()
-		{
+			UIBinder uIBinder = new();
+			UiService uiService = new();
+			JuicyAnimator juicyAnimator = new(_gameConfig);
+			LevelRewardCalculator rewardCalculator = new();
+			CustomizationService customizationService = new();
+
+			InputMap inputMap = new();
+			IInputReader inputReader = YG2.envir.isDesktop ?
+				new DesktopInputReader(inputMap) :
+				new MobileInputReader(inputMap);
+
+			GameData data = new(
+				_gameConfig,
+				_uiConfig,
+				saveService,
+				levelSetter,
+				tankFactory,
+				uiService,
+				audioService,
+				customizationService,
+				uIBinder,
+				rewardCalculator,
+				juicyAnimator,
+				inputReader,
+				biomeService,
+				tankEconomyService);
+
+			uIBinder.Init(data);
+			uiService.Init(data);
+			rewardCalculator.Init(data);
+			customizationService.Init(data);
+
+			dataHolder.Init(data);
+			DontDestroyOnLoad(dataHolder);
+
 			SceneName.Menu.Load();
 		}
 	}

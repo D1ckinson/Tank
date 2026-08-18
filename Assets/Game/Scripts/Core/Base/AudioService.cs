@@ -19,7 +19,7 @@ namespace Assets.Game.Scripts.Core.Base
 		public void ToggleAudio(bool isOn)
 		{
 			float value = isOn ? MaxAudio : MinAudio;
-			_audioMixer.SetFloat(GameDataHolder.GameData.VolumeId, value);
+			_audioMixer.SetFloat(GameData.VolumeId, value);
 		}
 	}
 }

@@ -16,7 +16,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		[SerializeField] private AudioSource _zoomIn;
 		[SerializeField] private AudioSource _zoomOut;
 
-		private GameDataHolder.GameData _gameData;
+		private GameData _gameData;
 		private LevelEnvironment _levelEnvironment;
 		private Tank _tank;
 		private LevelParameter _levelParameter;
@@ -48,8 +48,8 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_gameData.InputReader.Enable();
 
 			Enemy[] enemies = _levelEnvironment.Enemies;
-			Material enemyMainMaterial = _gameData.EnemyMaterials[0];
-			Material enemyAdditionalMaterial = _gameData.EnemyMaterials[1];
+			Material enemyMainMaterial = _gameData.BiomeService.EnemyMaterials[0];
+			Material enemyAdditionalMaterial = _gameData.BiomeService.EnemyMaterials[1];
 
 			foreach (Enemy enemy in enemies)
 			{
@@ -117,7 +117,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void CreateUi()
 		{
-			_levelParameter = _gameData.CurrentLevelConfigs.LevelParameter;
+			_levelParameter = _gameData.BiomeService.CurrentLevelConfig.LevelParameter;
 
 			IUiService uiService = _gameData.UiService;
 			int enemyCount = _levelEnvironment.Enemies.Length;
