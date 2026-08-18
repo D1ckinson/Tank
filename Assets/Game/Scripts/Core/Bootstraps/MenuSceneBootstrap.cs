@@ -105,7 +105,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void CreateUi()
 		{
-			_gameData.UiService.CreateMenuUI(_mergePanel.HasEmpty);
+			_gameData.MenuUiService.CreateMenuUI(_mergePanel.HasEmpty);
 			UiElementFactory elementFactory = _gameData.UiElementFactory;
 
 			MenuWindow menuWindow = elementFactory.Get<MenuWindow>();
@@ -208,17 +208,17 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		private void UpdateBuyButtonView()
 		{
-			_gameData.UiService.UpdateBuyButtonView(_mergePanel.HasEmpty);
+			_gameData.MenuUiService.UpdateBuyButtonView(_mergePanel.HasEmpty);
 		}
 
 		private void CloseSettings()
 		{
-			_gameData.UiService.ToggleMenuSettings(false);
+			_gameData.MenuUiService.ToggleMenuSettings(false);
 		}
 
 		private void OpenSettings()
 		{
-			_gameData.UiService.ToggleMenuSettings(true);
+			_gameData.MenuUiService.ToggleMenuSettings(true);
 		}
 
 		private void OpenCustomization()

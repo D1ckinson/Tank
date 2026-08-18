@@ -26,8 +26,8 @@ namespace Assets.Game.Scripts.Bullets
 			}
 
 			Explode();
-			_rigidbody.velocity = Vector3.zero;
 			_rigidbody.isKinematic = true;
+			_rigidbody.velocity = Vector3.zero;
 		}
 
 		private void OnDestroy()

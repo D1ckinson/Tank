@@ -1,8 +1,4 @@
-﻿using System.Collections.Generic;
-using Assets.Game.Scripts.Core.Base;
-using Assets.Game.Scripts.Core.Enums;
-using Assets.Game.Scripts.Ui;
-using UnityEngine;
+﻿using Assets.Game.Scripts.Ui;
 
 namespace Assets.Game.Scripts.Core.Interfaces
 {
@@ -10,24 +6,14 @@ namespace Assets.Game.Scripts.Core.Interfaces
 	{
 		int Money { get; }
 
-		Color ChargeIconColor { get; }
-
-		IUiConfig UiConfig { get; }
-
 		IBiomeService BiomeService { get; }
 
 		ITankEconomyService TankEconomyService { get; }
 
-		BattleUiController BattleUiController { get; }
+		UiHelper UiHelper { get; }
 
 		UiElementFactory UiElementFactory { get; }
 
-		IReadOnlyDictionary<Icon, Sprite> Icons { get; }
-
-		IReadOnlyDictionary<Biome, Sprite> BiomeIcons { get; }
-
-		IReadOnlyDictionary<LevelStatus, Sprite> LevelStatusIcons { get; }
-
-		IReadOnlyDictionary<LevelParameter, Sprite> LevelParameterIcons { get; }
+		BattleUiController BattleUiController { get; }
 	}
 }

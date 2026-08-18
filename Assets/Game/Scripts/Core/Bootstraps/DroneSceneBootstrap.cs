@@ -121,7 +121,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			int enemyCount = _levelEnvironment.Enemies.Length;
 
-			_gameData.UiService.SetupDroneUI(enemyCount, _droneCount);
+			_gameData.DroneUiService.SetupDroneUI(enemyCount, _droneCount);
 
 			AimButton aimButton = _gameData.UiElementFactory.Get<HudWindow>().AimButton;
 			aimButton.PointerPressed += LaunchDrone;
@@ -143,9 +143,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			int totalMoney = _gameData.SaveService.Money;
 			int gameLevel = _gameData.SaveService.GameLevel;
 
-			IUiService uiService = _gameData.UiService;
-			uiService.ShowVictoryWindow(money, totalMoney, gameLevel, _levelParameter);
-
+			_gameData.GameOverUiService.ShowVictoryWindow(money, totalMoney, gameLevel, _levelParameter);
 			_gameData.SaveService.AddMoney(money);
 			_gameData.SaveService.CompleteGameLevel();
 		}
@@ -156,7 +154,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_drone.Fly();
 			_operator.LaunchDrone();
 
-			_gameData.UiService.ShowDroneHud();
+			_gameData.DroneUiService.ShowDroneHud();
 			_levelEnvironment.OrbitCamera.enabled = false;
 
 			Transform cameraPosition = _drone.CameraPosition;
@@ -186,8 +184,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_levelEnvironment.OrbitCamera.enabled = true;
 			_glitchier.Disable();
 
-			IUiService uiService = _gameData.UiService;
-			uiService.HideDroneHud(_droneCount);
+			_gameData.DroneUiService.HideDroneHud(_droneCount);
 
 			if (_killCount == _levelEnvironment.Enemies.Length)
 			{
@@ -206,14 +203,14 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			_levelEnvironment.Enemies.ForEach(enemy => enemy.StopShoot());
 
-			uiService.ShowLoseWindow(money, _gameData.GameConfig.ReviveAdTime);
+			_gameData.GameOverUiService.ShowLoseWindow(money, _gameData.GameConfig.ReviveAdTime);
 			_gameData.UiElementFactory.Get<DroneHud>().Disable();
 		}
 
 		private void AddDrones()
 		{
 			_droneCount = _gameData.GameConfig.DroneCount;
-			_gameData.UiService.HideDroneHud(_droneCount);
+			_gameData.DroneUiService.HideDroneHud(_droneCount);
 		}
 	}
 }

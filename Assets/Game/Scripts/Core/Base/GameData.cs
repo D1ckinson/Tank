@@ -12,14 +12,21 @@ using UnityEngine;
 
 namespace Assets.Game.Scripts.Core.Base
 {
-	public class GameData : IUiServiceData, ICustomizationServiceData, ILevelRewardCalculatorData, IUiBinderData
+	public class GameData :
+		ICustomizationServiceData,
+		ILevelRewardCalculatorData,
+		ITankUiServiceData,
+		IUiHelperData,
+		IUiBinderData
 	{
 		public const string VolumeId = "Volume";
 
 		public readonly LevelRewardCalculator LevelRewardCalculator;
 		public readonly JuicyAnimator JuicyAnimator;
 		public readonly UIBinder UiBinder;
-		public readonly IUiService UiService;
+		public readonly ITankUiService TankUiService;
+		public readonly IDroneUiService DroneUiService;
+
 		public readonly IGameConfig GameConfig;
 		public readonly IInputReader InputReader;
 		public readonly ISaveService SaveService;
@@ -35,7 +42,7 @@ namespace Assets.Game.Scripts.Core.Base
 			ISaveService saveService,
 			ILevelSetter levelSetter,
 			ITankFactory tankFactory,
-			IUiService uiService,
+			ITankUiService tankUiService,
 			IAudioService audioService,
 			ICustomizationService customizationService,
 			UIBinder uIBinder,
@@ -45,14 +52,18 @@ namespace Assets.Game.Scripts.Core.Base
 			IBiomeService biomeService,
 			ITankEconomyService tankEconomyService,
 			UiElementFactory elementFactory,
-			BattleUiController battleUiController)
+			BattleUiController battleUiController,
+			IMenuUiService menuUiService,
+			UiHelper uiHelper,
+			IDroneUiService droneUiService,
+			IGameOverUiService gameOverUiService)
 		{
 			GameConfig = gameConfig.ThrowIfNull();
 			UiConfig = uiConfig.ThrowIfNull();
 			SaveService = saveService.ThrowIfNull();
 			LevelSetter = levelSetter.ThrowIfNull();
 			TankFactory = tankFactory.ThrowIfNull();
-			UiService = uiService.ThrowIfNull();
+			TankUiService = tankUiService.ThrowIfNull();
 			AudioService = audioService.ThrowIfNull();
 			CustomizationService = customizationService.ThrowIfNull();
 			UiBinder = uIBinder.ThrowIfNull();
@@ -63,6 +74,10 @@ namespace Assets.Game.Scripts.Core.Base
 			TankEconomyService = tankEconomyService.ThrowIfNull();
 			UiElementFactory = elementFactory.ThrowIfNull();
 			BattleUiController = battleUiController.ThrowIfNull();
+			MenuUiService = menuUiService.ThrowIfNull();
+			UiHelper = uiHelper.ThrowIfNull();
+			DroneUiService = droneUiService.ThrowIfNull();
+			GameOverUiService = gameOverUiService.ThrowIfNull();
 		}
 
 		public int Money => SaveService.Money;
@@ -90,6 +105,12 @@ namespace Assets.Game.Scripts.Core.Base
 		public UiElementFactory UiElementFactory { get; }
 
 		public BattleUiController BattleUiController { get; }
+
+		public IGameOverUiService GameOverUiService { get; }
+
+		public IMenuUiService MenuUiService { get; }
+
+		public UiHelper UiHelper { get; }
 
 		IReadOnlySaveService ICustomizationServiceData.SaveService => SaveService;
 

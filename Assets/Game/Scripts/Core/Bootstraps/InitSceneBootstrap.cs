@@ -37,7 +37,11 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			ITankEconomyService tankEconomyService = new TankEconomyService(_gameConfig, saveService);
 
 			UIBinder uIBinder = new();
-			UiService uiService = new();
+			UiHelper uiHelper = new();
+			TankUiService tankUiService = new();
+			MenuUiService menuUiService = new();
+			DroneUiService droneUiService = new();
+			GameOverUiService gameOverUiService = new();
 			LevelRewardCalculator rewardCalculator = new();
 			CustomizationService customizationService = new();
 
@@ -49,14 +53,13 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			IInputReader inputReader = YG2.envir.isDesktop ?
 				new DesktopInputReader(inputMap) :
 				new MobileInputReader(inputMap);
-
 			GameData data = new(
 				_gameConfig,
 				_uiConfig,
 				saveService,
 				levelSetter,
 				tankFactory,
-				uiService,
+				tankUiService,
 				audioService,
 				customizationService,
 				uIBinder,
@@ -66,11 +69,19 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				biomeService,
 				tankEconomyService,
 				elementFactory,
-				battleUiController);
+				battleUiController,
+				menuUiService,
+				uiHelper,
+				droneUiService,
+				gameOverUiService);
 
 			uIBinder.Init(data);
-			uiService.Init(data);
+			uiHelper.Init(data);
+			tankUiService.Init(data);
+			menuUiService.Init(data);
+			droneUiService.Init(data);
 			rewardCalculator.Init(data);
+			gameOverUiService.Init(data);
 			customizationService.Init(data);
 
 			dataHolder.Init(data);

@@ -119,10 +119,10 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		{
 			_levelParameter = _gameData.BiomeService.CurrentLevelConfig.LevelParameter;
 
-			IUiService uiService = _gameData.UiService;
+			ITankUiService tankUiService = _gameData.TankUiService;
 			int enemyCount = _levelEnvironment.Enemies.Length;
 
-			uiService.SetupTankUI(_tank.MaxAmmoCount, _tank.ShootsToCharge, enemyCount);
+			tankUiService.SetupTankUI(_tank.MaxAmmoCount, _tank.ShootsToCharge, enemyCount);
 
 			UiElementFactory elementFactory = _gameData.UiElementFactory;
 			elementFactory.Get<AimWindow>().BackButton.Subscribe(CancelFire);
@@ -162,9 +162,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			int totalMoney = _gameData.SaveService.Money;
 			int gameLevel = _gameData.SaveService.GameLevel;
 
-			IUiService uiService = _gameData.UiService;
-			uiService.ShowVictoryWindow(money, totalMoney, gameLevel, _levelParameter);
-
+			_gameData.GameOverUiService.ShowVictoryWindow(money, totalMoney, gameLevel, _levelParameter);
 			_gameData.SaveService.AddMoney(money);
 			_gameData.SaveService.CompleteGameLevel();
 		}
@@ -186,9 +184,9 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 				_tank.Shoot();
 			}
 
-			IUiService uiService = _gameData.UiService;
-			uiService.UpdateAmmoView(_tank.AmmoCount);
-			uiService.UpdateChargeView(_tank.ChargesCount);
+			ITankUiService tankUiService = _gameData.TankUiService;
+			tankUiService.UpdateAmmoView(_tank.AmmoCount);
+			tankUiService.UpdateChargeView(_tank.ChargesCount);
 
 			ZoomOut();
 		}
@@ -198,7 +196,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_isFireCanceled = false;
 			_levelEnvironment.OrbitCamera.ZoomIn();
 
-			_gameData.UiService.ShowZoomIn();
+			_gameData.TankUiService.ShowZoomIn();
 			_tank.Aim();
 			_zoomIn.Play();
 		}
@@ -206,7 +204,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 		private void ZoomOut()
 		{
 			_levelEnvironment.OrbitCamera.ZoomOut();
-			_gameData.UiService.ShowZoomOut();
+			_gameData.TankUiService.ShowZoomOut();
 
 			_tank.CancelAim();
 			_zoomOut.Play();
@@ -228,7 +226,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			_gameData.InputReader.Disable();
 			int money = _gameData.LevelRewardCalculator.Calculate(_killCount);
 
-			_gameData.UiService.ShowLoseWindow(money, _gameData.GameConfig.ReviveAdTime);
+			_gameData.GameOverUiService.ShowLoseWindow(money, _gameData.GameConfig.ReviveAdTime);
 			_levelEnvironment.Enemies.ForEach(enemy => enemy.StopShoot());
 		}
 
@@ -238,7 +236,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 			ZoomOut();
 
-			_gameData.UiService.ShowReload(time);
+			_gameData.TankUiService.ShowReload(time);
 			_gameData.UiElementFactory.Get<AimWindow>().SuperShootView.Highlight();
 		}
 	}
