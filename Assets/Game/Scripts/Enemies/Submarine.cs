@@ -1,20 +1,19 @@
-﻿using System.Collections.Generic;
+﻿using System.Linq;
 using Assets.Game.Scripts.Movements;
+using Assets.Game.Scripts.StateMachineLogic.Base;
+using Assets.Game.Scripts.StateMachineLogic.EnemyStates;
+using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Enemies
 {
 	public class Submarine : Enemy
 	{
-		private readonly List<Shooter> _aliveShooters = new();
-
 		[SerializeField] private SplineMovement _movement;
 		[SerializeField] private Shooter[] _shooters;
 
-		private int _currentShooterIndex;
-		private bool _isDead;
-		private bool _tankFired;
-		private bool _isAttacking;
+		private StateMachine _stateMachine;
+		private SubmarineAttackState _attackState;
 
 		private void Awake()
 		{
@@ -26,157 +25,47 @@ namespace Assets.Game.Scripts.Enemies
 			Health.Died += OnDeath;
 			_movement.StartMoving();
 
-			foreach (Shooter shooter in _shooters)
-			{
-				if (shooter != null)
-				{
-					shooter.BurstEnded += OnBurstEnd;
-					_aliveShooters.Add(shooter);
-				}
-			}
+			_stateMachine = new StateMachine();
+			_attackState = new SubmarineAttackState(_stateMachine, this, _shooters.ToList());
 
-			if (_aliveShooters.Count == 0)
-			{
-				_isDead = true;
-				Health.TakeDamage(float.MaxValue, default);
-			}
+			_stateMachine
+				.Add(_attackState)
+				.Add(new SubmarinePatrolState())
+				.Add(new SubmarineDeadState(_movement));
+
+			_stateMachine.SetState<SubmarinePatrolState>();
 		}
 
 		private void Update()
 		{
-			if (_isDead || _isAttacking == false || _tankFired == false)
-			{
-				return;
-			}
-
-			if (_currentShooterIndex >= _aliveShooters.Count || _aliveShooters[_currentShooterIndex] == null)
-			{
-				RemoveDeadShooters();
-
-				if (_aliveShooters.Count == 0)
-				{
-					_isAttacking = false;
-					Health.TakeDamage(float.MaxValue, default);
-
-					return;
-				}
-
-				if (_currentShooterIndex >= _aliveShooters.Count)
-				{
-					_currentShooterIndex = 0;
-				}
-			}
-
-			_aliveShooters[_currentShooterIndex].StartShooting();
-			_isAttacking = false;
+			_stateMachine.Update();
 		}
 
 		public override void StopShoot()
 		{
-			foreach (Shooter shooter in _aliveShooters)
-			{
-				if (shooter != null)
-				{
-					shooter.StopShooting();
-				}
-			}
+			_stateMachine.SetState<SubmarinePatrolState>();
+		}
 
-			_isAttacking = false;
-			_tankFired = false;
+		public void ApplyFatalDamage()
+		{
+			Health.TakeDamage(float.MaxValue, default);
 		}
 
 		protected override void OnTankFire()
 		{
-			if (_isDead)
-			{
-				return;
-			}
-
-			_tankFired = true;
-
-			foreach (Shooter shooter in _aliveShooters)
-			{
-				if (shooter != null)
-				{
-					shooter.SetTarget(TankPosition);
-				}
-			}
-
-			RemoveDeadShooters();
-
-			if (_aliveShooters.Count == 0)
-			{
-				Health.TakeDamage(float.MaxValue, default);
-
-				return;
-			}
-
-			_currentShooterIndex = 0;
-			_isAttacking = true;
+			_shooters.ForEach(shooter => shooter.SetTarget(TankPosition));
+			_stateMachine.SetState<SubmarineAttackState>();
 		}
 
 		private void OnDeath(Health _)
 		{
-			if (_isDead)
-			{
-				return;
-			}
-
-			_isDead = true;
-			StopShoot();
-			_movement.StopMoving();
-		}
-
-		private void OnBurstEnd(Shooter shooter)
-		{
-			if (_isDead || _tankFired == false)
-			{
-				return;
-			}
-
-			RemoveDeadShooters();
-
-			if (_aliveShooters.Count == 0)
-			{
-				Health.TakeDamage(float.MaxValue, default);
-
-				return;
-			}
-
-			_currentShooterIndex++;
-
-			if (_currentShooterIndex >= _aliveShooters.Count)
-			{
-				_currentShooterIndex = 0;
-			}
-
-			_isAttacking = true;
-		}
-
-		private void RemoveDeadShooters()
-		{
-			for (int i = _aliveShooters.Count - 1; i >= 0; i--)
-			{
-				if (_aliveShooters[i] == null)
-				{
-					_aliveShooters.RemoveAt(i);
-				}
-			}
+			_stateMachine.SetState<SubmarineDeadState>();
 		}
 
 		private void Cleanup()
 		{
 			Destroyed -= Cleanup;
-
-			foreach (Shooter shooter in _aliveShooters)
-			{
-				if (shooter != null)
-				{
-					shooter.BurstEnded -= OnBurstEnd;
-				}
-			}
-
-			_aliveShooters.Clear();
+			_stateMachine?.Dispose();
 		}
 	}
 }

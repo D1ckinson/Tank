@@ -1,5 +1,8 @@
-﻿using Assets.Game.Scripts.Movements;
-using Assets.Scripts.Tools.Base;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Assets.Game.Scripts.Movements;
+using Assets.Game.Scripts.StateMachineLogic.Base;
+using Assets.Game.Scripts.StateMachineLogic.EnemyStates;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.Enemies
@@ -11,9 +14,15 @@ namespace Assets.Game.Scripts.Enemies
 		[SerializeField] private Propeller[] _propellers;
 		[SerializeField] private Rotator _rotator;
 
-		private int _currentShooterIndex;
-		private bool _isAttacking;
+		private StateMachine _stateMachine;
+		private HelicopterFlyState _flyState;
+		private HelicopterAttackState _attackState;
+		private List<Shooter> _aliveShooters;
 		private bool _tankFired;
+
+		public bool CanAttack => _tankFired;
+
+		public Transform TargetPosition => TankPosition;
 
 		private void Awake()
 		{
@@ -25,91 +34,51 @@ namespace Assets.Game.Scripts.Enemies
 			Health.Died += OnDeath;
 			_movement.StoppedAtNode += OnStoppedAtNode;
 
-			_shooters.ForEach(shooter => shooter.BurstEnded += OnBurstEnd);
+			_aliveShooters = _shooters.ToList();
+			_aliveShooters.ForEach(shooter => shooter.BurstEnded += OnBurstEnd);
+
+			_stateMachine = new StateMachine();
+			_flyState = new HelicopterFlyState(_stateMachine, _movement, this);
+			_attackState = new HelicopterAttackState(_stateMachine, this, _movement, _rotator, _aliveShooters);
+
+			_stateMachine
+				.Add(_flyState)
+				.Add(_attackState)
+				.Add(new HelicopterDeadState(_propellers));
+
+			_stateMachine.SetState<HelicopterFlyState>();
 		}
 
 		private void Update()
 		{
-			if (_isAttacking == false || _movement.IsMoving)
-			{
-				return;
-			}
-
-			_rotator.RotateTo(TankPosition);
-
-			if (_rotator.IsFacingTarget(TankPosition) == false)
-			{
-				return;
-			}
-
-			if (_shooters[_currentShooterIndex] == null)
-			{
-				MoveToNextShooter();
-
-				return;
-			}
-
-			_shooters[_currentShooterIndex].StartShooting();
+			_stateMachine.Update();
 		}
 
 		public override void StopShoot()
 		{
-			foreach (Shooter shooter in _shooters)
-			{
-				if (shooter != null)
-				{
-					shooter.StopShooting();
-				}
-			}
-
-			_isAttacking = false;
 			_tankFired = false;
+			_stateMachine.SetState<HelicopterFlyState>();
 		}
 
 		protected override void OnTankFire()
 		{
 			_tankFired = true;
-			_shooters.ForEach(shooter => shooter.SetTarget(TankPosition));
+			_aliveShooters.ForEach(shooter => shooter.SetTarget(TankPosition));
 		}
 
 		private void OnDeath(Health _)
 		{
-			StopShoot();
-			_propellers.ForEach(propeller => propeller.Disable());
-		}
-
-		private void OnBurstEnd(Shooter shooter)
-		{
-			shooter.StopShooting();
-			MoveToNextShooter();
+			_stateMachine.SetState<HelicopterDeadState>();
 		}
 
 		private void OnStoppedAtNode()
 		{
-			if (_tankFired == false)
-			{
-				return;
-			}
-
-			if (_movement.IsMoving)
-			{
-				_movement.StopMoving();
-			}
-
-			_currentShooterIndex = 0;
-			_isAttacking = true;
+			_flyState.OnNodeReached();
 		}
 
-		private void MoveToNextShooter()
+		private void OnBurstEnd(Shooter _)
 		{
-			_currentShooterIndex++;
-
-			if (_currentShooterIndex >= _shooters.Length)
-			{
-				_currentShooterIndex = 0;
-				_isAttacking = false;
-				_movement.StartMoving();
-			}
+			_attackState.OnCurrentBurstEnded();
 		}
 
 		private void Cleanup()
@@ -117,13 +86,15 @@ namespace Assets.Game.Scripts.Enemies
 			Destroyed -= Cleanup;
 			_movement.StoppedAtNode -= OnStoppedAtNode;
 
-			foreach (Shooter shooter in _shooters)
+			foreach (Shooter shooter in _aliveShooters)
 			{
 				if (shooter != null)
 				{
 					shooter.BurstEnded -= OnBurstEnd;
 				}
 			}
+
+			_stateMachine?.Dispose();
 		}
 	}
 }
