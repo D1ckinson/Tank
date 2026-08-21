@@ -35,5 +35,5 @@
 + удалить ResetProgressButton скрипт
 + удалить ClearLevelButton скрипт
 
-удалить бутстрапы и GameDataHolder
-возможно выделить общий стейт на все GameState
+стейт машины врагов и игры, декомпозиция UiService и GameData
+саттика на new() и Method(Vector3 _). нет неймспейсов? Debug.Log()

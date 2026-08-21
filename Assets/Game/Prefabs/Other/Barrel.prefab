@@ -69,7 +69,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _damage: 10
   _damageRadius: 3
-  _hitCount: 20
+  _hitCount: 30
   _health: {fileID: 5051708692074525838}
 --- !u!114 &4687105806379844558
 MonoBehaviour:

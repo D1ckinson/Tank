@@ -2076,7 +2076,7 @@ MonoBehaviour:
   _damage: 50
   _damageRadius: 5
   _lifeTime: 4
-  _hitCount: 20
+  _hitCount: 30
   _leaner: {fileID: 6130419768452079269}
   <CameraPosition>k__BackingField: {fileID: 509760536329474386}
 --- !u!54 &2781063829687134709
