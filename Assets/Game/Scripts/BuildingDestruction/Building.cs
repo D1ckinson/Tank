@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace Assets.Game.Scripts.BuildingDestruction
@@ -112,8 +111,6 @@ namespace Assets.Game.Scripts.BuildingDestruction
 				}
 			}
 
-			int groundedCount = nodesToBake.Count(node => node != null && node.IsGrounded);
-
 			CheckOrphans(nodesToBake);
 		}
 
@@ -139,7 +136,6 @@ namespace Assets.Game.Scripts.BuildingDestruction
 		public void RemovePhysics()
 		{
 			MeshFilter[] filters = GetComponentsInChildren<MeshFilter>(true);
-			int removedCount = 0;
 
 			foreach (MeshFilter filter in filters)
 			{
@@ -158,8 +154,6 @@ namespace Assets.Game.Scripts.BuildingDestruction
 					{
 						DestroyImmediate(collider);
 					}
-
-					removedCount++;
 				}
 
 				if (filter.TryGetComponent(out Rigidbody rigidbody))
@@ -172,8 +166,6 @@ namespace Assets.Game.Scripts.BuildingDestruction
 					{
 						DestroyImmediate(rigidbody);
 					}
-
-					removedCount++;
 				}
 			}
 		}

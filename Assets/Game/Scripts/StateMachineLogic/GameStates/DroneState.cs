@@ -41,7 +41,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 			GameData.DroneUiService.SetupDroneUI(enemyCount, _droneCount);
 
 			AimButton aimButton = GameData.UiElementFactory.Get<HudWindow>().AimButton;
-			aimButton.PointerPressed += LaunchDrone;
+			aimButton.PointerPressed += OnPointerPressed;
 			GameData.UiBinder.Bind(() => StateMachine.SetState<DroneState>(true), AddDrones);
 		}
 
@@ -73,7 +73,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 			gameConfig.Glasses.Instantiate(_operator.GlassesPoint);
 			gameConfig.Controller.Instantiate(_operator.ControllerPoint);
 
-			GameData.InputReader.Move += RotateDrone;
+			GameData.InputReader.Moving += OnMoving;
 
 			LevelEnvironment.Enemies.ForEach(enemy => enemy.Init(_operator));
 			Transform dronePoint = LevelEnvironment.DronePoint;
@@ -86,7 +86,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
 		protected override void OnExit()
 		{
-			GameData.InputReader.Move -= RotateDrone;
+			GameData.InputReader.Moving -= OnMoving;
 
 			if (_drone != null)
 			{
@@ -98,24 +98,11 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 			if (hudWindow != null)
 			{
 				AimButton aimButton = hudWindow.AimButton;
-				aimButton.PointerPressed -= LaunchDrone;
+				aimButton.PointerPressed -= OnPointerPressed;
 			}
 		}
 
-		private void ShowVictoryWindow()
-		{
-			GameData.InputReader.Disable();
-
-			int money = GameData.LevelRewardCalculator.Calculate(_killCount);
-			int totalMoney = GameData.SaveService.Money;
-			int gameLevel = GameData.SaveService.GameLevel;
-
-			GameData.GameOverUiService.ShowVictoryWindow(money, totalMoney, gameLevel, _levelParameter);
-			GameData.SaveService.AddMoney(money);
-			GameData.SaveService.CompleteGameLevel();
-		}
-
-		private void LaunchDrone()
+		private void OnPointerPressed()
 		{
 			_droneCount--;
 			_drone.Fly();
@@ -131,7 +118,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 			_glitchier.Enable();
 		}
 
-		private void RotateDrone(Vector2 vector)
+		private void OnMoving(Vector2 vector)
 		{
 			if (_drone.IsFlying == false)
 			{
@@ -155,7 +142,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
 			if (_killCount == LevelEnvironment.Enemies.Length)
 			{
-				ShowVictoryWindow();
+				ShowVictoryWindow(_killCount, _levelParameter);
 
 				return;
 			}

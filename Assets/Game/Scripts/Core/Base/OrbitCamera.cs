@@ -79,7 +79,7 @@ namespace Assets.Game.Scripts.Core.Base
 		{
 			if (_input != null)
 			{
-				_input.Move -= OnMove;
+				_input.Moving -= OnMove;
 			}
 
 			_tween?.Kill();
@@ -90,7 +90,7 @@ namespace Assets.Game.Scripts.Core.Base
 			_input = input.ThrowIfNull();
 
 			OnMove(Vector2.zero);
-			_input.Move += OnMove;
+			_input.Moving += OnMove;
 		}
 
 		public void ZoomIn()

@@ -17,7 +17,7 @@ namespace Assets.Game.Scripts.Inputs
 			_inputMap.Player.Delta.canceled += OnDeltaPerformed;
 		}
 
-		public event Action<Vector2> Move;
+		public event Action<Vector2> Moving;
 
 		public void Enable()
 		{
@@ -41,7 +41,7 @@ namespace Assets.Game.Scripts.Inputs
 		private void OnDeltaPerformed(InputAction.CallbackContext context)
 		{
 			Vector2 delta = context.ReadValue<Vector2>();
-			Move?.Invoke(delta);
+			Moving?.Invoke(delta);
 		}
 	}
 }

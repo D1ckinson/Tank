@@ -75,6 +75,11 @@ namespace Assets.Game.Scripts.Enemies
 			{
 				_movement.ArrivedAtTarget -= OnArrivedAtTarget;
 			}
+
+			if (Health != null)
+			{
+				Health.Died -= OnDeath;
+			}
 		}
 
 		public override void StopShoot()

@@ -21,7 +21,7 @@ namespace Assets.Game.Scripts.Inputs
 			_inputMap.Player.Delta.performed += OnDeltaPerformed;
 		}
 
-		public event Action<Vector2> Move;
+		public event Action<Vector2> Moving;
 
 		public void Enable()
 		{
@@ -60,7 +60,7 @@ namespace Assets.Game.Scripts.Inputs
 
 			Mouse.current?.WarpCursorPosition(_cursorPosition);
 
-			Move?.Invoke(Vector2.zero);
+			Moving?.Invoke(Vector2.zero);
 		}
 
 		private void OnDeltaPerformed(InputAction.CallbackContext context)
@@ -76,7 +76,7 @@ namespace Assets.Game.Scripts.Inputs
 			}
 
 			Vector2 delta = context.ReadValue<Vector2>();
-			Move?.Invoke(delta);
+			Moving?.Invoke(delta);
 		}
 
 		private void SetCursorState(bool isEnabled)

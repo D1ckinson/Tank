@@ -1,5 +1,6 @@
 ﻿using System;
 using Assets.Game.Scripts.Core.Base;
+using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.Enemies;
 using Assets.Game.Scripts.StateMachineLogic.Base;
@@ -22,7 +23,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
 		public GameData GameData { get; }
 
-		public StateMachine StateMachine {  get; }
+		public StateMachine StateMachine { get; }
 
 		public LevelEnvironment LevelEnvironment { get; private set; }
 
@@ -83,6 +84,22 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 		public void Dispose()
 		{
 			Exit();
+		}
+
+		protected void ShowVictoryWindow(int killCount, LevelParameter levelParameter)
+		{
+			killCount.ThrowIfNegative();
+			levelParameter.ThrowIfDefault();
+
+			GameData.InputReader.Disable();
+
+			int money = GameData.LevelRewardCalculator.Calculate(killCount);
+			int totalMoney = GameData.SaveService.Money;
+			int gameLevel = GameData.SaveService.GameLevel;
+
+			GameData.GameOverUiService.ShowVictoryWindow(money, totalMoney, gameLevel, levelParameter);
+			GameData.SaveService.AddMoney(money);
+			GameData.SaveService.CompleteGameLevel();
 		}
 
 		protected abstract void OnExit();

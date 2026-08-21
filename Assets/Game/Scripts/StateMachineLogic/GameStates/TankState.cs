@@ -58,8 +58,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 			elementFactory.Get<AimWindow>().BackButton.Subscribe(CancelFire);
 
 			AimButton aimButton = elementFactory.Get<HudWindow>().AimButton;
-			aimButton.PointerPressed += ZoomIn;
-			aimButton.PointerReleased += Fire;
+			aimButton.PointerPressed += OnPointerPressed;
+			aimButton.PointerReleased += OnPointerReleased;
 
 			GameData.UiBinder.Bind(() => StateMachine.SetState<TankState>(true), _tank.Revive);
 		}
@@ -73,7 +73,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
 			if (_killCount == LevelEnvironment.Enemies.Length)
 			{
-				ShowVictoryWindow();
+				ZoomOut();
+				ShowVictoryWindow(_killCount, _levelParameter);
 			}
 		}
 
@@ -87,8 +88,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 			{
 				AimButton aimButton = hudWindow.AimButton;
 
-				aimButton.PointerPressed -= ZoomIn;
-				aimButton.PointerReleased -= Fire;
+				aimButton.PointerPressed -= OnPointerPressed;
+				aimButton.PointerReleased -= OnPointerReleased;
 			}
 
 			AimWindow aimWindow = elementFactory.Get<AimWindow>();
@@ -117,21 +118,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 			ZoomOut();
 		}
 
-		private void ShowVictoryWindow()
-		{
-			ZoomOut();
-			GameData.InputReader.Disable();
-
-			int money = GameData.LevelRewardCalculator.Calculate(_killCount);
-			int totalMoney = GameData.SaveService.Money;
-			int gameLevel = GameData.SaveService.GameLevel;
-
-			GameData.GameOverUiService.ShowVictoryWindow(money, totalMoney, gameLevel, _levelParameter);
-			GameData.SaveService.AddMoney(money);
-			GameData.SaveService.CompleteGameLevel();
-		}
-
-		private void Fire()
+		private void OnPointerReleased()
 		{
 			if (_isFireCanceled)
 			{
@@ -155,7 +142,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 			ZoomOut();
 		}
 
-		private void ZoomIn()
+		private void OnPointerPressed()
 		{
 			_isFireCanceled = false;
 			LevelEnvironment.OrbitCamera.ZoomIn();

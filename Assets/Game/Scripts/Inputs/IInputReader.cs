@@ -5,7 +5,7 @@ namespace Assets.Game.Scripts.Inputs
 {
 	public interface IInputReader : IDisposable
 	{
-		event Action<Vector2> Move;
+		event Action<Vector2> Moving;
 
 		void Enable();
 

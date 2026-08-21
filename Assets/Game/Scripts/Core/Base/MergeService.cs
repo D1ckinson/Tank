@@ -85,7 +85,7 @@ namespace Assets.Game.Scripts.Core.Base
 			ISaveService saveService = _gameData.SaveService;
 			saveService.SpendMoney(_gameData.TankEconomyService.TankPrice);
 			saveService.IncreaseBoughtTanksCount();
-			saveService.SaveField(_mergePanel.Panels);
+			SaveField();
 
 			UpdateBuyButtonView();
 		}
@@ -104,14 +104,17 @@ namespace Assets.Game.Scripts.Core.Base
 			}
 		}
 
-		public void SaveField()
-		{
-			_gameData.SaveService.SaveField(_mergePanel.Panels);
-		}
-
 		public void RefreshUi()
 		{
 			UpdateBuyButtonView();
+		}
+
+		private void SaveField()
+		{
+			if (_mergePanel != null)
+			{
+				_gameData.SaveService.SaveField(_mergePanel.Panels);
+			}
 		}
 
 		private void UpdateBuyButtonView()
@@ -144,7 +147,7 @@ namespace Assets.Game.Scripts.Core.Base
 			level.ThrowIfNegative();
 
 			ISaveService saveService = _gameData.SaveService;
-			saveService.SaveField(_mergePanel.Panels);
+			SaveField();
 
 			if (level <= saveService.TankLevel)
 			{
