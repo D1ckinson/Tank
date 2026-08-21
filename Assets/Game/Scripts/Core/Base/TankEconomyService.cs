@@ -1,80 +1,84 @@
-﻿using Assets.Game.Scripts.Core.Interfaces;
+﻿using Assets.Game.Scripts.Core.Configs;
+using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
-public class TankEconomyService : ITankEconomyService
+namespace Assets.Game.Scripts.Core.Base
 {
-	private readonly IGameConfig _gameConfig;
-	private readonly IReadOnlySaveService _saveService;
-
-	public TankEconomyService(IGameConfig gameConfig, IReadOnlySaveService saveService)
+	public class TankEconomyService : ITankEconomyService
 	{
-		_gameConfig = gameConfig.ThrowIfNull();
-		_saveService = saveService.ThrowIfNull();
-	}
+		private readonly GameConfig _gameConfig;
+		private readonly IReadOnlySaveService _saveService;
 
-	public int SpawnLevel => GetSpawnLevel();
-
-	public int TankPrice => _gameConfig.TankPrice * (SpawnLevel + 1);
-
-	public float LevelProgressNormalized => GetLevelProgressNormalized();
-
-	private int TanksForFirstLevel => _gameConfig.TanksForLevelUp * 2;
-
-	public int GetTankLevelByIndex(int index)
-	{
-		index.ThrowIfNegative();
-
-		int tanksCount = _gameConfig.TankConfigs.Length;
-		int maxTankLevel = _saveService.MaxTankLevel;
-
-		if (index >= tanksCount)
+		public TankEconomyService(GameConfig gameConfig, IReadOnlySaveService saveService)
 		{
-			Debug.LogWarning($"Config index {index} exceeds tank configs count {tanksCount}");
-
-			return 0;
+			_gameConfig = gameConfig.ThrowIfNull();
+			_saveService = saveService.ThrowIfNull();
 		}
 
-		int tankLevel = maxTankLevel - ((maxTankLevel - index) % tanksCount);
+		public int SpawnLevel => GetSpawnLevel();
 
-		return tankLevel < 0 ? 0 : tankLevel;
-	}
+		public int TankPrice => _gameConfig.TankPrice * (SpawnLevel + 1);
 
-	private int GetSpawnLevel()
-	{
-		int boughtCount = _saveService.BoughtTanksCount;
-		int tanksForNextLevels = _gameConfig.TanksForLevelUp;
+		public float LevelProgressNormalized => GetLevelProgressNormalized();
 
-		if (boughtCount < TanksForFirstLevel)
+		private int TanksForFirstLevel => _gameConfig.TanksForLevelUp * 2;
+
+		public int GetTankLevelByIndex(int index)
 		{
-			return 0;
+			index.ThrowIfNegative();
+
+			int tanksCount = _gameConfig.TankConfigs.Length;
+			int maxTankLevel = _saveService.MaxTankLevel;
+
+			if (index >= tanksCount)
+			{
+				Debug.LogWarning($"Config index {index} exceeds tank configs count {tanksCount}");
+
+				return 0;
+			}
+
+			int tankLevel = maxTankLevel - ((maxTankLevel - index) % tanksCount);
+
+			return tankLevel < 0 ? 0 : tankLevel;
 		}
 
-		int remainingCount = boughtCount - TanksForFirstLevel;
-
-		return 1 + (remainingCount / tanksForNextLevels);
-	}
-
-	private float GetLevelProgressNormalized()
-	{
-		int boughtCount = _saveService.BoughtTanksCount;
-		int tanksForNextLevels = _gameConfig.TanksForLevelUp;
-
-		float currentProgress;
-		float maxProgressValue;
-
-		if (boughtCount < TanksForFirstLevel)
+		private int GetSpawnLevel()
 		{
-			currentProgress = boughtCount;
-			maxProgressValue = TanksForFirstLevel;
-		}
-		else
-		{
-			currentProgress = (boughtCount - TanksForFirstLevel) % tanksForNextLevels;
-			maxProgressValue = tanksForNextLevels;
+			int boughtCount = _saveService.BoughtTanksCount;
+			int tanksForNextLevels = _gameConfig.TanksForLevelUp;
+
+			if (boughtCount < TanksForFirstLevel)
+			{
+				return 0;
+			}
+
+			int remainingCount = boughtCount - TanksForFirstLevel;
+
+			return 1 + (remainingCount / tanksForNextLevels);
 		}
 
-		return maxProgressValue.Approximately(0f) ? 0f : currentProgress / maxProgressValue;
+		private float GetLevelProgressNormalized()
+		{
+			int boughtCount = _saveService.BoughtTanksCount;
+			int tanksForNextLevels = _gameConfig.TanksForLevelUp;
+
+			float currentProgress;
+			float maxProgressValue;
+
+			if (boughtCount < TanksForFirstLevel)
+			{
+				currentProgress = boughtCount;
+				maxProgressValue = TanksForFirstLevel;
+			}
+			else
+			{
+				currentProgress = (boughtCount - TanksForFirstLevel) % tanksForNextLevels;
+				maxProgressValue = tanksForNextLevels;
+			}
+
+			return maxProgressValue.Approximately(0f) ? 0f : currentProgress / maxProgressValue;
+		}
 	}
 }

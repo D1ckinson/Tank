@@ -1,7 +1,7 @@
 ﻿using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Bootstraps;
+using Assets.Game.Scripts.Core.Configs;
 using Assets.Game.Scripts.Core.Enums;
-using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.Enemies;
 using Assets.Game.Scripts.Generated;
@@ -62,7 +62,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 			_glitchier = GameData.GameConfig.Glitchier.Instantiate(false);
 
 			ISaveService saveService = GameData.SaveService;
-			IGameConfig gameConfig = GameData.GameConfig;
+			GameConfig gameConfig = GameData.GameConfig;
 
 			_droneCount = gameConfig.DroneCount;
 

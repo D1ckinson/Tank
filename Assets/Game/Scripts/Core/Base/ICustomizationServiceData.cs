@@ -1,4 +1,4 @@
-﻿using Assets.Game.Scripts.Core.Interfaces;
+﻿using Assets.Game.Scripts.Core.Configs;
 using Assets.Game.Scripts.Core.SaveLogic;
 
 namespace Assets.Game.Scripts.Core.Base
@@ -7,6 +7,6 @@ namespace Assets.Game.Scripts.Core.Base
 	{
 		IReadOnlySaveService SaveService { get; }
 
-		IGameConfig GameConfig { get; }
+		GameConfig GameConfig { get; }
 	}
 }

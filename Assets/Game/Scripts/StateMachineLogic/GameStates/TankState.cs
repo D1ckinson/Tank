@@ -27,17 +27,19 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
 		protected override void OnEnter()
 		{
-			Transform soundParent = Camera.main.transform;
 			_killCount = 0;
-
-			_zoomIn = GameData.GameConfig.ZoomInSound.Instantiate(soundParent);
-			_zoomOut = GameData.GameConfig.ZoomOutSound.Instantiate(soundParent);
 
 			_tank = GameData.TankFactory.Create(GameData.SaveService.TankLevel);
 			_tank.SetPositionAndRotation(LevelEnvironment.PlayerPoint);
 			_tank.HealthChanged += OnTankDamage;
 			_tank.DamageReceived += OnDamageReceive;
 			_tank.Reloading += OnReload;
+
+			Camera camera = Camera.main;
+			Transform soundParent = camera == null ? _tank.transform : camera.transform;
+
+			_zoomIn = GameData.GameConfig.ZoomInSound.Instantiate(soundParent);
+			_zoomOut = GameData.GameConfig.ZoomOutSound.Instantiate(soundParent);
 
 			GameData.CustomizationService.Customize(_tank);
 			LevelEnvironment.Enemies.ForEach(enemy => enemy.Init(_tank));

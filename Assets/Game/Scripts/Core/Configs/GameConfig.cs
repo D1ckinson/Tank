@@ -18,7 +18,7 @@ using UnityEditor;
 namespace Assets.Game.Scripts.Core.Configs
 {
 	[CreateAssetMenu(menuName = "Configs/Game Config")]
-	public class GameConfig : ScriptableObject, IGameConfig
+	public class GameConfig : ScriptableObject, ILevelSetterData, ITankFactoryData, IJuicyAnimatorData
 	{
 		[SerializeField] private LevelConfig[] _levelConfigs;
 		[SerializeField] private SerializedDictionary<Icon, Sprite> _icons;

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Assets.Game.Scripts.Core.Configs;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
 using Assets.Game.Scripts.JuicyAnimation;
@@ -143,7 +144,7 @@ namespace Assets.Game.Scripts.Core.Base
 
 		private void FillDecalOptions(Transform parent, CustomizationOption optionPrefab)
 		{
-			IGameConfig gameConfig = _gameData.GameConfig;
+			GameConfig gameConfig = _gameData.GameConfig;
 			ISaveService saveService = _gameData.SaveService;
 
 			Sprite[] decals = gameConfig.Decals;
@@ -203,7 +204,7 @@ namespace Assets.Game.Scripts.Core.Base
 
 		private void FillPaintOptions(Transform parent, CustomizationOption optionPrefab)
 		{
-			IGameConfig gameConfig = _gameData.GameConfig;
+			GameConfig gameConfig = _gameData.GameConfig;
 			ISaveService saveService = _gameData.SaveService;
 
 			Texture[] paints = gameConfig.Paints;

@@ -2,10 +2,16 @@
 {
 	public interface IMenuUiService
 	{
+		void OpenSettings();
+
+		void CloseSettings();
+
+		void OpenCustomizationWindow();
+
+		void CloseCustomizationWindow();
+
 		void CreateMenuUI(bool hasEmptyPanel);
 
-		void ToggleMenuSettings(bool isActive);
-		
 		void UpdateBuyButtonView(bool hasEmptyPanel);
 	}
 }

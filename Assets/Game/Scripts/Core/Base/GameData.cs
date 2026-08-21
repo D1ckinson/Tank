@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Assets.Game.Scripts.Core.Bootstraps;
+using Assets.Game.Scripts.Core.Configs;
 using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
@@ -27,7 +28,7 @@ namespace Assets.Game.Scripts.Core.Base
 		public readonly ITankUiService TankUiService;
 		public readonly IDroneUiService DroneUiService;
 
-		public readonly IGameConfig GameConfig;
+		public readonly GameConfig GameConfig;
 		public readonly IInputReader InputReader;
 		public readonly ISaveService SaveService;
 		public readonly ILevelSetter LevelSetter;
@@ -37,7 +38,7 @@ namespace Assets.Game.Scripts.Core.Base
 		public readonly ICustomizationService CustomizationService;
 
 		public GameData(
-			IGameConfig gameConfig,
+			GameConfig gameConfig,
 			IUiConfig uiConfig,
 			ISaveService saveService,
 			ILevelSetter levelSetter,
@@ -112,9 +113,9 @@ namespace Assets.Game.Scripts.Core.Base
 
 		public UiHelper UiHelper { get; }
 
-		IReadOnlySaveService ICustomizationServiceData.SaveService => SaveService;
+		GameConfig ICustomizationServiceData.GameConfig => GameConfig;
 
-		IGameConfig ICustomizationServiceData.GameConfig => GameConfig;
+		IReadOnlySaveService ICustomizationServiceData.SaveService => SaveService;
 
 		ISaveService IUiBinderData.SaveService => SaveService;
 

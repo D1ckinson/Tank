@@ -25,15 +25,24 @@ namespace Assets.Game.Scripts.Ui
 			UpdateBuyButtonView(hasEmptyPanel);
 		}
 
-		public void ToggleMenuSettings(bool isActive)
+		public void OpenSettings()
 		{
-			UiElementFactory elementFactory = _data.UiElementFactory;
-			elementFactory.Get<SettingsWindow>().SetActive(isActive);
+			ToggleMenuSettings(true);
+		}
 
-			MenuWindow menuWindow = elementFactory.Get<MenuWindow>();
-			menuWindow.FightButton.SetActive(isActive == false);
-			menuWindow.BuyTankButton.SetActive(isActive == false);
-			menuWindow.SettingsButton.SetActive(isActive == false);
+		public void CloseSettings()
+		{
+			ToggleMenuSettings(false);
+		}
+
+		public void OpenCustomizationWindow()
+		{
+			ToggleCustomizationWindow(true);
+		}
+
+		public void CloseCustomizationWindow()
+		{
+			ToggleCustomizationWindow(false);
 		}
 
 		public void UpdateBuyButtonView(bool hasEmptyPanel)
@@ -51,6 +60,25 @@ namespace Assets.Game.Scripts.Ui
 			buyTankButton.Notification.SetActive(canBuy);
 			buyTankButton.LevelNumber.SetText(_data.TankEconomyService.SpawnLevel);
 			buyTankButton.LevelProgressBar.value = _data.TankEconomyService.LevelProgressNormalized;
+		}
+
+		private void ToggleMenuSettings(bool isActive)
+		{
+			UiElementFactory elementFactory = _data.UiElementFactory;
+			elementFactory.Get<SettingsWindow>().SetActive(isActive);
+
+			MenuWindow menuWindow = elementFactory.Get<MenuWindow>();
+			menuWindow.FightButton.SetActive(isActive == false);
+			menuWindow.BuyTankButton.SetActive(isActive == false);
+			menuWindow.SettingsButton.SetActive(isActive == false);
+		}
+
+		private void ToggleCustomizationWindow(bool isActive)
+		{
+			UiElementFactory elementFactory = _data.UiElementFactory;
+
+			elementFactory.Get<MenuWindow>().SetActive(isActive == false);
+			elementFactory.Get<CustomizationWindow>().SetActive(isActive);
 		}
 	}
 }

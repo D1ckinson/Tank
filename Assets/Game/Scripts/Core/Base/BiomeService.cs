@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Assets.Game.Scripts.Core.Configs;
 using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Core.Interfaces;
 using Assets.Game.Scripts.Core.SaveLogic;
@@ -10,12 +11,12 @@ namespace Assets.Game.Scripts.Core.Base
 {
 	public class BiomeService : IBiomeService
 	{
-		private readonly IGameConfig _gameConfig;
+		private readonly GameConfig _gameConfig;
 		private readonly IReadOnlySaveService _saveService;
 		private readonly Dictionary<Biome, ILevelConfig[]> _biomeLevels;
 
 		public BiomeService(
-			IGameConfig gameConfig,
+			GameConfig gameConfig,
 			IReadOnlySaveService saveService)
 		{
 			_gameConfig = gameConfig.ThrowIfNull();

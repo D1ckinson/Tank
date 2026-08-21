@@ -1,10 +1,6 @@
 ﻿using System;
-using System.Linq;
 using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Enums;
-using Assets.Game.Scripts.Core.Interfaces;
-using Assets.Game.Scripts.Core.SaveLogic;
-using Assets.Game.Scripts.MergeLogic;
 using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
@@ -19,15 +15,16 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 	{
 		private readonly GameData _gameData;
 		private readonly StateMachine _stateMachine;
+		private readonly MergeService _mergeService;
 
 		private Tank _tank;
-		private MergePanel _mergePanel;
 		private CustomizationView _customizationView;
 
 		public MenuState(GameData gameData, StateMachine stateMachine)
 		{
 			_gameData = gameData.ThrowIfNull();
 			_stateMachine = stateMachine.ThrowIfNull();
+			_mergeService = new(_gameData);
 		}
 
 		public override void Enter()
@@ -39,6 +36,8 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 		public override void Exit()
 		{
 			SceneManager.sceneLoaded -= OnSceneLoad;
+			_mergeService.Dispose();
+			_mergeService.TankUpdated -= OnTankUpdated;
 
 			if (_gameData == null || _gameData.UiElementFactory == null)
 			{
@@ -51,9 +50,9 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
 			if (menuWindow != null)
 			{
-				menuWindow.BuyTankButton.Button.Unsubscribe(BuyTank);
+				menuWindow.BuyTankButton.Button.Unsubscribe(_mergeService.BuyTank);
 				menuWindow.FightButton.Unsubscribe(LoadBattleScene);
-				menuWindow.SettingsButton.Unsubscribe(OpenSettings);
+				menuWindow.SettingsButton.Unsubscribe(_gameData.MenuUiService.OpenSettings);
 				menuWindow.CustomizationMenuButton.Button.Unsubscribe(OpenCustomization);
 			}
 
@@ -61,7 +60,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 
 			if (settingsWindow != null)
 			{
-				settingsWindow.ExitButton.Unsubscribe(CloseSettings);
+				settingsWindow.ExitButton.Unsubscribe(_gameData.MenuUiService.CloseSettings);
 				settingsWindow.MuteToggle.Unsubscribe(_gameData.AudioService.ToggleAudio);
 			}
 
@@ -70,15 +69,6 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 			if (customizationWindow != null)
 			{
 				customizationWindow.BackButton.Unsubscribe(CloseCustomization);
-			}
-
-			if (_mergePanel != null)
-			{
-				_mergePanel.PanelItemSet -= UpdateBuyButtonView;
-				_mergePanel.PanelItemSet -= SaveField;
-				_mergePanel.PanelCleaned -= UpdateBuyButtonView;
-				_mergePanel.ItemLevelIncreased -= OnItemLevelIncrease;
-				_mergePanel.MouseDownCallback.Clicked -= OnTankClick;
 			}
 		}
 
@@ -91,62 +81,48 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 		{
 			SceneManager.sceneLoaded -= OnSceneLoad;
 
-			IGameConfig gameConfig = _gameData.GameConfig;
-			ISaveService saveService = _gameData.SaveService;
 			_customizationView = _gameData.GameConfig.CustomizationView.Instantiate();
-
-			gameConfig.MenuEnvironment[_gameData.BiomeService.CurrentBiome].Instantiate();
-			_mergePanel = gameConfig.MergePanel.Instantiate();
-
-			int tankLevel;
-			int[] mergeGridLevels = saveService.MergeGridLevels;
-
-			for (int i = 0; i < mergeGridLevels.Length; i++)
-			{
-				tankLevel = saveService.MergeGridLevels[i];
-
-				if (tankLevel < 0)
-				{
-					continue;
-				}
-
-				MergeItem mergeItem = gameConfig.MergeItem.Instantiate();
-				TankPanel tankPanel = _mergePanel.Panels[i];
-
-				mergeItem.Init(gameConfig.Tanks, tankLevel, tankPanel);
-				tankPanel.SetItem(mergeItem);
-			}
-
-			_mergePanel.PanelItemSet += UpdateBuyButtonView;
-			_mergePanel.PanelItemSet += SaveField;
-			_mergePanel.PanelCleaned += UpdateBuyButtonView;
-			_mergePanel.ItemLevelIncreased += OnItemLevelIncrease;
-			_mergePanel.MouseDownCallback.Clicked += OnTankClick;
+			_gameData.GameConfig.MenuEnvironment[_gameData.BiomeService.CurrentBiome].Instantiate();
 
 			CreateUi();
 
 			_customizationView.Init(_gameData);
+			_mergeService.CreatePanel();
+			_mergeService.RefreshUi();
+			_mergeService.TankUpdated += OnTankUpdated;
 
 			UpdateTankView();
 		}
 
 		private void CreateUi()
 		{
-			_gameData.MenuUiService.CreateMenuUI(_mergePanel.HasEmpty);
+			_gameData.MenuUiService.CreateMenuUI(_mergeService.HasEmpty);
 			UiElementFactory elementFactory = _gameData.UiElementFactory;
 
 			MenuWindow menuWindow = elementFactory.Get<MenuWindow>();
-			menuWindow.FightButton.Subscribe(LoadBattleScene);
-			menuWindow.BuyTankButton.Button.Subscribe(BuyTank);
-			menuWindow.SettingsButton.Subscribe(OpenSettings);
-			menuWindow.CustomizationMenuButton.Button.Subscribe(OpenCustomization);
+
+			if (menuWindow != null)
+			{
+				menuWindow.FightButton.Subscribe(LoadBattleScene);
+				menuWindow.BuyTankButton.Button.Subscribe(_mergeService.BuyTank);
+				menuWindow.SettingsButton.Subscribe(_gameData.MenuUiService.OpenSettings);
+				menuWindow.CustomizationMenuButton.Button.Subscribe(OpenCustomization);
+			}
 
 			SettingsWindow settingsWindow = elementFactory.Get<SettingsWindow>();
-			settingsWindow.ExitButton.Subscribe(CloseSettings);
-			settingsWindow.MuteToggle.Subscribe(_gameData.AudioService.ToggleAudio);
+
+			if (settingsWindow != null)
+			{
+				settingsWindow.ExitButton.Subscribe(_gameData.MenuUiService.CloseSettings);
+				settingsWindow.MuteToggle.Subscribe(_gameData.AudioService.ToggleAudio);
+			}
 
 			CustomizationWindow customizationWindow = elementFactory.Get<CustomizationWindow>();
-			customizationWindow.BackButton.Subscribe(CloseCustomization);
+
+			if (customizationWindow != null)
+			{
+				customizationWindow.BackButton.Subscribe(CloseCustomization);
+			}
 		}
 
 		private void LoadBattleScene()
@@ -163,107 +139,29 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 			}
 		}
 
-		private void SaveField()
+		private void OpenCustomization()
 		{
-			_gameData.SaveService.SaveField(_mergePanel.Panels);
+			_customizationView.UpdateView();
+			_gameData.MenuUiService.OpenCustomizationWindow();
 		}
 
-		private void BuyTank()
+		private void CloseCustomization()
 		{
-			TankPanel panel = _mergePanel.Panels.FirstOrDefault(panel => panel.IsEmpty);
-
-			if (panel == null)
-			{
-				return;
-			}
-
-			MergeItem item = _gameData.GameConfig.MergeItem.Instantiate();
-			item.Init(_gameData.GameConfig.Tanks, _gameData.TankEconomyService.SpawnLevel, panel);
-			panel.SetItem(item);
-
-			ISaveService saveService = _gameData.SaveService;
-			saveService.SpendMoney(_gameData.TankEconomyService.TankPrice);
-			saveService.IncreaseBoughtTanksCount();
-			saveService.SaveField(_mergePanel.Panels);
-
-			UpdateBuyButtonView();
-		}
-
-		private void OnItemLevelIncrease(int level)
-		{
-			level.ThrowIfNegative();
-
-			ISaveService saveService = _gameData.SaveService;
-			saveService.SaveField(_mergePanel.Panels);
-
-			if (level <= saveService.TankLevel)
-			{
-				return;
-			}
-
-			saveService.SaveTankLevel(level);
-
-			UpdateTankView(true);
-		}
-
-		private void AnimateView()
-		{
-			_gameData.JuicyAnimator.Drop(
-				_tank.transform,
-				onComplete: () => _gameData.JuicyAnimator.Play(_tank.transform, onComplete: OnTankClick));
-		}
-
-		private void OnTankClick()
-		{
-			_tank.MenuShoot();
+			UpdateTankView();
+			_mergeService.RefreshUi();
+			_gameData.MenuUiService.CloseCustomizationWindow();
 		}
 
 		private void UpdateTankView(bool isAnimated = false)
 		{
 			int tankLevel = _gameData.SaveService.TankLevel;
 			_tank = _gameData.TankFactory.Create(tankLevel);
-
-			_gameData.CustomizationService.Customize(_tank);
-			_mergePanel.SetCurrentTankView(_tank.transform);
-			_mergePanel.TankLevelText.SetText(tankLevel);
-
-			if (isAnimated)
-			{
-				AnimateView();
-			}
+			_mergeService.UpdateTankView(_tank, isAnimated);
 		}
 
-		private void UpdateBuyButtonView()
+		private void OnTankUpdated(Tank tank)
 		{
-			_gameData.MenuUiService.UpdateBuyButtonView(_mergePanel.HasEmpty);
-		}
-
-		private void CloseSettings()
-		{
-			_gameData.MenuUiService.ToggleMenuSettings(false);
-		}
-
-		private void OpenSettings()
-		{
-			_gameData.MenuUiService.ToggleMenuSettings(true);
-		}
-
-		private void OpenCustomization()
-		{
-			UiElementFactory elementFactory = _gameData.UiElementFactory;
-
-			_customizationView.UpdateView();
-			elementFactory.Get<MenuWindow>().Disable();
-			elementFactory.Get<CustomizationWindow>().Enable();
-		}
-
-		private void CloseCustomization()
-		{
-			UiElementFactory elementFactory = _gameData.UiElementFactory;
-
-			UpdateTankView();
-			elementFactory.Get<MenuWindow>().Enable();
-			elementFactory.Get<CustomizationWindow>().Disable();
+			_tank = tank;
 		}
 	}
 }

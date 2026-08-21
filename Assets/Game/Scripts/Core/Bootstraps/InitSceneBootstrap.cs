@@ -52,6 +52,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 			IInputReader inputReader = YG2.envir.isDesktop ?
 				new DesktopInputReader(inputMap) :
 				new MobileInputReader(inputMap);
+
 			GameData data = new(
 				_gameConfig,
 				_uiConfig,
