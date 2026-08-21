@@ -89,7 +89,6 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 		protected void ShowVictoryWindow(int killCount, LevelParameter levelParameter)
 		{
 			killCount.ThrowIfNegative();
-			levelParameter.ThrowIfDefault();
 
 			GameData.InputReader.Disable();
 

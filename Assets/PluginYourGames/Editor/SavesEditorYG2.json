@@ -1,6 +1,6 @@
 {
-    "Money": 79196,
-    "GameLevel": 14,
+    "Money": 98195,
+    "GameLevel": 15,
     "TankLevel": 5,
     "SkinIndex": 2,
     "MaxTankLevel": 8,
@@ -69,5 +69,5 @@
         false,
         false
     ],
-    "idSave": 515
+    "idSave": 517
 }
