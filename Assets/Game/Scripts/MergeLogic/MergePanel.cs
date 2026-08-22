@@ -28,9 +28,9 @@ namespace Assets.Game.Scripts.MergeLogic
 
 		private void Awake()
 		{
-			Panels.ForEach(panel => panel.ItemSet += NotifyItemSet);
-			Panels.ForEach(panel => panel.Cleaned += NotifyItemClean);
-			Panels.ForEach(panel => panel.ItemLevelIncreased += NotifyItemIncreaseLevel);
+			Panels.ForEach(panel => panel.ItemSet += OnItemSet);
+			Panels.ForEach(panel => panel.Cleaned += OnCleaned);
+			Panels.ForEach(panel => panel.ItemLevelIncreased += OnItemLevelIncreased);
 		}
 
 		private void OnDestroy()
@@ -39,9 +39,9 @@ namespace Assets.Game.Scripts.MergeLogic
 			{
 				if (panel != null)
 				{
-					panel.ItemSet -= NotifyItemSet;
-					panel.Cleaned -= NotifyItemClean;
-					panel.ItemLevelIncreased -= NotifyItemIncreaseLevel;
+					panel.ItemSet -= OnItemSet;
+					panel.Cleaned -= OnCleaned;
+					panel.ItemLevelIncreased -= OnItemLevelIncreased;
 				}
 			}
 
@@ -61,17 +61,17 @@ namespace Assets.Game.Scripts.MergeLogic
 			_currentTankView.SetPositionAndRotation(_tankPoint.position, _tankPoint.rotation);
 		}
 
-		private void NotifyItemClean()
+		private void OnCleaned()
 		{
 			PanelCleaned?.Invoke();
 		}
 
-		private void NotifyItemSet()
+		private void OnItemSet()
 		{
 			PanelItemSet?.Invoke();
 		}
 
-		private void NotifyItemIncreaseLevel(int level)
+		private void OnItemLevelIncreased(int level)
 		{
 			ItemLevelIncreased?.Invoke(level);
 		}
