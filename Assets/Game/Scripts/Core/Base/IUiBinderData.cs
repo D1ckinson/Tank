@@ -11,7 +11,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		BattleUiController BattleUiController { get; }
 
-		ISaveService SaveService { get; }
+		YGSaveService SaveService { get; }
 
 		IInputReader InputReader { get; }
 

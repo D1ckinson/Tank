@@ -5,7 +5,7 @@ using YG;
 
 namespace Assets.Game.Scripts.Core.SaveLogic
 {
-	public class YGSaveService : ISaveService
+	public class YGSaveService : IReadOnlySaveService
 	{
 		private readonly SavesYG _saves;
 

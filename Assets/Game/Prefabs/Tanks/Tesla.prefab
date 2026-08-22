@@ -199,6 +199,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f378d15928ce4342b03b2482cfbc22a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _shootDelay: 0.2
   _maxShootDistance: 500
   _bulletLayer:
     serializedVersion: 2
@@ -213,7 +214,7 @@ MonoBehaviour:
   _shootPoints:
   - {fileID: 6216015958233201983}
   <MaxHealth>k__BackingField: 100
-  <MaterialApplier>k__BackingField: {fileID: 0}
+  <MaterialApplier>k__BackingField: {fileID: 7296010381536517201}
   <DecalParent>k__BackingField: {fileID: 5192287722916881036}
 --- !u!114 &7296010381536517201
 MonoBehaviour:

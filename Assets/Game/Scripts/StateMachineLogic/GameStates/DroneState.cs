@@ -61,7 +61,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 			_drone = GameData.GameConfig.Drone.Instantiate();
 			_glitchier = GameData.GameConfig.Glitchier.Instantiate(false);
 
-			ISaveService saveService = GameData.SaveService;
+			YGSaveService saveService = GameData.SaveService;
 			GameConfig gameConfig = GameData.GameConfig;
 
 			_droneCount = gameConfig.DroneCount;

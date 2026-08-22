@@ -29,8 +29,8 @@ namespace Assets.Game.Scripts.Core.Base
 		public readonly IDroneUiService DroneUiService;
 
 		public readonly GameConfig GameConfig;
+		public readonly YGSaveService SaveService;
 		public readonly IInputReader InputReader;
-		public readonly ISaveService SaveService;
 		public readonly ILevelSetter LevelSetter;
 		public readonly ITankFactory TankFactory;
 		public readonly IBiomeService BiomeService;
@@ -40,7 +40,7 @@ namespace Assets.Game.Scripts.Core.Base
 		public GameData(
 			GameConfig gameConfig,
 			IUiConfig uiConfig,
-			ISaveService saveService,
+			YGSaveService saveService,
 			ILevelSetter levelSetter,
 			ITankFactory tankFactory,
 			ITankUiService tankUiService,
@@ -117,7 +117,7 @@ namespace Assets.Game.Scripts.Core.Base
 
 		IReadOnlySaveService ICustomizationServiceData.SaveService => SaveService;
 
-		ISaveService IUiBinderData.SaveService => SaveService;
+		YGSaveService IUiBinderData.SaveService => SaveService;
 
 		IInputReader IUiBinderData.InputReader => InputReader;
 

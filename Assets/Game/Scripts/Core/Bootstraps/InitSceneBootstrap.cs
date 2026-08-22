@@ -28,7 +28,7 @@ namespace Assets.Game.Scripts.Core.Bootstraps
 
 		public void Start()
 		{
-			ISaveService saveService = new YGSaveService();
+			YGSaveService saveService = new();
 			ILevelSetter levelSetter = new LevelSetter(_gameConfig);
 			ITankFactory tankFactory = new TankFactory(_gameConfig);
 			IAudioService audioService = new AudioService(_gameConfig.AudioMixer);

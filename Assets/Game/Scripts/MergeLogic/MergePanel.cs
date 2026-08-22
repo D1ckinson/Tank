@@ -40,7 +40,7 @@ namespace Assets.Game.Scripts.MergeLogic
 				if (panel != null)
 				{
 					panel.ItemSet -= NotifyItemSet;
-					panel.ItemSet -= NotifyItemClean;
+					panel.Cleaned -= NotifyItemClean;
 					panel.ItemLevelIncreased -= NotifyItemIncreaseLevel;
 				}
 			}

@@ -18,9 +18,11 @@ namespace Assets.Game.Scripts.Core.Base
 		[SerializeField] private Transform _operatorPoint;
 		[SerializeField] private CustomizationViewRotator _rotator;
 
-		private Tank _tank;
-		private Transform _operator;
 		private GameData _gameData;
+		private TankCustomizer _tankCustomizer;
+		private OperatorCustomizer _operatorCustomizer;
+		private CustomizationTabController _tabController;
+		private CustomizationHighlighter _customizationHighlighter;
 
 		private CustomizationOption[] _tankOptions;
 		private CustomizationOption[] _skinOptions;
@@ -34,19 +36,13 @@ namespace Assets.Game.Scripts.Core.Base
 				return;
 			}
 
-			CustomizationWindow customizationWindow = _gameData.UiElementFactory.Get<CustomizationWindow>();
-
-			if (customizationWindow != null)
-			{
-				customizationWindow.TabsController.TabClicked -= OnTabClick;
-			}
-
 			Unsubscribe(_tankOptions);
 			Unsubscribe(_skinOptions);
 			Unsubscribe(_paintOptions);
 			Unsubscribe(_decalOptions);
 
 			_gameData.JuicyAnimator.Cleanup();
+			_tabController.Dispose();
 		}
 
 		public void Init(GameData gameData)
@@ -54,8 +50,15 @@ namespace Assets.Game.Scripts.Core.Base
 			_gameData = gameData.ThrowIfNull();
 			IUiConfig uiConfig = _gameData.UiConfig;
 
+			_tabController = new(_gameData, _rotator);
+			_tankCustomizer = new(_gameData, _tankPoint);
+			_operatorCustomizer = new(_gameData, _operatorPoint);
+			_customizationHighlighter = new(_gameData.SaveService);
+
+			_tankCustomizer.Spawn();
+			_operatorCustomizer.Spawn();
+
 			CustomizationWindow customizationWindow = _gameData.UiElementFactory.Get<CustomizationWindow>();
-			customizationWindow.TabsController.TabClicked += OnTabClick;
 
 			FillTankOptions(
 				customizationWindow.ContentParents[CustomizationTab.Tank],
@@ -85,20 +88,14 @@ namespace Assets.Game.Scripts.Core.Base
 				return;
 			}
 
-			if (_tank != null)
-			{
-				_tank.DestroyGameObject();
-			}
-
-			SpawnTank();
-			SpawnOperator();
-			_gameData.CustomizationService.Customize(_tank);
-			HighlightTankSelection();
+			_tankCustomizer.Spawn();
+			_operatorCustomizer.Spawn();
+			_customizationHighlighter.HighlightTankSelection(_tankOptions);
 		}
 
 		private void FillSkinOptions(Transform parent, CustomizationOption optionPrefab)
 		{
-			ISaveService saveService = _gameData.SaveService;
+			YGSaveService saveService = _gameData.SaveService;
 			Sprite[] skinIcons = _gameData.GameConfig.SkinIcons;
 			_skinOptions = new CustomizationOption[skinIcons.Length];
 
@@ -121,9 +118,9 @@ namespace Assets.Game.Scripts.Core.Base
 				{
 					saveService.SaveSkinIndex(index);
 
-					SpawnOperator();
-					HighlightSkinSelection();
-					_gameData.JuicyAnimator.Play(_operator);
+					_customizationHighlighter.HighlightSkinSelection(_skinOptions);
+					_operatorCustomizer.Spawn();
+					_operatorCustomizer.PlayAnimation();
 				}
 
 				void UnlockSkin()
@@ -139,13 +136,13 @@ namespace Assets.Game.Scripts.Core.Base
 				}
 			}
 
-			HighlightSkinSelection();
+			_customizationHighlighter.HighlightSkinSelection(_skinOptions);
 		}
 
 		private void FillDecalOptions(Transform parent, CustomizationOption optionPrefab)
 		{
 			GameConfig gameConfig = _gameData.GameConfig;
-			ISaveService saveService = _gameData.SaveService;
+			YGSaveService saveService = _gameData.SaveService;
 
 			Sprite[] decals = gameConfig.Decals;
 			_decalOptions = new CustomizationOption[decals.Length + 1];
@@ -180,10 +177,10 @@ namespace Assets.Game.Scripts.Core.Base
 				void SaveDecal()
 				{
 					saveService.SaveDecalIndex(index);
-					_gameData.CustomizationService.Customize(_tank);
+					_tankCustomizer.ApplyCustomization();
 
-					HighlightDecalSelection();
-					_gameData.JuicyAnimator.Play(_tank.DecalParent, JuicyType.Decal);
+					_customizationHighlighter.HighlightDecalSelection(_decalOptions);
+					_gameData.JuicyAnimator.Play(_tankCustomizer.Tank.DecalParent, JuicyType.Decal);
 				}
 
 				void UnlockDecal()
@@ -199,13 +196,13 @@ namespace Assets.Game.Scripts.Core.Base
 				}
 			}
 
-			HighlightDecalSelection();
+			_customizationHighlighter.HighlightDecalSelection(_decalOptions);
 		}
 
 		private void FillPaintOptions(Transform parent, CustomizationOption optionPrefab)
 		{
 			GameConfig gameConfig = _gameData.GameConfig;
-			ISaveService saveService = _gameData.SaveService;
+			YGSaveService saveService = _gameData.SaveService;
 
 			Texture[] paints = gameConfig.Paints;
 			_paintOptions = new CustomizationOption[paints.Length + 1];
@@ -241,10 +238,10 @@ namespace Assets.Game.Scripts.Core.Base
 				void SavePaint()
 				{
 					saveService.SavePaintIndex(index);
-					_gameData.CustomizationService.Customize(_tank);
+					_tankCustomizer.ApplyCustomization();
 
-					HighlightPaintSelection();
-					_gameData.JuicyAnimator.Play(_tank.transform);
+					_customizationHighlighter.HighlightPaintSelection(_paintOptions);
+					_gameData.JuicyAnimator.Play(_tankCustomizer.Tank.transform);
 				}
 
 				void UnlockPaint()
@@ -260,7 +257,7 @@ namespace Assets.Game.Scripts.Core.Base
 				}
 			}
 
-			HighlightPaintSelection();
+			_customizationHighlighter.HighlightPaintSelection(_paintOptions);
 		}
 
 		private void FillTankOptions(Transform parent, CustomizationOption optionPrefab)
@@ -294,88 +291,11 @@ namespace Assets.Game.Scripts.Core.Base
 					_gameData.SaveService.SaveTankLevel(tankLevel);
 
 					UpdateView();
-					_gameData.JuicyAnimator.Play(_tank.transform);
+					_gameData.JuicyAnimator.Play(_tankCustomizer.Tank.transform);
 				}
 			}
 
-			HighlightTankSelection();
-		}
-
-		private void SpawnOperator()
-		{
-			if (_operator != null)
-			{
-				_operator.DestroyGameObject();
-			}
-
-			int skinIndex = _gameData.SaveService.SkinIndex;
-			_operator = _gameData.GameConfig
-				.Operators[skinIndex]
-				.Instantiate(_operatorPoint)
-				.transform;
-		}
-
-		private void SpawnTank()
-		{
-			if (_tank != null)
-			{
-				_tank.DestroyGameObject();
-			}
-
-			ISaveService saveService = _gameData.SaveService;
-
-			int tankLevel = saveService.TankLevel;
-			TankConfig tankConfig = _gameData.GameConfig.TankConfigs.GetCyclic(tankLevel);
-			_tank = tankConfig.Tank.Instantiate(_tankPoint);
-
-			CustomizationWindow customizationWindow = _gameData.UiElementFactory.Get<CustomizationWindow>();
-			customizationWindow.TankLevelText.SetText(tankLevel);
-			customizationWindow.TankNameText.SetText(tankConfig.Name);
-		}
-
-		private void HighlightTankSelection()
-		{
-			for (int i = 0; i < _tankOptions.Length; i++)
-			{
-				CustomizationOption option = _tankOptions[i];
-				option.DisableSelection();
-
-				bool isLocked = i > _gameData.SaveService.MaxTankLevel;
-				option.LockView.SetActive(isLocked);
-			}
-
-			_tankOptions.GetCyclic(_gameData.SaveService.TankLevel).EnableSelection();
-		}
-
-		private void HighlightSkinSelection()
-		{
-			_skinOptions.ForEach(option => option.DisableSelection());
-			_skinOptions[_gameData.SaveService.SkinIndex].EnableSelection();
-		}
-
-		private void HighlightPaintSelection()
-		{
-			_paintOptions.ForEach(option => option.DisableSelection());
-			_paintOptions[_gameData.SaveService.PaintIndex + 1].EnableSelection();
-		}
-
-		private void HighlightDecalSelection()
-		{
-			_decalOptions.ForEach(option => option.DisableSelection());
-			_decalOptions[_gameData.SaveService.DecalIndex + 1].EnableSelection();
-		}
-
-		private void OnTabClick(CustomizationTab tab)
-		{
-			CustomizationWindow window = _gameData.UiElementFactory.Get<CustomizationWindow>();
-
-			foreach (KeyValuePair<CustomizationTab, Transform> pair in window.ContentScrolls)
-			{
-				bool isOn = pair.Key == tab;
-				pair.Value.SetActive(isOn);
-			}
-
-			_rotator.Rotate(tab);
+			_customizationHighlighter.HighlightTankSelection(_tankOptions);
 		}
 
 		private void Unsubscribe(CustomizationOption[] options)

@@ -29,7 +29,7 @@ namespace Assets.Game.Scripts.Core.Base
 			Dispose();
 
 			GameConfig gameConfig = _gameData.GameConfig;
-			ISaveService saveService = _gameData.SaveService;
+			YGSaveService saveService = _gameData.SaveService;
 
 			_mergePanel = gameConfig.MergePanel.Instantiate();
 
@@ -82,7 +82,7 @@ namespace Assets.Game.Scripts.Core.Base
 			item.Init(_gameData.GameConfig.Tanks, _gameData.TankEconomyService.SpawnLevel, panel);
 			panel.SetItem(item);
 
-			ISaveService saveService = _gameData.SaveService;
+			YGSaveService saveService = _gameData.SaveService;
 			saveService.SpendMoney(_gameData.TankEconomyService.TankPrice);
 			saveService.IncreaseBoughtTanksCount();
 			SaveField();
@@ -146,7 +146,7 @@ namespace Assets.Game.Scripts.Core.Base
 		{
 			level.ThrowIfNegative();
 
-			ISaveService saveService = _gameData.SaveService;
+			YGSaveService saveService = _gameData.SaveService;
 			SaveField();
 
 			if (level <= saveService.TankLevel)

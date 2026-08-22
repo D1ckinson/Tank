@@ -37,7 +37,7 @@ namespace Assets.Game.Scripts.StateMachineLogic.GameStates
 		private void OnSceneLoad(Scene _, LoadSceneMode _1)
 		{
 			SceneManager.sceneLoaded -= OnSceneLoad;
-			ISaveService saveService = GameData.SaveService;
+			YGSaveService saveService = GameData.SaveService;
 
 			LevelEnvironment = GameData.LevelSetter.SetLevel(saveService.GameLevel);
 			LevelEnvironment.OrbitCamera.Init(GameData.InputReader);
