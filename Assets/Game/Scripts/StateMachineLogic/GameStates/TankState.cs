@@ -1,6 +1,7 @@
 ﻿using Assets.Game.Scripts.Core.Base;
 using Assets.Game.Scripts.Core.Enums;
 using Assets.Game.Scripts.Enemies;
+using Assets.Game.Scripts.Generated;
 using Assets.Game.Scripts.StateMachineLogic.Base;
 using Assets.Game.Scripts.Tanks;
 using Assets.Game.Scripts.Ui;
